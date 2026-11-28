@@ -197,7 +197,7 @@ export default function Devis() {
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
             >
               <span className="mb-4 block h-1.5 w-10 rounded-full" style={{ background: PILLAR_COLORS[i] }} />
-              <h3 className="font-display text-lg">{p.title}</h3>
+              <h2 className="font-display text-lg">{p.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-white/60">{p.desc}</p>
             </motion.div>
           ))}

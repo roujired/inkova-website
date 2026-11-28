@@ -24,6 +24,7 @@ export function Photo({
       sizes={sizes}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={eager ? 'high' : undefined}
       decoding="async"
       className={`h-full w-full object-cover ${className}`}
     />

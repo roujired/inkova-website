@@ -25,11 +25,11 @@ const META: Partial<Record<PageKey, L<Meta>>> = {
   home: {
     fr: {
       title: 'INKOVA Communication — Agence de communication & impression à Alger',
-      description: 'Agence de communication 360° à Alger : impression grand format, PLV, stands, événementiel, identité visuelle, digital et contenu. Partout en Algérie et à l’international.',
+      description: 'Agence de communication 360° à Alger : impression grand format, PLV, stands, événementiel, identité visuelle, digital et contenu. Algérie et international.',
     },
     en: {
-      title: 'INKOVA Communication — Advertising & printing agency in Algiers, Algeria',
-      description: '360° communication agency in Algiers: large-format printing, POS displays, trade-show stands, events, branding, digital and content. Across Algeria and internationally.',
+      title: 'INKOVA Communication — Advertising & printing agency, Algiers',
+      description: '360° communication agency in Algiers: large-format printing, POS displays, trade-show stands, events, branding, digital and content. Algeria and international.',
     },
     ar: {
       title: 'INKOVA Communication — وكالة اتصال وطباعة في الجزائر العاصمة',
@@ -71,10 +71,10 @@ const META: Partial<Record<PageKey, L<Meta>>> = {
     de: { title: 'FAQ — INKOVA Communication', description: 'Lieferzeiten, Angebote, Druck, Versand in Algerien und ins Ausland: Antworten auf die häufigsten Fragen.' },
   },
   legal: {
-    fr: { title: 'Mentions légales — INKOVA Communication', description: 'Mentions légales du site INKOVA Communication.' },
-    en: { title: 'Legal notice — INKOVA Communication', description: 'Legal notice for the INKOVA Communication website.' },
-    ar: { title: 'الإشعار القانوني — INKOVA Communication', description: 'الإشعار القانوني لموقع INKOVA Communication.' },
-    de: { title: 'Impressum — INKOVA Communication', description: 'Impressum der Website von INKOVA Communication.' },
+    fr: { title: 'Mentions légales — INKOVA Communication', description: 'Mentions légales du site INKOVA Communication, agence de communication et d’impression à Khraïcia, Alger (Algérie).' },
+    en: { title: 'Legal notice — INKOVA Communication', description: 'Legal notice for the website of INKOVA Communication, advertising and printing agency in Khraïcia, Algiers (Algeria).' },
+    ar: { title: 'الإشعار القانوني — INKOVA Communication', description: 'الإشعار القانوني لموقع INKOVA Communication، وكالة اتصال وطباعة في الخرايسية، الجزائر العاصمة.' },
+    de: { title: 'Impressum — INKOVA Communication', description: 'Impressum der Website von INKOVA Communication, Werbe- und Druckagentur in Khraïcia, Algier (Algerien).' },
   },
   blog: {
     fr: { title: 'Blog — Conseils impression, stands et communication | INKOVA', description: 'Guides pratiques sur l’impression grand format, le marquage textile, les stands de salon, la PLV et la préparation des fichiers, par INKOVA Communication.' },
@@ -92,6 +92,8 @@ const META: Partial<Record<PageKey, L<Meta>>> = {
 
 const CITY: L<string> = { fr: 'Alger', en: 'Algiers', ar: 'الجزائر العاصمة', de: 'Algier' };
 
+/** Brand suffix only when the title stays short enough for search results. */
+const brand = (t: string) => (t.length + 9 <= 65 ? `${t} | INKOVA` : t);
 const short = (t: string, n = 158) => (t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…');
 
 export function metaFor(key: PageKey, lang: Lang, param?: string): Meta {
@@ -101,11 +103,11 @@ export function metaFor(key: PageKey, lang: Lang, param?: string): Meta {
   }
   if (key === 'case' && param) {
     const w = workBySlug(param)!;
-    return { title: `${w.title[lang]} | INKOVA`, description: short(w.scope[lang]) };
+    return { title: brand(w.title[lang]), description: short(w.scope[lang].length < 70 ? `${w.scope[lang]} — ${w.client}, ${w.place[lang]}, ${w.year}. INKOVA Communication.` : w.scope[lang]) };
   }
   if (key === 'post' && param) {
     const p = postBySlug(param, lang)!;
-    return { title: `${p.title} | INKOVA`, description: p.description };
+    return { title: brand(p.title), description: p.description };
   }
   const direct = META[key]?.[lang];
   if (direct) return direct;

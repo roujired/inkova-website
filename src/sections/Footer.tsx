@@ -30,7 +30,7 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-white/40">{t.footer_services}</h4>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-white/55">{t.footer_services}</p>
             <ul className="space-y-2.5">
               {NICHES.map((n) => (
                 <li key={n.key}>
@@ -40,7 +40,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <h4 className="mb-4 mt-8 text-xs font-bold uppercase tracking-[0.3em] text-white/40">{t.footer_nav}</h4>
+            <p className="mb-4 mt-8 text-xs font-bold uppercase tracking-[0.3em] text-white/55">{t.footer_nav}</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
               <li>
                 <Link to={href('blog')} className="text-sm text-white/65 transition-colors hover:text-ink-yellow" data-cursor>
@@ -62,19 +62,19 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-white/40">Contact</h4>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-white/55">Contact</p>
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-semibold text-ink-blue hover:underline" data-cursor>
               {CONTACT_EMAIL}
             </a>
             <div className="mt-4 space-y-1.5 text-xs text-white/50">
-              <a href={`tel:${CONTACT_PHONE_TEL}`} className="block hover:text-ink-yellow" data-cursor>
+              <a href={`tel:${CONTACT_PHONE_TEL}`} className="block py-1.5 hover:text-ink-yellow" data-cursor>
                 {CONTACT_PHONE}
               </a>
               <a
                 href={CONTACT_MAP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="block hover:text-ink-yellow"
+                className="block py-1.5 hover:text-ink-yellow"
                 data-cursor
               >
                 {CONTACT_ADDRESS}
@@ -91,7 +91,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/35 md:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 md:flex-row">
           <p>© {new Date().getFullYear()} INKOVA Communication. {t.footer_rights}</p>
           <p className="flex items-center gap-5">
             <Link to={href('legal')} className="hover:text-ink-yellow" data-cursor>{t.footer_legal}</Link>

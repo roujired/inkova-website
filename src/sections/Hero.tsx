@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
@@ -67,47 +68,36 @@ export default function Hero() {
       <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl grid-cols-1 items-center gap-10 px-6 pb-16 pt-32 lg:grid-cols-12 lg:pt-24">
         {/* Text */}
         <motion.div className="lg:col-span-6" style={reduce ? {} : { opacity: contentOpacity, y: contentY }}>
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
-            className="mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.38em] text-white/70"
+          <p
+            style={{ '--d': '0.25s' } as React.CSSProperties}
+            className="hero-rise mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.38em] text-white/70"
           >
             <span className="inline-block h-2 w-2 rounded-full bg-ink-yellow" />
             {t.hero_kicker}
             <span className="inline-block h-2 w-2 rounded-full bg-ink-magenta" />
-          </motion.p>
+          </p>
 
           <h1 className="font-display leading-[0.95] text-white" style={{ fontSize: 'clamp(2.6rem, 6.6vw, 6.2rem)' }}>
             {headline.map((word, i) => (
               <span key={i} className="-mb-[0.08em] inline-block overflow-hidden pb-[0.08em] align-top">
-                <motion.span
-                  className="inline-block"
-                  initial={{ y: '110%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.45 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <span className="hero-line inline-block" style={{ '--d': `${0.45 + i * 0.09}s` } as React.CSSProperties}>
                   {i === headline.length - 1 ? <span className="text-ink-blue">{word}</span> : word}
                   {i < headline.length - 1 && <span>&nbsp;</span>}
-                </motion.span>
+                </span>
               </span>
             ))}
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.1 }}
-            className="mt-7 max-w-lg text-base leading-relaxed text-white/75 md:text-lg"
+          <p
+            style={{ '--d': '1.1s' } as React.CSSProperties}
+            className="hero-rise mt-7 max-w-lg text-base leading-relaxed text-white/75 md:text-lg"
           >
             {t.hero_sub}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.3 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+          <div
+            style={{ '--d': '1.3s' } as React.CSSProperties}
+            className="hero-rise mt-10 flex flex-wrap items-center gap-4"
           >
             <Magnetic>
               <Link
@@ -128,23 +118,21 @@ export default function Hero() {
                 {t.nav_devis}
               </Link>
             </Magnetic>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Mosaic of real projects */}
-        <motion.div
+        <div
           aria-hidden
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative h-[60vh] lg:col-span-6 lg:h-[86vh]"
+          style={{ '--d': '0.5s' } as React.CSSProperties}
+          className="hero-slide relative h-[60vh] lg:col-span-6 lg:h-[86vh]"
         >
           <motion.div className="grid h-full grid-cols-3 gap-3 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]" style={reduce ? {} : { y: mosaicY }}>
             <Column tiles={TILES[0]} dir="up" speed={46} />
             <Column tiles={TILES[1]} dir="down" speed={58} />
             <Column tiles={TILES[2]} dir="up" speed={52} />
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -70,7 +70,7 @@ function LogoRow({ items, reverse, seconds }: { items: typeof CLIENTS; reverse?:
           <div key={i} className="flex h-20 shrink-0 items-center justify-center px-8 md:h-24 md:px-12" aria-hidden={i >= items.length}>
             {c.logo ? (
               <img
-                src={`/clients/${c.logo}.png`}
+                src={`/clients/${c.logo}.webp`}
                 alt={i < items.length ? c.name : ''}
                 decoding="async"
                 style={{ height: `calc(${logoHeight(c.logo)}px * var(--logo-scale, 1))` }}
@@ -90,8 +90,8 @@ export function ClientStrip() {
   const { lang } = useLang();
   const half = Math.ceil(CLIENTS.length / 2);
   return (
-    <section aria-label="Clients" className="[--logo-scale:0.8] md:[--logo-scale:1] border-y border-black/10 bg-ink-white py-10 text-ink-black md:py-14">
-      <p className="mb-6 text-center text-[11px] font-bold uppercase tracking-[0.35em] text-black/45">{TRUST[lang]}</p>
+    <section aria-label="Clients" className="[--logo-scale:0.8] md:[--logo-scale:1] overflow-hidden border-y border-black/10 bg-ink-white py-10 text-ink-black md:py-14">
+      <p className="mb-6 text-center text-[11px] font-bold uppercase tracking-[0.35em] text-black/60">{TRUST[lang]}</p>
       <LogoRow items={CLIENTS.slice(0, half)} seconds={55} />
       <LogoRow items={CLIENTS.slice(half)} seconds={60} reverse />
     </section>
@@ -187,7 +187,7 @@ export function Showreel() {
           <ol className="mt-10 space-y-3">
             {c.items.map((it, i) => (
               <li key={it} className="flex items-center gap-4 border-b border-black/10 pb-3">
-                <span className="font-display text-xs text-black/35">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-xs text-black/55">{String(i + 1).padStart(2, '0')}</span>
                 <span className="font-semibold">{it}</span>
               </li>
             ))}

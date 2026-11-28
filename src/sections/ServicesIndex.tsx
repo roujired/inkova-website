@@ -16,7 +16,7 @@ export default function ServicesIndex() {
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center">
               {NICHES.map((n) => (
-                <span key={n.id + dup} className="mx-6 flex items-center gap-6 text-sm font-bold uppercase tracking-[0.3em] text-white/40">
+                <span key={n.id + dup} className="mx-6 flex items-center gap-6 text-sm font-bold uppercase tracking-[0.3em] text-white/60">
                   {n.name}
                   <span className="inline-block h-2 w-2 rounded-full" style={{ background: ACCENT_HEX[n.accent] }} />
                 </span>

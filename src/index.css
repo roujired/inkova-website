@@ -91,6 +91,8 @@
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
+  html { overflow-x: clip; }
+
   body {
     background: var(--ink-black);
     color: var(--ink-white);
@@ -208,6 +210,17 @@
 @keyframes ink-bar-in {
   to { transform: scaleX(1); }
 }
+/* Hero entrance: pure CSS so the text shows before JavaScript loads (fast LCP). */
+.hero-rise { opacity: 0; transform: translateY(20px); animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards; }
+.hero-line { transform: translateY(110%); animation: hero-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards; }
+.hero-slide { opacity: 0; transform: translateX(40px); animation: hero-slide 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards; }
+@keyframes hero-rise { to { opacity: 1; transform: none; } }
+@keyframes hero-line { to { transform: none; } }
+@keyframes hero-slide { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-rise, .hero-line, .hero-slide { animation: none; opacity: 1; transform: none; } }
+
+/* Brand intro plays once per visit (index.html sets .no-intro afterwards). */
+.no-intro .ink-preloader { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ink-preloader { display: none; }
 }

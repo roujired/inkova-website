@@ -179,7 +179,7 @@ export default function Contact() {
             </div>
 
             <div className="mt-5">
-              <select name="budget" className={`${inputCls} appearance-none`} defaultValue="">
+              <select name="budget" aria-label={F.budgetOpt} className={`${inputCls} appearance-none`} defaultValue="">
                 <option value="" disabled>
                   {F.budgetOpt}
                 </option>
