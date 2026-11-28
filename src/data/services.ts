@@ -333,7 +333,7 @@ export const SERVICES: ServiceData[] = [
     ],
     hero: { slug: 'les-cahiers-du-praticien-campus-diabete', src: 'group-banner', kind: 'img' },
     gallery: [
-      F('asmaresp-race-arch', 'Départ d’une course organisée par A.SMA.RESP', 'Start of a race organised by A.SMA.RESP', 'انطلاق سباق نظمته A.SMA.RESP', 'Start eines von A.SMA.RESP organisierten Laufs'),
+      F('asmaresp-race-arch', 'Départ d’une course organisée par A.ASMA.RESP', 'Start of a race organised by A.ASMA.RESP', 'انطلاق سباق نظمته A.ASMA.RESP', 'Start eines von A.ASMA.RESP organisierten Laufs'),
       F('gala-event', 'Dîner de gala', 'Gala dinner', 'حفل عشاء', 'Galadinner'),
     ],
   },

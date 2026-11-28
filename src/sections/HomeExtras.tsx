@@ -9,19 +9,50 @@ import { useLang, type Lang } from '../lib/i18n';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Client names marquee — names only (logos come when the client folder is sorted). */
+/** Clients strip: real logos where we have the files, names for the rest (decisions doc §11). */
+const CLIENTS: { name: string; logo?: string }[] = [
+  { name: 'YUPA', logo: 'yupa' },
+  { name: 'ASTORIA' },
+  { name: 'A.ASMA.RESP', logo: 'a-asma-resp' },
+  { name: 'SDB COMMUNICATION' },
+  { name: 'AMK Onglerie', logo: 'amk-onglerie' },
+  { name: 'CAMPUS DIABÈTE' },
+  { name: 'Career Pro Kit', logo: 'career-pro-kit' },
+  { name: 'SPARTA', logo: 'sparta' },
+  { name: 'Doshberg', logo: 'doshberg' },
+  { name: 'SALVINO BEAUTY' },
+  { name: 'Woodhaus', logo: 'woodhaus' },
+  { name: 'Golden Tulip', logo: 'golden-tulip' },
+  { name: 'BOSCO' },
+  { name: 'Happy Donut', logo: 'happy-donut' },
+  { name: 'Le Simou Crêpe', logo: 'le-simou-crepe' },
+  { name: 'CRDS' },
+  { name: 'LOGE' },
+  { name: 'DAGUIANI' },
+  { name: 'ULTRA PACK' },
+];
+
 export function ClientStrip() {
-  const names = ['YUPA', 'ASTORIA', 'SDB COMMUNICATION', 'CAMPUS DIABÈTE', 'A.SMA.RESP', 'AMK ONGLERIE', 'CAREER PRO KIT', 'SALVINO BEAUTY', 'BOSCO', 'CRDS', 'DAGUIANI'];
-  const row = [...names, ...names];
+  const row = [...CLIENTS, ...CLIENTS];
   return (
-    <section aria-label="Clients" className="overflow-hidden border-y border-white/10 bg-ink-black py-7 text-white">
-      <div className="marquee flex w-max gap-14 whitespace-nowrap" style={{ direction: 'ltr' }}>
-        {row.map((n, i) => (
-          <span key={i} className="flex items-center gap-14 font-display text-xl text-white/35 md:text-2xl">
-            {n}
-            <span aria-hidden className={`h-2 w-2 rounded-full ${['bg-ink-blue', 'bg-ink-magenta', 'bg-ink-yellow'][i % 3]}`} />
-          </span>
-        ))}
+    <section aria-label="Clients" className="overflow-hidden border-y border-black/10 bg-ink-white py-8 text-ink-black">
+      <div className="animate-marquee flex w-max items-center gap-14 whitespace-nowrap md:gap-20" style={{ direction: "ltr", animationDuration: "60s" }}>
+        {row.map((c, i) =>
+          c.logo ? (
+            <img
+              key={i}
+              src={`/clients/${c.logo}.png`}
+              alt={i < CLIENTS.length ? c.name : ''}
+              aria-hidden={i >= CLIENTS.length}
+              loading="lazy"
+              className="h-10 w-auto max-w-[180px] object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-12"
+            />
+          ) : (
+            <span key={i} aria-hidden={i >= CLIENTS.length} className="font-display text-lg text-black/35 md:text-xl">
+              {c.name}
+            </span>
+          ),
+        )}
       </div>
     </section>
   );
