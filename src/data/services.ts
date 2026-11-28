@@ -38,7 +38,11 @@ export interface ServiceData {
   faq: { q: L; a: L }[];
   /** Hero visual: a project photo or video loop (work slug + media src). */
   hero?: { slug: string; src: string; kind: 'img' | 'video' };
+  /** Extra field photos (public/work/field/), shown as a "Sur le terrain" strip. */
+  gallery?: { src: string; alt: L }[];
 }
+
+const F = (src: string, fr: string, en: string, ar: string, de: string) => ({ src, alt: l(fr, en, ar, de) });
 
 export const SERVICES: ServiceData[] = [
   // ───────── 01 Print ─────────
@@ -64,6 +68,10 @@ export const SERVICES: ServiceData[] = [
       { q: l('Livrez-vous hors d’Algérie ?', 'Do you deliver outside Algeria?', 'هل توصلون خارج الجزائر؟', 'Liefern Sie ins Ausland?'), a: l('Oui. Le photowall de la Jugendsession de Schwyz (Suisse) a été imprimé à Alger et expédié en rouleaux.', 'Yes. The photo wall for the Jugendsession in Schwyz (Switzerland) was printed in Algiers and shipped in rolls.', 'نعم. طُبع جدار صور Jugendsession في شفيتس (سويسرا) في الجزائر وشُحن في لفائف.', 'Ja. Die Fotowand der Jugendsession in Schwyz (Schweiz) wurde in Algier gedruckt und gerollt versandt.') },
     ],
     hero: { slug: 'yupa-jugendsession-schwyz', src: 'backdrop-group', kind: 'img' },
+    gallery: [
+      F('banner-print', 'Impression d’une banderole grand format', 'Printing a large-format banner', 'طباعة لافتة كبيرة الحجم', 'Druck eines Großformat-Banners'),
+      F('stickers-plotter', 'Autocollants découpés au plotter pour un client', 'Plotter-cut stickers for a client', 'ملصقات مقصوصة بالبلوتر لأحد العملاء', 'Plotter-geschnittene Aufkleber für einen Kunden'),
+    ],
   },
   {
     key: 'offset-numerique',
@@ -154,6 +162,11 @@ export const SERVICES: ServiceData[] = [
       { q: l('Sur quels objets peut-on imprimer ?', 'Which items can you print on?', 'على أي أغراض يمكن الطباعة؟', 'Auf welchen Objekten können Sie drucken?'), a: l('Sur la plupart des surfaces rigides et planes. Envoyez-nous l’objet visé, nous confirmons la faisabilité.', 'On most flat, rigid surfaces. Tell us the item and we confirm feasibility.', 'على معظم الأسطح الصلبة والمسطحة. أخبرنا بالغرض وسنؤكد إمكانية الطباعة.', 'Auf den meisten festen, ebenen Flächen. Nennen Sie uns das Objekt, wir bestätigen die Machbarkeit.') },
       { q: l('Le rendu est-il durable ?', 'Is the result durable?', 'هل النتيجة دائمة؟', 'Ist das Ergebnis haltbar?'), a: l('Oui, l’impression UV offre une excellente résistance à l’usage.', 'Yes, UV printing offers excellent resistance to wear.', 'نعم، توفر الطباعة بالأشعة فوق البنفسجية مقاومة ممتازة للاستعمال.', 'Ja, UV-Druck ist sehr widerstandsfähig.') },
     ],
+    hero: { slug: 'field', src: 'sparta-dtf-uv', kind: 'img' },
+    gallery: [
+      F('sparta-dtf-uv', 'Stickers DTF-UV pour SPARTA', 'DTF-UV stickers for SPARTA', 'ملصقات DTF-UV لـ SPARTA', 'DTF-UV-Sticker für SPARTA'),
+      F('ultrapack-goodies', 'Stylos et blocs-notes Ultra Pack personnalisés en UV', 'Ultra Pack pens and notepads personalised with UV printing', 'أقلام ودفاتر Ultra Pack مخصصة بالطباعة UV', 'Ultra-Pack-Stifte und Notizblöcke mit UV-Druck'),
+    ],
   },
   {
     key: 'affichage-exterieur',
@@ -222,6 +235,10 @@ export const SERVICES: ServiceData[] = [
       { q: l('Quel matériau choisir ?', 'Which material should I choose?', 'أي مادة أختار؟', 'Welches Material soll ich wählen?'), a: l('Cela dépend de la durée d’usage, du lieu et du budget. Nous vous conseillons avant fabrication.', 'It depends on how long it will be used, where, and your budget. We advise you before production.', 'يعتمد ذلك على مدة الاستعمال والمكان والميزانية. ننصحك قبل التصنيع.', 'Das hängt von Nutzungsdauer, Ort und Budget ab. Wir beraten Sie vor der Fertigung.') },
       { q: l('Livrez-vous partout en Algérie ?', 'Do you deliver across Algeria?', 'هل توصلون إلى كل الجزائر؟', 'Liefern Sie in ganz Algerien?'), a: l('Oui, dans toutes les wilayas.', 'Yes, to every wilaya.', 'نعم، إلى جميع الولايات.', 'Ja, in alle Wilayas.') },
     ],
+    hero: { slug: 'field', src: 'loge-rollup', kind: 'img' },
+    gallery: [
+      F('loge-rollup', 'Roll-up pour LOGE', 'Roll-up banner for LOGE', 'رول أب لـ LOGE', 'Roll-up für LOGE'),
+    ],
   },
   {
     key: 'signaletique',
@@ -288,7 +305,10 @@ export const SERVICES: ServiceData[] = [
       { q: l('Quel est le délai habituel ?', 'What is the usual lead time?', 'ما هي المدة المعتادة؟', 'Wie lange dauert es normalerweise?'), a: l('Il dépend de l’objet et de la quantité ; nous vous le confirmons dans le devis.', 'It depends on the item and quantity; we confirm it in the quote.', 'يعتمد على الغرض والكمية، ونؤكده في عرض السعر.', 'Das hängt von Artikel und Menge ab; wir bestätigen es im Angebot.') },
       { q: l('Pouvez-vous proposer des idées ?', 'Can you suggest ideas?', 'هل يمكنكم اقتراح أفكار؟', 'Können Sie Ideen vorschlagen?'), a: l('Oui, selon votre budget, votre cible et l’occasion.', 'Yes, based on your budget, audience and occasion.', 'نعم، حسب ميزانيتك وجمهورك والمناسبة.', 'Ja, je nach Budget, Zielgruppe und Anlass.') },
     ],
-    hero: { slug: 'amk-onglerie', src: 'gift-card', kind: 'img' },
+    hero: { slug: 'field', src: 'ultrapack-goodies', kind: 'img' },
+    gallery: [
+      F('ultrapack-goodies', 'Goodies Ultra Pack : stylos et blocs-notes personnalisés en UV', 'Ultra Pack goodies: pens and notepads personalised with UV printing', 'هدايا Ultra Pack: أقلام ودفاتر مخصصة بالطباعة UV', 'Ultra-Pack-Werbeartikel: Stifte und Notizblöcke mit UV-Druck'),
+    ],
   },
   {
     key: 'organisation-evenements',
@@ -312,6 +332,10 @@ export const SERVICES: ServiceData[] = [
       { q: l('Pouvez-vous gérer seulement une partie ?', 'Can you handle just part of it?', 'هل يمكنكم التكفل بجزء فقط؟', 'Können Sie nur einen Teil übernehmen?'), a: l('Oui : identité seule, contenus seuls, ou accompagnement complet.', 'Yes: identity only, content only, or full support.', 'نعم: الهوية فقط، أو المحتوى فقط، أو المرافقة الكاملة.', 'Ja: nur Identität, nur Inhalte oder komplette Begleitung.') },
     ],
     hero: { slug: 'les-cahiers-du-praticien-campus-diabete', src: 'group-banner', kind: 'img' },
+    gallery: [
+      F('asmaresp-race-arch', 'Départ d’une course organisée par A.SMA.RESP', 'Start of a race organised by A.SMA.RESP', 'انطلاق سباق نظمته A.SMA.RESP', 'Start eines von A.SMA.RESP organisierten Laufs'),
+      F('gala-event', 'Dîner de gala', 'Gala dinner', 'حفل عشاء', 'Galadinner'),
+    ],
   },
   // ───────── 04 Design ─────────
   {

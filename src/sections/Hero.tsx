@@ -13,6 +13,7 @@ const TILES: { slug: string; src: string; kind: 'img' | 'video'; h: string }[][]
     { slug: 'dtf-gilets-crds-daguiani', src: 'press', kind: 'video', h: 'aspect-[9/14]' },
     { slug: 'les-cahiers-du-praticien-campus-diabete', src: 'magazine', kind: 'img', h: 'aspect-[4/3]' },
     { slug: 'astoria-ecsel-expo-2026', src: 'rollup', kind: 'img', h: 'aspect-[3/4]' },
+    { slug: 'field', src: 'sparta-dtf-uv', kind: 'img', h: 'aspect-[3/4]' },
   ],
   [
     { slug: 'astoria-ecsel-expo-2026', src: 'after', kind: 'img', h: 'aspect-[4/5]' },
@@ -26,6 +27,7 @@ const TILES: { slug: string; src: string; kind: 'img' | 'video'; h: string }[][]
     { slug: 'salvino-beauty-365', src: 'boxes', kind: 'img', h: 'aspect-[4/5]' },
     { slug: 'dtf-gilets-crds-daguiani', src: 'vest-back', kind: 'img', h: 'aspect-[3/4]' },
     { slug: 'amk-onglerie', src: 'guidelines', kind: 'img', h: 'aspect-[16/10]' },
+    { slug: 'field', src: 'ultrapack-goodies', kind: 'img', h: 'aspect-[3/4]' },
   ],
 ];
 

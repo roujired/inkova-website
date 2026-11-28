@@ -10,6 +10,8 @@ import { nicheByKey, ACCENT_HEX } from '../data/niches';
 import { useLang } from '../lib/i18n';
 import type { ServiceKey } from '../data/services';
 
+const FIELD = { fr: 'Sur le terrain', en: 'In the field', ar: 'من الميدان', de: 'Aus der Praxis' } as const;
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Faq({ items, dark = false }: { items: { q: Record<string, string>; a: Record<string, string> }[]; dark?: boolean }) {
@@ -125,6 +127,33 @@ export default function ServicePage({ serviceKey }: { serviceKey: ServiceKey }) 
           </ul>
         </div>
       </section>
+
+      {s.gallery && s.gallery.length > 0 && (
+        <section className="bg-ink-white pb-20 text-ink-black md:pb-28">
+          <div className="mx-auto max-w-7xl px-6">
+            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.3em] text-black/50">
+              <span className="h-[2px] w-10" style={{ background: accent }} />
+              {FIELD[lang]}
+            </p>
+            <div className={`mt-8 grid grid-cols-1 gap-6 ${s.gallery.length > 1 ? 'sm:grid-cols-2' : 'sm:max-w-xl'}`}>
+              {s.gallery.map((g, i) => (
+                <motion.figure
+                  key={g.src}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.7, delay: i * 0.08, ease }}
+                >
+                  <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-black/5">
+                    <MediaItem slug="field" src={g.src} kind="img" alt={g.alt[lang]} sizes="(max-width: 640px) 100vw, 50vw" />
+                  </div>
+                  <figcaption className="mt-3 text-sm text-black/60">{g.alt[lang]}</figcaption>
+                </motion.figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Proof */}
       {proof.length > 0 && (
