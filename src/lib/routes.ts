@@ -73,7 +73,7 @@ export const LIVE_PAGES: PageKey[] = [
 export const LANG_ORDER: Lang[] = ['fr', 'ar', 'en', 'de'];
 
 /** Blog is French-only until the translations are approved (decisions doc §7). */
-export const BLOG_LANGS: Lang[] = ['fr'];
+export const BLOG_LANGS: Lang[] = ['fr', 'en', 'ar', 'de'];
 
 /** Languages in which a page exists (used for hreflang, sitemap and the language switch). */
 export function langsFor(key: PageKey): Lang[] {

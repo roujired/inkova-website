@@ -36,7 +36,7 @@ export default function Header() {
 
   const LINKS: { key: PageKey; label: string }[] = [
     { key: 'work', label: t.nav_work },
-    ...(lang === 'fr' ? [{ key: 'blog' as PageKey, label: 'Blog' }] : []),
+    { key: 'blog' as PageKey, label: t.nav_blog },
     { key: 'about', label: t.nav_about },
     { key: 'contact', label: t.nav_contact },
   ];

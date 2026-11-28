@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { WorkCard } from '../components/WorkCards';
 import { Loop } from '../components/Media';
 import { PUBLIC_WORK } from '../data/work';
-import { POSTS } from '../data/blog';
-import { PostCard } from '../pages/BlogPages';
+import { postsFor } from '../data/blog';
+import { PostCard, BLOG_UI } from '../pages/BlogPages';
 import { useLang, type Lang } from '../lib/i18n';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -198,23 +198,24 @@ export function Showreel() {
   );
 }
 
-/** Latest articles (French only until the blog is translated). */
+/** Latest articles. */
 export function LatestPosts() {
   const { lang, href } = useLang();
-  if (lang !== 'fr') return null;
+  const u = BLOG_UI[lang];
+  const [a, ...b] = u.title.replace(/\.$/, '').split(' ');
   return (
     <section className="bg-ink-white text-ink-black">
       <div className="mx-auto max-w-7xl px-6 py-24">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-display leading-[1.0]" style={{ fontSize: 'clamp(2rem, 4.6vw, 3.6rem)' }}>
-            CONSEILS <span className="text-ink-magenta">DE TERRAIN.</span>
+            {a} <span className="text-ink-magenta">{b.join(' ')}.</span>
           </h2>
           <Link to={href('blog')} data-cursor className="rounded-full border border-black/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.22em] transition-colors hover:border-black">
-            Tous les articles →
+            {u.all}
           </Link>
         </div>
         <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-3">
-          {POSTS.slice(0, 3).map((p, i) => (
+          {postsFor(lang).slice(0, 3).map((p, i) => (
             <PostCard key={p.slug} p={p} i={i} />
           ))}
         </div>

@@ -1,10 +1,13 @@
 /**
- * Blog (decisions doc §7, phase P5). Articles are written in French first;
- * AR/EN/DE versions follow once Khaled approves the French text, so the blog
- * is only routed in French for now.
+ * Blog (decisions doc §7, phase P5). Articles are written in French (POSTS);
+ * AR/EN/DE texts live in blog.{ar,en,de}.ts and share slug, date, cover and links.
  * Rules: practical advice, no prices, no invented figures, only real Inkova facts.
  */
 import type { ServiceKey } from './services';
+import type { Lang } from '../lib/i18n';
+import { EN } from './blog.en';
+import { AR } from './blog.ar';
+import { DE } from './blog.de';
 
 export type Block =
   | { h: string }
@@ -287,4 +290,24 @@ export const POSTS: Post[] = [
   },
 ];
 
-export const postBySlug = (s: string) => POSTS.find((p) => p.slug === s);
+/** Translatable parts of a post. */
+export interface PostText {
+  title: string;
+  description: string;
+  excerpt: string;
+  alt: string;
+  body: Block[];
+}
+
+const TR: Record<Exclude<Lang, 'fr'>, Record<string, PostText>> = { en: EN, ar: AR, de: DE };
+
+/** Posts in the given language (falls back to French for any missing translation). */
+export function postsFor(lang: Lang): Post[] {
+  if (lang === 'fr') return POSTS;
+  return POSTS.map((p) => {
+    const t = TR[lang][p.slug];
+    return t ? { ...p, title: t.title, description: t.description, excerpt: t.excerpt, cover: { ...p.cover, alt: t.alt }, body: t.body } : p;
+  });
+}
+
+export const postBySlug = (s: string, lang: Lang = 'fr') => postsFor(lang).find((p) => p.slug === s);

@@ -78,9 +78,9 @@ const META: Partial<Record<PageKey, L<Meta>>> = {
   },
   blog: {
     fr: { title: 'Blog — Conseils impression, stands et communication | INKOVA', description: 'Guides pratiques sur l’impression grand format, le marquage textile, les stands de salon, la PLV et la préparation des fichiers, par INKOVA Communication.' },
-    en: { title: 'Blog — INKOVA Communication', description: 'Practical guides on printing, stands and communication.' },
-    ar: { title: 'المدونة — INKOVA Communication', description: 'أدلة عملية حول الطباعة والأجنحة والاتصال.' },
-    de: { title: 'Blog — INKOVA Communication', description: 'Praktische Ratgeber zu Druck, Messeständen und Kommunikation.' },
+    en: { title: 'Blog — Printing, booth and communication tips | INKOVA', description: 'Practical guides to large-format printing, textile branding, trade-show booths, point-of-sale displays and print-file preparation, by INKOVA Communication.' },
+    ar: { title: 'المدونة — نصائح الطباعة والأجنحة والاتصال | INKOVA', description: 'أدلة عملية حول الطباعة كبيرة الحجم، تخصيص المنسوجات، أجنحة المعارض، وسائل العرض في نقاط البيع وتحضير ملفات الطباعة، من INKOVA Communication.' },
+    de: { title: 'Blog — Tipps zu Druck, Messeständen und Kommunikation | INKOVA', description: 'Praktische Leitfäden zu Großformatdruck, Textilveredelung, Messeständen, POS-Displays und Druckdatenvorbereitung, von INKOVA Communication.' },
   },
   privacy: {
     fr: { title: 'Politique de confidentialité — INKOVA Communication', description: 'Comment INKOVA Communication traite les données transmises via ce site.' },
@@ -104,7 +104,7 @@ export function metaFor(key: PageKey, lang: Lang, param?: string): Meta {
     return { title: `${w.title[lang]} | INKOVA`, description: short(w.scope[lang]) };
   }
   if (key === 'post' && param) {
-    const p = postBySlug(param)!;
+    const p = postBySlug(param, lang)!;
     return { title: `${p.title} | INKOVA`, description: p.description };
   }
   const direct = META[key]?.[lang];
@@ -266,7 +266,7 @@ export function buildHead(key: PageKey, lang: Lang, param?: string): HeadData {
     });
     if (w.cover && w.coverKind !== 'video') og = `${SITE_URL}${mediaUrl(w.slug, w.cover)}`;
   } else if (key === 'post' && param) {
-    const p = postBySlug(param)!;
+    const p = postBySlug(param, lang)!;
     const img = `${SITE_URL}${mediaUrl(p.cover.slug, p.cover.src)}`;
     jsonLd.push({
       '@context': 'https://schema.org',

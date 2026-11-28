@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssr = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
-const { render, allRoutes, buildHead, headToHtml, pathFor, LANG_ORDER, SITE_URL, NICHE_DATA, metaFor, PUBLIC_WORK, SERVICES, POSTS, langsFor } = ssr;
+const { render, allRoutes, buildHead, headToHtml, pathFor, LANG_ORDER, SITE_URL, NICHE_DATA, metaFor, PUBLIC_WORK, SERVICES, POSTS, postsFor, langsFor } = ssr;
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
@@ -100,14 +100,14 @@ const llms = [
   '## Selected work (case studies)',
   ...PUBLIC_WORK.map((w) => `- [${w.client} (${w.place.en}, ${w.year})](${SITE_URL}${pathFor('case', fr, w.slug)}): ${w.title.en}. What INKOVA did: ${w.scope.en}`),
   '',
-  '## Guides (blog, French)',
-  ...POSTS.map((p) => `- [${p.title}](${SITE_URL}${pathFor('post', fr, p.slug)}): ${p.description}`),
+  '## Guides (blog, FR / EN / AR / DE)',
+  ...postsFor('en').map((p) => `- [${p.title}](${SITE_URL}${pathFor('post', 'en', p.slug)}) (FR: ${SITE_URL}${pathFor('post', fr, p.slug)}): ${p.description}`),
   '',
   '## Pages',
   `- [Work / Réalisations](${SITE_URL}${pathFor('work', fr)})`,
   `- [About / À propos](${SITE_URL}${pathFor('about', fr)})`,
   `- [FAQ](${SITE_URL}${pathFor('faq', fr)})`,
-  `- [Blog (French)](${SITE_URL}${pathFor('blog', fr)})`,
+  `- [Blog](${SITE_URL}${pathFor('blog', fr)})`,
   `- [Contact](${SITE_URL}${pathFor('contact', fr)})`,
   `- [Request a quote / Devis](${SITE_URL}${pathFor('quote', fr)})`,
   '',
