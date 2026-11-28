@@ -16,8 +16,9 @@ import {
 import Magnetic from '../components/Magnetic';
 import { useLang } from '../lib/i18n';
 import { FORM } from '../lib/formText';
+import { sendForm } from '../lib/sendForm';
 
-const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD', 'À définir'];
+const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD'];
 
 export default function Contact() {
   const NICHES = useNiches();
@@ -29,29 +30,35 @@ export default function Contact() {
   const toggle = (id: string) =>
     setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    if (f.get('botcheck')) return;
     const services = selected
       .map((id) => NICHES.find((n) => n.id === id)?.name)
       .filter(Boolean)
       .join(', ');
-    const body = [
-      `Nom : ${f.get('name')}`,
-      `Société : ${f.get('company') || '—'}`,
-      `Email : ${f.get('email')}`,
-      `Téléphone : ${f.get('phone') || '—'}`,
-      `Services souhaités : ${services || '—'}`,
-      `Budget : ${f.get('budget') || '—'}`,
-      '',
-      'Message :',
-      `${f.get('message')}`,
-    ].join('\n');
-    const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      `Nouveau projet — ${f.get('name')}`,
-    )}&body=${encodeURIComponent(body)}`;
-    window.location.href = url;
-    setSent(true);
+    setStatus('sending');
+    const r = await sendForm(`Nouveau message (site) — ${f.get('name')}`, {
+      Formulaire: 'Contact',
+      Langue: lang.toUpperCase(),
+      Nom: String(f.get('name') || ''),
+      Société: String(f.get('company') || '—'),
+      Email: String(f.get('email') || ''),
+      Téléphone: String(f.get('phone') || '—'),
+      'Services souhaités': services || '—',
+      Budget: String(f.get('budget') || '—'),
+      Message: String(f.get('message') || ''),
+    }, String(f.get('email') || ''));
+    if (r === 'ok') {
+      setSent(true);
+      setStatus('idle');
+      form.reset();
+      setSelected([]);
+    } else setStatus('error');
   };
 
   const inputCls =
@@ -78,8 +85,7 @@ export default function Contact() {
               <span className="text-ink-blue">{t.contact_title2}</span>
             </h2>
             <p className="mt-6 max-w-md text-sm md:text-base leading-relaxed text-black/60">
-              Un brief, une idée, un simple doute sur un support d’impression —
-              écrivez-nous, on répond vite (et avec le sourire).
+              {F.intro}
             </p>
 
             <div className="mt-10 space-y-5">
@@ -135,6 +141,7 @@ export default function Contact() {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="rounded-3xl border border-black/10 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)] md:p-9"
           >
+            <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <input required name="name" placeholder={F.name} className={inputCls} />
               <input name="company" placeholder={F.company} className={inputCls} />
@@ -144,7 +151,7 @@ export default function Contact() {
 
             <div className="mt-5">
               <span className="mb-2 block text-xs font-bold uppercase tracking-widest text-black/50">
-                Service(s) souhaité(s)
+                {F.servicesShort}
               </span>
               <div className="flex flex-wrap gap-2">
                 {NICHES.map((n) => {
@@ -172,9 +179,9 @@ export default function Contact() {
             <div className="mt-5">
               <select name="budget" className={`${inputCls} appearance-none`} defaultValue="">
                 <option value="" disabled>
-                  Budget estimé (optionnel)
+                  {F.budgetOpt}
                 </option>
-                {BUDGETS.map((b) => (
+                {[...BUDGETS, F.tbd].map((b) => (
                   <option key={b}>{b}</option>
                 ))}
               </select>
@@ -191,18 +198,17 @@ export default function Contact() {
             <Magnetic strength={0.2}>
               <button
                 type="submit"
+                disabled={status === 'sending'}
                 data-cursor
-                className="group relative mt-6 w-full overflow-hidden rounded-full bg-ink-blue px-8 py-4 text-sm font-bold uppercase tracking-widest text-white"
+                className="group relative mt-6 disabled:opacity-60 w-full overflow-hidden rounded-full bg-ink-blue px-8 py-4 text-sm font-bold uppercase tracking-widest text-white"
               >
                 <span className="absolute inset-0 translate-y-full bg-ink-magenta transition-transform duration-400 ease-out group-hover:translate-y-0" />
-                <span className="relative">{F.send}</span>
+                <span className="relative">{status === 'sending' ? F.sending : F.send}</span>
               </button>
             </Magnetic>
-            {sent && (
-              <p className="mt-3 text-center text-xs font-semibold text-ink-blue">
-                Votre logiciel e-mail va s’ouvrir — le message est pré-rempli.
-              </p>
-            )}
+            <p role="status" aria-live="polite" className={`mt-3 text-center text-sm font-semibold ${status === 'error' ? 'text-ink-magenta' : 'text-ink-blue'}`}>
+              {status === 'error' ? F.error : sent ? F.sentOk : ''}
+            </p>
           </motion.form>
         </div>
       </div>

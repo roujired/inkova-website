@@ -9,6 +9,7 @@ export const FORM: Record<
     timelines: string[]; required: string; thanks: string; thanksText: string; formKicker: string;
     heroSub: string; trust: [string, string][]; pillars: { title: string; desc: string }[];
     phoneLbl: string; address: string; backHome: string;
+    intro: string; servicesShort: string; budgetOpt: string; sending: string; sentOk: string; error: string;
   }
 > = {
   fr: {
@@ -17,8 +18,8 @@ export const FORM: Record<
     send: 'Envoyer le message', sendQuote: 'Envoyer ma demande', services: 'Quels services vous intéressent ?',
     budget: 'Budget estimé', timeline: 'Délai souhaité', tbd: 'À définir',
     timelines: ['Urgent (< 1 semaine)', '2 – 4 semaines', '1 – 3 mois'],
-    required: '* champs obligatoires. L’envoi ouvre votre messagerie avec le message pré-rempli, à destination de',
-    thanks: 'Merci !', thanksText: 'Votre messagerie devrait s’être ouverte avec votre demande pré-remplie. Il ne reste qu’à cliquer sur envoyer.',
+    required: '* champs obligatoires. Votre demande nous parvient directement à',
+    thanks: 'Merci !', thanksText: 'Votre demande est bien arrivée. Nous revenons vers vous avec une proposition claire.',
     formKicker: 'Formulaire de devis',
     heroSub: 'Impression, événementiel, design, digital : décrivez votre besoin, nous revenons vers vous avec une proposition claire.',
     trust: [['7', 'pôles d’expertise'], ['FR · AR · EN · DE', 'langues'], ['Alger', 'toute l’Algérie & international']],
@@ -28,6 +29,7 @@ export const FORM: Record<
       { title: 'Réactifs', desc: 'Un brief, une idée, un doute : écrivez-nous ou passez par WhatsApp, nous vous répondons rapidement.' },
     ],
     phoneLbl: 'Téléphone', address: 'Adresse', backHome: 'Retour à l’accueil INKOVA',
+    intro: 'Un brief, une idée, un simple doute sur un support d’impression : écrivez-nous, on répond vite (et avec le sourire).', servicesShort: 'Service(s) souhaité(s)', budgetOpt: 'Budget estimé (optionnel)', sending: 'Envoi…', sentOk: 'Message envoyé ! Nous revenons vers vous très vite.', error: 'L’envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp ou par e-mail.',
   },
   en: {
     name: 'Name *', fullName: 'Full name *', company: 'Company', email: 'Email *', phone: 'Phone', message: 'Your message *',
@@ -35,8 +37,8 @@ export const FORM: Record<
     send: 'Send message', sendQuote: 'Send my request', services: 'Which services are you interested in?',
     budget: 'Estimated budget', timeline: 'Desired timeline', tbd: 'To be defined',
     timelines: ['Urgent (< 1 week)', '2 – 4 weeks', '1 – 3 months'],
-    required: '* required fields. Sending opens your email app with the message pre-filled, addressed to',
-    thanks: 'Thank you!', thanksText: 'Your email app should have opened with your request pre-filled. Just press send.',
+    required: '* required fields. Your request is sent directly to',
+    thanks: 'Thank you!', thanksText: 'Your request has arrived. We will come back to you with a clear proposal.',
     formKicker: 'Quote form',
     heroSub: 'Print, events, design, digital: describe what you need and we will come back with a clear proposal.',
     trust: [['7', 'fields of expertise'], ['FR · AR · EN · DE', 'languages'], ['Algiers', 'all of Algeria & abroad']],
@@ -46,6 +48,7 @@ export const FORM: Record<
       { title: 'Responsive', desc: 'A brief, an idea, a doubt: email us or use WhatsApp, we reply quickly.' },
     ],
     phoneLbl: 'Phone', address: 'Address', backHome: 'Back to INKOVA home',
+    intro: 'A brief, an idea, a simple question about a print medium: write to us, we reply fast (and with a smile).', servicesShort: 'Service(s) needed', budgetOpt: 'Estimated budget (optional)', sending: 'Sending…', sentOk: 'Message sent! We will get back to you very soon.', error: 'Sending failed. Please try again or reach us on WhatsApp or by email.',
   },
   ar: {
     name: 'الاسم *', fullName: 'الاسم الكامل *', company: 'الشركة', email: 'البريد الإلكتروني *', phone: 'الهاتف', message: 'رسالتك *',
@@ -53,8 +56,8 @@ export const FORM: Record<
     send: 'إرسال الرسالة', sendQuote: 'إرسال طلبي', services: 'ما الخدمات التي تهمك؟',
     budget: 'الميزانية التقديرية', timeline: 'المدة المطلوبة', tbd: 'تُحدَّد لاحقًا',
     timelines: ['مستعجل (أقل من أسبوع)', '2 – 4 أسابيع', '1 – 3 أشهر'],
-    required: '* حقول إلزامية. يفتح الإرسال بريدك الإلكتروني مع رسالة جاهزة موجهة إلى',
-    thanks: 'شكرًا!', thanksText: 'يُفترض أن بريدك الإلكتروني قد فُتح مع طلبك جاهزًا. ما عليك سوى الضغط على إرسال.',
+    required: '* حقول إلزامية. يصلنا طلبك مباشرة على',
+    thanks: 'شكرًا!', thanksText: 'وصلنا طلبك. سنعود إليك بعرض واضح.',
     formKicker: 'استمارة عرض السعر',
     heroSub: 'طباعة، فعاليات، تصميم، رقمي: صف احتياجك وسنعود إليك بعرض واضح.',
     trust: [['7', 'أقطاب خبرة'], ['FR · AR · EN · DE', 'لغات'], ['الجزائر', 'كل الوطن والخارج']],
@@ -64,6 +67,7 @@ export const FORM: Record<
       { title: 'سرعة الاستجابة', desc: 'فكرة أو سؤال: راسلنا أو تواصل عبر واتساب، نرد عليك بسرعة.' },
     ],
     phoneLbl: 'الهاتف', address: 'العنوان', backHome: 'العودة إلى الصفحة الرئيسية',
+    intro: 'فكرة، موجز، أو سؤال بسيط عن وسيط طباعة: راسلنا، نرد بسرعة (وبابتسامة).', servicesShort: 'الخدمات المطلوبة', budgetOpt: 'الميزانية التقديرية (اختياري)', sending: 'جارٍ الإرسال…', sentOk: 'تم إرسال رسالتك! سنعود إليك قريبًا جدًا.', error: 'تعذّر الإرسال. أعد المحاولة أو تواصل معنا عبر واتساب أو البريد الإلكتروني.',
   },
   de: {
     name: 'Name *', fullName: 'Vollständiger Name *', company: 'Firma', email: 'E-Mail *', phone: 'Telefon', message: 'Ihre Nachricht *',
@@ -71,8 +75,8 @@ export const FORM: Record<
     send: 'Nachricht senden', sendQuote: 'Anfrage senden', services: 'Welche Leistungen interessieren Sie?',
     budget: 'Geschätztes Budget', timeline: 'Gewünschter Zeitraum', tbd: 'Noch offen',
     timelines: ['Dringend (< 1 Woche)', '2 – 4 Wochen', '1 – 3 Monate'],
-    required: '* Pflichtfelder. Beim Senden öffnet sich Ihr E-Mail-Programm mit der vorausgefüllten Nachricht an',
-    thanks: 'Danke!', thanksText: 'Ihr E-Mail-Programm sollte sich mit Ihrer vorausgefüllten Anfrage geöffnet haben. Nur noch auf Senden klicken.',
+    required: '* Pflichtfelder. Ihre Anfrage geht direkt an',
+    thanks: 'Danke!', thanksText: 'Ihre Anfrage ist eingegangen. Wir melden uns mit einem klaren Vorschlag.',
     formKicker: 'Angebotsformular',
     heroSub: 'Druck, Events, Design, Digital: Beschreiben Sie Ihren Bedarf, wir melden uns mit einem klaren Vorschlag.',
     trust: [['7', 'Kompetenzbereiche'], ['FR · AR · EN · DE', 'Sprachen'], ['Algier', 'ganz Algerien & international']],
@@ -82,5 +86,6 @@ export const FORM: Record<
       { title: 'Schnelle Antwort', desc: 'Ein Briefing, eine Idee, eine Frage: Schreiben Sie uns per E-Mail oder WhatsApp.' },
     ],
     phoneLbl: 'Telefon', address: 'Adresse', backHome: 'Zurück zur INKOVA-Startseite',
+    intro: 'Ein Briefing, eine Idee, eine Frage zu einem Druckmedium: Schreiben Sie uns, wir antworten schnell (und mit einem Lächeln).', servicesShort: 'Gewünschte Leistung(en)', budgetOpt: 'Geschätztes Budget (optional)', sending: 'Wird gesendet …', sentOk: 'Nachricht gesendet! Wir melden uns sehr bald.', error: 'Senden fehlgeschlagen. Bitte erneut versuchen oder per WhatsApp oder E-Mail melden.',
   },
 };

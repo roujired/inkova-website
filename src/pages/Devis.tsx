@@ -8,6 +8,7 @@ import LangSwitcher from '../components/LangSwitcher';
 import { scrollToId } from '../hooks/useLenis';
 import { useLang } from '../lib/i18n';
 import { FORM } from '../lib/formText';
+import { sendForm } from '../lib/sendForm';
 
 const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD'];
 const PILLAR_COLORS = ['#0391D1', '#FAE926', '#CB056C'];
@@ -30,32 +31,33 @@ export default function Devis() {
   const toggle = (id: string) =>
     setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    if (f.get('botcheck')) return;
     const services = selected
       .map((id) => NICHES.find((n) => n.id === id)?.name)
       .filter(Boolean)
       .join(', ');
-    const body = [
-      `Demande de devis — ${fmtSubmitTime()}`,
-      '',
-      `Nom : ${f.get('name')}`,
-      `Société : ${f.get('company') || '—'}`,
-      `Email : ${f.get('email')}`,
-      `Téléphone : ${f.get('phone') || '—'}`,
-      `Services souhaités : ${services || '—'}`,
-      `Budget estimé : ${budget || '—'}`,
-      `Délai souhaité : ${timeline || '—'}`,
-      '',
-      'Message :',
-      `${f.get('message') || '—'}`,
-    ].join('\n');
-    const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      `Demande de devis — ${f.get('name')}`,
-    )}&body=${encodeURIComponent(body)}`;
-    window.location.href = url;
-    setSent(true);
+    setStatus('sending');
+    const r = await sendForm(`Demande de devis — ${f.get('name')} — ${fmtSubmitTime()}`, {
+      Formulaire: 'Devis',
+      Langue: lang.toUpperCase(),
+      Nom: String(f.get('name') || ''),
+      Société: String(f.get('company') || '—'),
+      Email: String(f.get('email') || ''),
+      Téléphone: String(f.get('phone') || '—'),
+      'Services souhaités': services || '—',
+      'Budget estimé': budget || '—',
+      'Délai souhaité': timeline || '—',
+      Message: String(f.get('message') || '—'),
+    }, String(f.get('email') || ''));
+    if (r === 'ok') {
+      setSent(true);
+      setStatus('idle');
+    } else setStatus('error');
   };
 
   const inputCls =
@@ -227,6 +229,7 @@ export default function Devis() {
               onSubmit={onSubmit}
               className="space-y-8"
             >
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
               {/* Identity */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <input name="name" required placeholder={F.fullName} className={inputCls} data-cursor />
@@ -332,15 +335,19 @@ export default function Devis() {
               <Magnetic>
                 <button
                   type="submit"
+                  disabled={status === 'sending'}
                   data-cursor
-                  className="group relative w-full overflow-hidden rounded-full bg-ink-black px-8 py-4 text-sm font-bold uppercase tracking-widest text-white sm:w-auto"
+                  className="group relative w-full disabled:opacity-60 overflow-hidden rounded-full bg-ink-black px-8 py-4 text-sm font-bold uppercase tracking-widest text-white sm:w-auto"
                 >
                   <span className="absolute inset-0 translate-y-full bg-ink-yellow transition-transform duration-400 ease-out group-hover:translate-y-0" />
                   <span className="relative transition-colors duration-300 group-hover:text-black">
-                    {F.sendQuote}
+                    {status === 'sending' ? F.sending : F.sendQuote}
                   </span>
                 </button>
               </Magnetic>
+              {status === 'error' && (
+                <p role="alert" className="text-sm font-semibold text-ink-magenta">{F.error}</p>
+              )}
               <p className="text-xs text-black/40">
                 {F.required} {CONTACT_EMAIL}.
               </p>
