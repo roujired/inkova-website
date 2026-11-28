@@ -14,16 +14,23 @@ const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'YUPA', logo: 'yupa' },
   { name: 'ASTORIA' },
   { name: 'A.ASMA.RESP', logo: 'a-asma-resp' },
+  { name: 'Campus Diabète', logo: 'campus-diabete' },
   { name: 'SDB COMMUNICATION' },
   { name: 'AMK Onglerie', logo: 'amk-onglerie' },
-  { name: 'CAMPUS DIABÈTE' },
+  { name: 'All Plast', logo: 'all-plast' },
+  { name: 'UNDENIABLE' },
   { name: 'Career Pro Kit', logo: 'career-pro-kit' },
   { name: 'SPARTA', logo: 'sparta' },
+  { name: 'Winnpro', logo: 'winnpro' },
   { name: 'Doshberg', logo: 'doshberg' },
+  { name: 'Bosco', logo: 'bosco' },
   { name: 'SALVINO BEAUTY' },
+  { name: 'J.S.B', logo: 'jsb' },
   { name: 'Woodhaus', logo: 'woodhaus' },
+  { name: 'Saturne Export', logo: 'saturne-export' },
+  { name: 'Le Audin', logo: 'le-audin' },
   { name: 'Golden Tulip', logo: 'golden-tulip' },
-  { name: 'BOSCO' },
+  { name: 'GooBiro', logo: 'goobiro' },
   { name: 'Happy Donut', logo: 'happy-donut' },
   { name: 'Le Simou Crêpe', logo: 'le-simou-crepe' },
   { name: 'CRDS' },
@@ -36,7 +43,7 @@ export function ClientStrip() {
   const row = [...CLIENTS, ...CLIENTS];
   return (
     <section aria-label="Clients" className="overflow-hidden border-y border-black/10 bg-ink-white py-8 text-ink-black">
-      <div className="animate-marquee flex w-max items-center gap-14 whitespace-nowrap md:gap-20" style={{ direction: "ltr", animationDuration: "60s" }}>
+      <div className="animate-marquee flex w-max items-center gap-14 whitespace-nowrap md:gap-20" style={{ direction: "ltr", animationDuration: "90s" }}>
         {row.map((c, i) =>
           c.logo ? (
             <img
