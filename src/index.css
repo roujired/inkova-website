@@ -177,6 +177,8 @@
   to { transform: translateX(-50%); }
 }
 .animate-marquee { animation: marquee 28s linear infinite; }
+@keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.animate-marquee-reverse { animation: marquee-reverse 28s linear infinite; }
 
 /* Slow pulse for glow orbs */
 @keyframes floaty {
@@ -187,7 +189,7 @@
 
 /* Reduced motion: kill all decorative animation */
 @media (prefers-reduced-motion: reduce) {
-  .scrollcue-line, .animate-marquee, .animate-floaty { animation: none !important; }
+  .scrollcue-line, .animate-floaty { animation: none !important; }
   * { scroll-behavior: auto !important; }
 }
 

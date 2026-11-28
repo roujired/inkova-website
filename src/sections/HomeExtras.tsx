@@ -9,61 +9,92 @@ import { useLang, type Lang } from '../lib/i18n';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Clients strip: real logos where we have the files, names for the rest (decisions doc §11). */
+/** Clients: two rows of real logos moving in opposite directions (decisions doc §11). */
+/** Logo aspect ratios (width / height), used to give every logo the same visual weight. */
+const RATIO: Record<string, number> = {"a-asma-resp": 4.8, "all-plast": 1.621, "amk-onglerie": 3.225, "astoria": 0.867, "bosco": 1.754, "campus-diabete": 2.279, "career-pro-kit": 1.004, "dhl": 7.058, "elysium": 1.029, "golden-tulip": 7.016, "goobiro": 1.617, "jsb": 0.954, "le-audin": 2.583, "le-simou-crepe": 0.933, "msl-designs": 5.696, "salvino-beauty": 1.454, "saonorl": 6.879, "saturne-export": 4.092, "sdb-communication": 5.839, "sheout": 7.389, "sparta": 2.025, "undeniable": 11.863, "winnpro": 4.608, "woodhaus": 1.012, "yupa": 0.887};
+
 const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'YUPA', logo: 'yupa' },
-  { name: 'ASTORIA' },
+  { name: 'Astoria', logo: 'astoria' },
   { name: 'A.ASMA.RESP', logo: 'a-asma-resp' },
   { name: 'Campus Diabète', logo: 'campus-diabete' },
-  { name: 'SDB COMMUNICATION' },
+  { name: 'SARL SDB Communication', logo: 'sdb-communication' },
   { name: 'AMK Onglerie', logo: 'amk-onglerie' },
   { name: 'All Plast', logo: 'all-plast' },
-  { name: 'UNDENIABLE' },
-  { name: 'DHL' },
+  { name: 'Undeniable', logo: 'undeniable' },
+  { name: 'DHL', logo: 'dhl' },
   { name: 'Elysium', logo: 'elysium' },
-  { name: 'SAONORL' },
+  { name: 'SAONORL', logo: 'saonorl' },
   { name: 'Career Pro Kit', logo: 'career-pro-kit' },
   { name: 'SPARTA', logo: 'sparta' },
   { name: 'Winnpro', logo: 'winnpro' },
   { name: 'Bosco', logo: 'bosco' },
-  { name: 'SALVINO BEAUTY' },
+  { name: 'Salvino Beauty', logo: 'salvino-beauty' },
   { name: 'J.S.B', logo: 'jsb' },
   { name: 'Woodhaus', logo: 'woodhaus' },
-  { name: 'Saturne Export', logo: 'saturne-export' },
+  { name: 'SARL Saturne Export', logo: 'saturne-export' },
   { name: 'Le Audin', logo: 'le-audin' },
   { name: 'Golden Tulip', logo: 'golden-tulip' },
   { name: 'GooBiro', logo: 'goobiro' },
   { name: 'Le Simou Crêpe', logo: 'le-simou-crepe' },
-  { name: 'SHEOUT' },
-  { name: 'MSL DESIGNS' },
+  { name: 'SheOut', logo: 'sheout' },
+  { name: 'MSL Designs', logo: 'msl-designs' },
   { name: 'CRDS' },
   { name: 'LOGE' },
   { name: 'DAGUIANI' },
   { name: 'ULTRA PACK' },
 ];
 
-export function ClientStrip() {
-  const row = [...CLIENTS, ...CLIENTS];
+const TRUST: Record<Lang, string> = {
+  fr: 'Ils nous ont fait confiance',
+  en: 'They trusted us',
+  ar: 'وثقوا بنا',
+  de: 'Sie haben uns vertraut',
+};
+
+/** Same visual area for every logo: wide wordmarks get shorter, square marks taller. */
+function logoHeight(logo: string) {
+  const r = RATIO[logo] ?? 2;
+  return Math.round(Math.min(58, Math.max(22, Math.sqrt(4400 / r))));
+}
+
+function LogoRow({ items, reverse, seconds }: { items: typeof CLIENTS; reverse?: boolean; seconds: number }) {
+  const row = [...items, ...items];
   return (
-    <section aria-label="Clients" className="overflow-hidden border-y border-black/10 bg-ink-white py-8 text-ink-black">
-      <div className="animate-marquee flex w-max items-center gap-14 whitespace-nowrap md:gap-20" style={{ direction: "ltr", animationDuration: "90s" }}>
-        {row.map((c, i) =>
-          c.logo ? (
-            <img
-              key={i}
-              src={`/clients/${c.logo}.png`}
-              alt={i < CLIENTS.length ? c.name : ''}
-              aria-hidden={i >= CLIENTS.length}
-              loading="lazy"
-              className="h-10 w-auto max-w-[180px] object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-12"
-            />
-          ) : (
-            <span key={i} aria-hidden={i >= CLIENTS.length} className="font-display text-lg text-black/35 md:text-xl">
-              {c.name}
-            </span>
-          ),
-        )}
+    <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      <div
+        className={`flex w-max items-center group-hover:[animation-play-state:paused] ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'}`}
+        style={{ direction: 'ltr', animationDuration: `${seconds}s` }}
+      >
+        {row.map((c, i) => (
+          <div key={i} className="flex h-20 shrink-0 items-center justify-center px-8 md:h-24 md:px-12" aria-hidden={i >= items.length}>
+            {c.logo ? (
+              <img
+                src={`/clients/${c.logo}.png`}
+                alt={i < items.length ? c.name : ''}
+                loading="lazy"
+                decoding="async"
+                style={{ height: `calc(${logoHeight(c.logo)}px * var(--logo-scale, 1))` }}
+                className="w-auto object-contain transition-transform duration-300 hover:scale-110"
+              />
+            ) : (
+              <span className="font-display text-lg tracking-wide text-black/40 md:text-xl">{c.name}</span>
+            )}
+          </div>
+        ))}
       </div>
+    </div>
+  );
+}
+
+export function ClientStrip() {
+  const { lang } = useLang();
+  const half = Math.ceil(CLIENTS.length / 2);
+  return (
+    <section aria-label="Clients" className="[--logo-scale:0.8] md:[--logo-scale:1] border-y border-black/10 bg-ink-white py-10 text-ink-black md:py-14">
+      <p className="mb-6 text-center text-[11px] font-bold uppercase tracking-[0.35em] text-black/45">{TRUST[lang]}</p>
+      <LogoRow items={CLIENTS.slice(0, half)} seconds={55} />
+      <LogoRow items={CLIENTS.slice(half)} seconds={60} reverse />
     </section>
   );
 }
