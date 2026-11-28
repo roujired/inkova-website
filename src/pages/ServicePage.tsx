@@ -135,7 +135,7 @@ export default function ServicePage({ serviceKey }: { serviceKey: ServiceKey }) 
               <span className="h-[2px] w-10" style={{ background: accent }} />
               {FIELD[lang]}
             </p>
-            <div className={`mt-8 grid grid-cols-1 gap-6 ${s.gallery.length > 1 ? 'sm:grid-cols-2' : 'sm:max-w-xl'}`}>
+            <div className={`mt-8 grid grid-cols-1 gap-6 ${s.gallery.length > 2 ? 'sm:grid-cols-2 lg:grid-cols-3' : s.gallery.length > 1 ? 'sm:grid-cols-2' : 'sm:max-w-xl'}`}>
               {s.gallery.map((g, i) => (
                 <motion.figure
                   key={g.src}

@@ -100,15 +100,6 @@ export const FAQ: { q: L; a: L }[] = [
     ),
   },
   {
-    q: l('Y a-t-il une quantité minimum ?', 'Is there a minimum quantity?', 'هل هناك حد أدنى للكمية؟', 'Gibt es eine Mindestmenge?'),
-    a: l(
-      'Cela dépend de la technique. Le DTF et l’impression numérique conviennent aux petites séries ; la sérigraphie et l’offset deviennent intéressants sur de plus grandes quantités. Nous vous orientons selon votre besoin.',
-      'It depends on the technique. DTF and digital printing suit short runs; screen printing and offset pay off on larger quantities. We guide you based on your need.',
-      'يعتمد ذلك على التقنية. تناسب طباعة DTF والطباعة الرقمية الكميات الصغيرة، بينما تصبح الطباعة بالشاشة والأوفست مجدية في الكميات الكبيرة. نوجّهك حسب احتياجك.',
-      'Das hängt von der Technik ab. DTF und Digitaldruck eignen sich für Kleinserien; Siebdruck und Offset lohnen sich bei größeren Mengen. Wir beraten Sie je nach Bedarf.',
-    ),
-  },
-  {
     q: l('Assurez-vous la pose sur site ?', 'Do you handle on-site installation?', 'هل تتكفلون بالتركيب في الموقع؟', 'Übernehmen Sie die Montage vor Ort?'),
     a: l(
       'Oui : habillage de stands, bâches, adhésifs et signalétique. Pour Astoria, nous avons habillé les murs du stand la nuit avant l’ouverture du salon.',

@@ -71,6 +71,7 @@ export const SERVICES: ServiceData[] = [
     gallery: [
       F('banner-print', 'Impression d’une banderole grand format', 'Printing a large-format banner', 'طباعة لافتة كبيرة الحجم', 'Druck eines Großformat-Banners'),
       F('stickers-plotter', 'Autocollants découpés au plotter pour un client', 'Plotter-cut stickers for a client', 'ملصقات مقصوصة بالبلوتر لأحد العملاء', 'Plotter-geschnittene Aufkleber für einen Kunden'),
+      F('dhl-poster', 'Affiche grand format DHL', 'DHL large-format poster', 'ملصق كبير الحجم لـ DHL', 'DHL-Großformatplakat'),
     ],
   },
   {
@@ -95,6 +96,11 @@ export const SERVICES: ServiceData[] = [
       { q: l('Faites-vous aussi le design ?', 'Do you also do the design?', 'هل تقومون بالتصميم أيضًا؟', 'Gestalten Sie auch?'), a: l('Oui, si vous le souhaitez : nous concevons et imprimons, comme pour le kit complet d’AMK Onglerie.', 'Yes, if you wish: we design and print, as for AMK Onglerie’s complete kit.', 'نعم، إن رغبت: نصمّم ونطبع، كما في مجموعة AMK Onglerie الكاملة.', 'Ja, auf Wunsch gestalten und drucken wir, wie beim kompletten Kit von AMK Onglerie.') },
     ],
     hero: { slug: 'amk-onglerie', src: 'flatlay', kind: 'img' },
+    gallery: [
+      F('sheout-thank-you-cards', 'Cartes de remerciement SheOut (conception et impression)', 'SheOut thank-you cards (design and print)', 'بطاقات شكر SheOut (تصميم وطباعة)', 'SheOut-Dankeskarten (Gestaltung und Druck)'),
+      F('sheout-friends-cards', 'Cartes de parrainage SheOut', 'SheOut refer-a-friend cards', 'بطاقات إحالة SheOut', 'SheOut-Empfehlungskarten'),
+      F('m-designs-business-card', 'Cartes de visite MSL Designs', 'MSL Designs business cards', 'بطاقات أعمال MSL Designs', 'Visitenkarten MSL Designs'),
+    ],
   },
   {
     key: 'serigraphie',
@@ -170,6 +176,7 @@ export const SERVICES: ServiceData[] = [
   },
   {
     key: 'affichage-exterieur',
+    hero: { slug: 'field', src: 'dhl-poster', kind: 'img' },
     niche: 'print',
     slug: l('affichage-exterieur', 'outdoor-advertising', 'outdoor-advertising', 'aussenwerbung'),
     title: l('Affichage extérieur & écrans publicitaires', 'Outdoor advertising & screens', 'الإعلانات الخارجية والشاشات', 'Außenwerbung & Werbebildschirme'),
@@ -213,6 +220,9 @@ export const SERVICES: ServiceData[] = [
       { q: l('Travaillez-vous à partir de nos fichiers ?', 'Do you work from our files?', 'هل تعملون انطلاقًا من ملفاتنا؟', 'Arbeiten Sie mit unseren Dateien?'), a: l('Oui, ou nous concevons l’habillage pour vous.', 'Yes, or we design the dressing for you.', 'نعم، أو نصمم التكسية لكم.', 'Ja, oder wir gestalten das Design für Sie.') },
     ],
     hero: { slug: 'astoria-ecsel-expo-2026', src: 'after', kind: 'img' },
+    gallery: [
+      F('all-plast-stand', 'Visuel de stand All Plast (conception et impression)', 'All Plast stand visual (design and print)', 'تصميم جناح All Plast (تصميم وطباعة)', 'All-Plast-Standgrafik (Gestaltung und Druck)'),
+    ],
   },
   {
     key: 'plv',
@@ -238,6 +248,7 @@ export const SERVICES: ServiceData[] = [
     hero: { slug: 'field', src: 'loge-rollup', kind: 'img' },
     gallery: [
       F('loge-rollup', 'Roll-up pour LOGE', 'Roll-up banner for LOGE', 'رول أب لـ LOGE', 'Roll-up für LOGE'),
+      F('all-plast-rollup', 'Roll-up All Plast (conception et impression)', 'All Plast roll-up (design and print)', 'رول أب All Plast (تصميم وطباعة)', 'All-Plast-Roll-up (Gestaltung und Druck)'),
     ],
   },
   {
@@ -335,6 +346,7 @@ export const SERVICES: ServiceData[] = [
     gallery: [
       F('asmaresp-race-arch', 'Départ d’une course organisée par A.ASMA.RESP', 'Start of a race organised by A.ASMA.RESP', 'انطلاق سباق نظمته A.ASMA.RESP', 'Start eines von A.ASMA.RESP organisierten Laufs'),
       F('gala-event', 'Dîner de gala', 'Gala dinner', 'حفل عشاء', 'Galadinner'),
+      F('saonorl-congress-poster', '11e congrès SAONORL : conception, planification et suivi technique', '11th SAONORL congress: design, planning and technical support', 'المؤتمر الحادي عشر لـ SAONORL: تصميم وتخطيط ومتابعة تقنية', '11. SAONORL-Kongress: Gestaltung, Planung und technische Betreuung'),
     ],
   },
   // ───────── 04 Design ─────────
@@ -360,6 +372,13 @@ export const SERVICES: ServiceData[] = [
       { q: l('Recevrai-je les fichiers sources ?', 'Will I get the source files?', 'هل سأحصل على الملفات المصدرية؟', 'Bekomme ich die Quelldateien?'), a: l('Oui : vectoriels (SVG, PDF) et formats web (PNG).', 'Yes: vector (SVG, PDF) and web formats (PNG).', 'نعم: ملفات متجهة (SVG، PDF) وصيغ الويب (PNG).', 'Ja: Vektor (SVG, PDF) und Webformate (PNG).') },
     ],
     hero: { slug: 'amk-onglerie', src: 'guidelines', kind: 'img' },
+    gallery: [
+      F('winnpro-logo', 'Logo et déclinaisons pour Winnpro', 'Logo and variations for Winnpro', 'شعار Winnpro وتنويعاته', 'Logo und Varianten für Winnpro'),
+      F('jsb-logo', 'Écusson du club J.S.B', 'J.S.B club crest', 'شعار نادي J.S.B', 'Vereinswappen J.S.B'),
+      F('saturne-export-identity', 'Identité de SARL Saturne Export : palette, logo, typographie', 'SARL Saturne Export identity: palette, logo, typography', 'هوية SARL Saturne Export: الألوان، الشعار، الخط', 'Identität von SARL Saturne Export: Palette, Logo, Typografie'),
+      F('goobiro-logo', 'Logo GooBiro sur fonds de couleur', 'GooBiro logo on colour backgrounds', 'شعار GooBiro على خلفيات ملونة', 'GooBiro-Logo auf Farbflächen'),
+      F('dr-kherroubi-sticker', 'Monogramme et sticker pour Dr Kherroubi Khadidja', 'Monogram and sticker for Dr Kherroubi Khadidja', 'مونوغرام وملصق للدكتورة خروبي خديجة', 'Monogramm und Sticker für Dr. Kherroubi Khadidja'),
+    ],
   },
   {
     key: 'conception-graphique',
@@ -383,6 +402,10 @@ export const SERVICES: ServiceData[] = [
       { q: l('Travaillez-vous en arabe ?', 'Do you work in Arabic?', 'هل تعملون بالعربية؟', 'Arbeiten Sie auf Arabisch?'), a: l('Oui, en français, arabe, anglais et allemand.', 'Yes, in French, Arabic, English and German.', 'نعم، بالفرنسية والعربية والإنجليزية والألمانية.', 'Ja, auf Französisch, Arabisch, Englisch und Deutsch.') },
     ],
     hero: { slug: 'les-cahiers-du-praticien-campus-diabete', src: 'magazine', kind: 'img' },
+    gallery: [
+      F('dhl-poster', 'Affiche promotionnelle DHL (conception et impression)', 'DHL promotional poster (design and print)', 'ملصق ترويجي لـ DHL (تصميم وطباعة)', 'DHL-Werbeplakat (Gestaltung und Druck)'),
+      F('saonorl-congress-poster', 'Affiche du 11e congrès SAONORL', 'Poster for the 11th SAONORL congress', 'ملصق المؤتمر الحادي عشر لـ SAONORL', 'Plakat des 11. SAONORL-Kongresses'),
+    ],
   },
   // ───────── 05 Digital ─────────
   {
