@@ -186,7 +186,7 @@ export function ContactPage() {
           <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 md:aspect-[21/9]">
             <iframe
               title={q.map}
-              src="https://www.google.com/maps?q=Route%20de%20Birtouta%2C%20Khra%C3%AFcia%2016103%2C%20Alger&output=embed"
+              src="https://www.google.com/maps?q=INKOVA%20Communication%4036.6630265%2C2.9873287&ll=36.6630265,2.9873287&z=17&output=embed"
               className="h-full w-full"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

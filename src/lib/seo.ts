@@ -154,6 +154,8 @@ function organization(lang: Lang) {
       addressRegion: 'Alger',
       addressCountry: 'DZ',
     },
+    geo: { '@type': 'GeoCoordinates', latitude: 36.6630265, longitude: 2.9873287 },
+    hasMap: CONTACT_MAP_URL,
     areaServed: [{ '@type': 'Country', name: 'Algeria' }, 'International'],
     knowsLanguage: ['fr', 'ar', 'en', 'de'],
     sameAs: [INSTAGRAM_URL, LINKEDIN_URL, CONTACT_MAP_URL],
