@@ -1,6 +1,6 @@
 import Logo from '../components/Logo';
 import {
-  NICHES,
+  useNiches,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
@@ -11,38 +11,40 @@ import {
   LINKEDIN_URL,
   LINKEDIN_HANDLE,
 } from '../data/content';
-import { scrollToId } from '../hooks/useLenis';
+import { Link } from 'react-router';
 import { useLang } from '../lib/i18n';
 
 export default function Footer() {
-  const { t } = useLang();
+  const NICHES = useNiches();
+  const { t, href } = useLang();
   return (
     <footer className="relative border-t border-white/10 bg-ink-black text-white">
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div>
-            <Logo className="text-2xl" />
+            <Logo height={84} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/50">
               {t.footer_tagline}
             </p>
           </div>
           <div>
-            <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-white/40">Navigation</h4>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
-              <li>
-                <button onClick={() => scrollToId('agence')} className="text-sm text-white/65 transition-colors hover:text-ink-yellow" data-cursor>
-                  {t.nav_agence}
-                </button>
-              </li>
+            <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-white/40">{t.footer_services}</h4>
+            <ul className="space-y-2.5">
               {NICHES.map((n) => (
-                <li key={n.id}>
-                  <button
-                    onClick={() => scrollToId(`niche-${n.id}`)}
-                    className="text-left text-sm text-white/65 transition-colors hover:text-ink-yellow"
-                    data-cursor
-                  >
+                <li key={n.key}>
+                  <Link to={href(n.key)} className="text-sm text-white/65 transition-colors hover:text-ink-yellow" data-cursor>
                     {n.name}
-                  </button>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h4 className="mb-4 mt-8 text-xs font-bold uppercase tracking-[0.3em] text-white/40">{t.footer_nav}</h4>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+              {(['work', 'about', 'contact', 'quote'] as const).map((k) => (
+                <li key={k}>
+                  <Link to={href(k)} className="text-sm text-white/65 transition-colors hover:text-ink-yellow" data-cursor>
+                    {{ work: t.nav_work, about: t.nav_about, contact: t.nav_contact, quote: t.nav_devis }[k]}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -78,12 +80,15 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/35 md:flex-row">
-          <p>© 2026 INKOVA Communication. Tous droits réservés.</p>
-          <p className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 rounded-full bg-ink-blue" />
-            <span className="inline-block h-2 w-2 rounded-full bg-ink-yellow" />
-            <span className="inline-block h-2 w-2 rounded-full bg-ink-magenta" />
-            Conçu avec une bonne dose de fun
+          <p>© {new Date().getFullYear()} INKOVA Communication. {t.footer_rights}</p>
+          <p className="flex items-center gap-5">
+            <Link to={href('legal')} className="hover:text-ink-yellow" data-cursor>{t.footer_legal}</Link>
+            <Link to={href('privacy')} className="hover:text-ink-yellow" data-cursor>{t.footer_privacy}</Link>
+            <span className="flex items-center gap-1.5" aria-hidden>
+              <span className="inline-block h-2 w-2 rounded-full bg-ink-blue" />
+              <span className="inline-block h-2 w-2 rounded-full bg-ink-yellow" />
+              <span className="inline-block h-2 w-2 rounded-full bg-ink-magenta" />
+            </span>
           </p>
         </div>
       </div>

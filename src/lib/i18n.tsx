@@ -1,4 +1,6 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
+import { pathFor, type PageKey } from './routes';
 
 export type Lang = 'fr' | 'en' | 'ar' | 'de';
 
@@ -16,6 +18,11 @@ export const LANGS: { code: Lang; label: string }[] = [
  */
 export const T = {
   fr: {
+    chapter: 'Pôle', services_word: 'services', discover_niche: 'Découvrir le pôle',
+    nav_home: 'Accueil', nav_work: 'R\u00e9alisations', nav_about: '\u00c0 propos', nav_faq: 'FAQ', nav_blog: 'Blog', nav_menu: 'Menu',
+    footer_nav: 'Navigation', footer_services: 'Services', footer_legal: 'Mentions l\u00e9gales', footer_privacy: 'Confidentialit\u00e9', footer_rights: 'Tous droits r\u00e9serv\u00e9s.',
+    cta_quote_for: 'Demander un devis', see_work: 'Voir nos r\u00e9alisations', services_of: 'Nos services', related_work: 'Projets li\u00e9s', back_home: 'Retour \u00e0 l\u2019accueil',
+    nf_title: 'PAGE INTROUVABLE.', nf_sub: 'Cette page n\u2019existe pas ou a \u00e9t\u00e9 d\u00e9plac\u00e9e.',
     nav_agence: 'L\u2019agence', nav_services: 'Services', nav_process: 'Process', nav_pourquoi: 'Pourquoi Inkova', nav_contact: 'Contact',
     nav_devis: 'Devis gratuit', nav_back: '\u2190 Retour au site',
     hero_kicker: 'Agence de publicit\u00e9 \u2014 Alg\u00e9rie',
@@ -32,6 +39,11 @@ export const T = {
     footer_tagline: 'Agence de publicit\u00e9 active sur le march\u00e9 alg\u00e9rien \u2014 strat\u00e9gie, cr\u00e9ation, production et \u00e9v\u00e9nementiel sous un m\u00eame toit.',
   },
   en: {
+    chapter: 'Field', services_word: 'services', discover_niche: 'Explore this field',
+    nav_home: 'Home', nav_work: 'Work', nav_about: 'About', nav_faq: 'FAQ', nav_blog: 'Blog', nav_menu: 'Menu',
+    footer_nav: 'Navigation', footer_services: 'Services', footer_legal: 'Legal notice', footer_privacy: 'Privacy', footer_rights: 'All rights reserved.',
+    cta_quote_for: 'Request a quote', see_work: 'See our work', services_of: 'Our services', related_work: 'Related projects', back_home: 'Back to home',
+    nf_title: 'PAGE NOT FOUND.', nf_sub: 'This page does not exist or has moved.',
     nav_agence: 'Agency', nav_services: 'Services', nav_process: 'Process', nav_pourquoi: 'Why Inkova', nav_contact: 'Contact',
     nav_devis: 'Free quote', nav_back: '\u2190 Back to site',
     hero_kicker: 'Advertising agency \u2014 Algeria',
@@ -48,6 +60,11 @@ export const T = {
     footer_tagline: 'An advertising agency active in Algeria \u2014 strategy, creative, production and events under one roof.',
   },
   ar: {
+    chapter: 'القطب', services_word: 'خدمات', discover_niche: 'اكتشف هذا القطب',
+    nav_home: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', nav_work: '\u0623\u0639\u0645\u0627\u0644\u0646\u0627', nav_about: '\u0645\u0646 \u0646\u062d\u0646', nav_faq: '\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0634\u0627\u0626\u0639\u0629', nav_blog: '\u0627\u0644\u0645\u062f\u0648\u0646\u0629', nav_menu: '\u0627\u0644\u0642\u0627\u0626\u0645\u0629',
+    footer_nav: '\u0627\u0644\u062a\u0635\u0641\u062d', footer_services: '\u0627\u0644\u062e\u062f\u0645\u0627\u062a', footer_legal: '\u0627\u0644\u0625\u0634\u0639\u0627\u0631 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a', footer_privacy: '\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629', footer_rights: '\u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629.',
+    cta_quote_for: '\u0627\u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631', see_work: '\u0634\u0627\u0647\u062f \u0623\u0639\u0645\u0627\u0644\u0646\u0627', services_of: '\u062e\u062f\u0645\u0627\u062a\u0646\u0627', related_work: '\u0645\u0634\u0627\u0631\u064a\u0639 \u0630\u0627\u062a \u0635\u0644\u0629', back_home: '\u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
+    nf_title: '\u0627\u0644\u0635\u0641\u062d\u0629 \u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f\u0629.', nf_sub: '\u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629 \u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f\u0629 \u0623\u0648 \u062a\u0645 \u0646\u0642\u0644\u0647\u0627.',
     nav_agence: '\u0627\u0644\u0648\u0643\u0627\u0644\u0629', nav_services: '\u0627\u0644\u062e\u062f\u0645\u0627\u062a', nav_process: '\u0627\u0644\u0645\u0646\u0647\u062c\u064a\u0629', nav_pourquoi: '\u0644\u0645\u0627\u0630\u0627 \u0625\u0646\u0643\u0648\u0641\u0627', nav_contact: '\u0627\u062a\u0635\u0644 \u0628\u0646\u0627',
     nav_devis: '\u0639\u0631\u0636 \u0633\u0639\u0631 \u0645\u062c\u0627\u0646\u064a', nav_back: '\u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u2192',
     hero_kicker: '\u0648\u0643\u0627\u0644\u0629 \u0625\u0634\u0647\u0627\u0631\u064a\u0629 \u2014 \u0627\u0644\u062c\u0632\u0627\u0626\u0631',
@@ -64,6 +81,11 @@ export const T = {
     footer_tagline: '\u0648\u0643\u0627\u0644\u0629 \u0625\u0634\u0647\u0627\u0631\u064a\u0629 \u0646\u0634\u0637\u0629 \u0641\u064a \u0627\u0644\u0633\u0648\u0642 \u0627\u0644\u062c\u0632\u0627\u0626\u0631\u064a \u2014 \u0627\u0633\u062a\u0631\u0627\u062a\u064a\u062c\u064a\u0629\u060c \u0625\u0628\u062f\u0627\u0639\u060c \u0625\u0646\u062a\u0627\u062c \u0648\u0641\u0639\u0627\u0644\u064a\u0627\u062a \u062a\u062d\u062a \u0633\u0642\u0641 \u0648\u0627\u062d\u062f.',
   },
   de: {
+    chapter: 'Bereich', services_word: 'Leistungen', discover_niche: 'Bereich entdecken',
+    nav_home: 'Start', nav_work: 'Projekte', nav_about: '\u00dcber uns', nav_faq: 'FAQ', nav_blog: 'Blog', nav_menu: 'Men\u00fc',
+    footer_nav: 'Navigation', footer_services: 'Leistungen', footer_legal: 'Impressum', footer_privacy: 'Datenschutz', footer_rights: 'Alle Rechte vorbehalten.',
+    cta_quote_for: 'Angebot anfragen', see_work: 'Unsere Projekte', services_of: 'Unsere Leistungen', related_work: 'Verwandte Projekte', back_home: 'Zur Startseite',
+    nf_title: 'SEITE NICHT GEFUNDEN.', nf_sub: 'Diese Seite existiert nicht oder wurde verschoben.',
     nav_agence: 'Agentur', nav_services: 'Services', nav_process: 'Prozess', nav_pourquoi: 'Warum Inkova', nav_contact: 'Kontakt',
     nav_devis: 'Kostenloses Angebot', nav_back: '\u2190 Zur\u00fcck zur Website',
     hero_kicker: 'Werbeagentur \u2014 Algerien',
@@ -82,20 +104,40 @@ export const T = {
 } as const satisfies Record<Lang, Record<string, string | readonly string[]>>;
 
 type ChromeStrings = Record<string, string> & { hero_headline: readonly string[] };
-interface Ctx { lang: Lang; setLang: (l: Lang) => void; t: ChromeStrings; dir: 'ltr' | 'rtl'; }
+interface Ctx {
+  lang: Lang;
+  page: PageKey;
+  setLang: (l: Lang) => void;
+  t: ChromeStrings;
+  dir: 'ltr' | 'rtl';
+  href: (key: PageKey, l?: Lang) => string;
+}
 const LangContext = createContext<Ctx | null>(null);
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('inkova-lang') as Lang) || 'fr');
+/**
+ * The language comes from the URL (/, /en/, /ar/, /de/) — never from storage —
+ * so every URL always renders the same language for users and for Google.
+ */
+export function LangProvider({ lang, page, children }: { lang: Lang; page: PageKey; children: ReactNode }) {
+  const navigate = useNavigate();
 
   useEffect(() => {
-    localStorage.setItem('inkova-lang', lang);
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
 
-  const dir = lang === 'ar' ? 'rtl' : 'ltr';
-  return <LangContext.Provider value={{ lang, setLang, t: T[lang] as unknown as ChromeStrings, dir }}>{children}</LangContext.Provider>;
+  const value = useMemo<Ctx>(
+    () => ({
+      lang,
+      page,
+      dir: lang === 'ar' ? 'rtl' : 'ltr',
+      t: T[lang] as unknown as ChromeStrings,
+      href: (key, l) => pathFor(key, l ?? lang),
+      setLang: (l) => navigate(pathFor(page, l)),
+    }),
+    [lang, page, navigate],
+  );
+  return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 
 export function useLang() {

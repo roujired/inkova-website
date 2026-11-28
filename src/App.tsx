@@ -1,49 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Routes, Route, useLocation } from 'react-router';
-import { useLenis } from './hooks/useLenis';
+import { useLocation } from 'react-router';
+import { useLenis, scrollTop } from './hooks/useLenis';
 import Cursor from './components/Cursor';
+import Logo from './components/Logo';
 import PageWipe from './components/PageWipe';
+import HeadSync from './components/HeadSync';
 import Home from './pages/Home';
 import Devis from './pages/Devis';
-import { useLang } from './lib/i18n';
+import NichePage from './pages/NichePage';
+import WorkPage from './pages/WorkPage';
+import { AboutPage, ContactPage, LegalPage, PrivacyPage, NotFoundPage } from './pages/TextPages';
+import { LangProvider, useLang, type Lang } from './lib/i18n';
+import { matchPath, NICHE_KEYS, type Match, type NicheKey } from './lib/routes';
+import { nicheByKey, ACCENT_HEX } from './data/niches';
 
-function Preloader({ done }: { done: () => void }) {
+function Preloader() {
   const bars = ['#0391D1', '#FAE926', '#CB056C', '#FFFFFF'];
   return (
-    <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black"
-      exit={{ y: '-100%' }}
-      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-      onAnimationComplete={done}
-    >
+    <div aria-hidden className="ink-preloader fixed inset-0 z-[100] flex items-center justify-center bg-black">
       <div className="flex flex-col items-center gap-8">
-        <motion.span
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-4xl text-white md:text-6xl"
-        >
-          INK<span className="text-ink-blue">O</span>VA
-        </motion.span>
+        <Logo variant="primary-white" height={120} />
         <div className="flex gap-2">
           {bars.map((c, i) => (
-            <motion.span
-              key={c}
-              className="h-1.5 w-10 rounded-full"
-              style={{ background: c }}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.5, delay: 0.35 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
-            />
+            <span key={c} className="bar h-1.5 w-10 rounded-full" style={{ background: c, animationDelay: `${0.3 + i * 0.14}s` }} />
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
-function RouteTransition() {
+function RouteTransition({ match }: { match: Match | null }) {
   const { t } = useLang();
   const location = useLocation();
   const prevPath = useRef(location.pathname);
@@ -51,40 +38,64 @@ function RouteTransition() {
   const keyRef = useRef(0);
 
   useEffect(() => {
-    if (prevPath.current !== location.pathname) {
-      const goingToDevis = location.pathname === '/devis';
-      keyRef.current += 1;
-      setWipe({
-        color: goingToDevis ? '#0391D1' : '#CB056C',
-        label: goingToDevis ? t.devis_title2 : t.hero_kicker,
-        key: keyRef.current,
-      });
-      prevPath.current = location.pathname;
-    }
-  }, [location.pathname, t]);
+    if (prevPath.current === location.pathname) return;
+    prevPath.current = location.pathname;
+    scrollTop();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const niche = match ? nicheByKey(match.key) : undefined;
+    const color = niche ? ACCENT_HEX[niche.accent] : match?.key === 'quote' ? '#0391D1' : '#CB056C';
+    const label = niche ? niche.name[match!.lang] : match?.key === 'quote' ? t.devis_title2 : 'INKOVA';
+    keyRef.current += 1;
+    setWipe({ color, label, key: keyRef.current });
+  }, [location.pathname, match, t]);
 
   if (!wipe) return null;
   return <PageWipe key={wipe.key} color={wipe.color} label={wipe.label} onDone={() => setWipe(null)} />;
 }
 
+function PageView({ match }: { match: Match | null }) {
+  if (!match) return <NotFoundPage />;
+  if ((NICHE_KEYS as readonly string[]).includes(match.key)) return <NichePage nicheKey={match.key as NicheKey} />;
+  switch (match.key) {
+    case 'home':
+      return <Home />;
+    case 'quote':
+      return <Devis />;
+    case 'work':
+      return <WorkPage />;
+    case 'about':
+      return <AboutPage />;
+    case 'contact':
+      return <ContactPage />;
+    case 'legal':
+      return <LegalPage />;
+    case 'privacy':
+      return <PrivacyPage />;
+    default:
+      return <NotFoundPage />;
+  }
+}
+
+function langFromPath(pathname: string): Lang {
+  const seg = pathname.split('/')[1];
+  return seg === 'en' || seg === 'ar' || seg === 'de' ? seg : 'fr';
+}
+
 export default function App() {
   useLenis();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1900);
-    return () => clearTimeout(t);
-  }, []);
+  const location = useLocation();
+  const match = matchPath(location.pathname);
+  const lang = match?.lang ?? langFromPath(location.pathname);
 
   return (
-    <div className="bg-ink-black">
-      <AnimatePresence>{loading && <Preloader done={() => undefined} />}</AnimatePresence>
-      <Cursor />
-      <RouteTransition />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/devis" element={<Devis />} />
-      </Routes>
-    </div>
+    <LangProvider lang={lang} page={match?.key ?? 'home'}>
+      <div className="bg-ink-black" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <Preloader />
+        <HeadSync match={match} />
+        <Cursor />
+        <RouteTransition match={match} />
+        <PageView match={match} />
+      </div>
+    </LangProvider>
   );
 }

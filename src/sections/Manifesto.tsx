@@ -1,3 +1,4 @@
+import { useLang } from '../lib/i18n';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { MANIFESTO } from '../data/content';
@@ -14,9 +15,10 @@ function Word({ children, progress, range }: { children: string; progress: Motio
 }
 
 export default function Manifesto() {
+  const { lang: __lang } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
-  const words = MANIFESTO.split(' ');
+  const words = MANIFESTO[__lang].split(' ');
 
   // highlight the fun part in brand colors
   const decorate = (w: string) => {

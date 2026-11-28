@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router';
-import { NICHES, ACCENT_HEX, CONTACT_EMAIL } from '../data/content';
+import { useNiches, ACCENT_HEX, CONTACT_EMAIL } from '../data/content';
 import Logo from '../components/Logo';
 import Magnetic from '../components/Magnetic';
 import LangSwitcher from '../components/LangSwitcher';
@@ -41,7 +41,8 @@ function fmtSubmitTime() {
 }
 
 export default function Devis() {
-  const { t } = useLang();
+  const NICHES = useNiches();
+  const { t, href } = useLang();
   const [selected, setSelected] = useState<string[]>([]);
   const [budget, setBudget] = useState('');
   const [timeline, setTimeline] = useState('');
@@ -86,12 +87,12 @@ export default function Devis() {
       {/* Minimal top bar */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <Link to="/" aria-label="Retour à l'accueil INKOVA" data-cursor>
-            <Logo className="text-lg" />
+          <Link to={href('home')} aria-label="Retour à l'accueil INKOVA" data-cursor>
+            <Logo height={42} />
           </Link>
           <div className="flex items-center gap-5">
             <Link
-              to="/"
+              to={href('home')}
               className="hidden text-xs font-semibold uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-ink-yellow sm:block"
               data-cursor
             >
@@ -379,7 +380,7 @@ export default function Devis() {
       {/* Minimal footer */}
       <footer className="border-t border-white/10 bg-ink-black px-6 py-10">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-          <Logo className="text-base" />
+          <Logo height={38} />
           <div className="flex flex-col items-center gap-1 sm:items-end">
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-semibold text-ink-blue hover:underline" data-cursor>
               {CONTACT_EMAIL}

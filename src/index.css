@@ -190,3 +190,26 @@
   .scrollcue-line, .animate-marquee, .animate-floaty { animation: none !important; }
   * { scroll-behavior: auto !important; }
 }
+
+/* First-load preloader: pure CSS, so the static HTML never stays covered,
+   even if JavaScript is slow or disabled. */
+.ink-preloader {
+  animation: ink-preloader-out 0.85s cubic-bezier(0.76, 0, 0.24, 1) 1.25s forwards;
+}
+.ink-preloader .bar {
+  transform: scaleX(0);
+  animation: ink-bar-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes ink-preloader-out {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+@keyframes ink-bar-in {
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-preloader { display: none; }
+}
+
+/* Arabic typography */
+html[lang='ar'] body { font-family: 'Cairo', 'Poppins', sans-serif; }
+html[lang='ar'] .font-display { font-family: 'Cairo', 'Archivo Black', sans-serif; font-weight: 900; letter-spacing: 0; }

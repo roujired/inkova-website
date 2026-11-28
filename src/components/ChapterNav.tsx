@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { NICHES, ACCENT_HEX } from '../data/content';
+import { useNiches, ACCENT_HEX } from '../data/content';
 import { scrollToId } from '../hooks/useLenis';
 
 /** Persistent mini-nav: numbered dots tracking the current chapter. */
 export default function ChapterNav() {
+  const NICHES = useNiches();
   const [active, setActive] = useState<string>('');
 
   useEffect(() => {

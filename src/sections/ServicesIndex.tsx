@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
-import { NICHES, ACCENT_HEX } from '../data/content';
+import { useNiches, ACCENT_HEX } from '../data/content';
 import { scrollToId } from '../hooks/useLenis';
 import { useLang } from '../lib/i18n';
 
 export default function ServicesIndex() {
+  const NICHES = useNiches();
   const { t } = useLang();
   return (
     <section id="services" className="relative bg-ink-black text-white">

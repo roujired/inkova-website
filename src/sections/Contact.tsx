@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import {
-  NICHES,
+  useNiches,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
@@ -19,6 +19,7 @@ import { useLang } from '../lib/i18n';
 const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD', 'À définir'];
 
 export default function Contact() {
+  const NICHES = useNiches();
   const { t } = useLang();
   const [selected, setSelected] = useState<string[]>([]);
   const [sent, setSent] = useState(false);

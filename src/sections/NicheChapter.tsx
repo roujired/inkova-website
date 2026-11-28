@@ -3,12 +3,18 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 import { ACCENT_HEX, type Niche } from '../data/content';
 import NicheArt from '../components/NicheArt';
 import TechniquesRail from './TechniquesRail';
+import { Link } from 'react-router';
+import { useLang } from '../lib/i18n';
+import type { NicheKey } from '../lib/routes';
 
-export default function NicheChapter({ niche }: { niche: Niche }) {
+export default function NicheChapter({ niche, asPage = false }: { niche: Niche & { key?: NicheKey }; asPage?: boolean }) {
+  const { t, href } = useLang();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const accent = ACCENT_HEX[niche.accent];
   const dark = niche.dark;
+  // Yellow on white is unreadable: on light chapters yellow stays a fill colour, text uses black.
+  const accentText = !dark && niche.accent === 'yellow' ? '#000000' : accent;
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const numY = useTransform(scrollYProgress, [0, 1], ['12%', '-18%']);
@@ -52,18 +58,34 @@ export default function NicheChapter({ niche }: { niche: Niche }) {
                 transition={{ duration: 0.7 }}
               >
                 <div className="mb-5 flex items-center gap-4">
-                  <span className="font-display text-lg" style={{ color: accent }}>{niche.index}</span>
+                  <span className="font-display text-lg" style={{ color: accentText }}>{niche.index}</span>
                   <span className="h-[2px] w-14" style={{ background: accent }} />
-                  <span className={`text-[11px] font-bold uppercase tracking-[0.32em] ${sub}`}>Pôle {niche.index} / 07</span>
+                  <span className={`text-[11px] font-bold uppercase tracking-[0.32em] ${sub}`}>{t.chapter} {niche.index} / 07</span>
                 </div>
-                <h2 className="font-display leading-[0.98]" style={{ fontSize: 'clamp(1.9rem, 4.2vw, 3.4rem)' }}>
-                  {niche.name}
-                </h2>
-                <p className="mt-4 text-lg font-semibold" style={{ color: accent }}>
+                {asPage ? (
+                  <h1 className="font-display leading-[0.98]" style={{ fontSize: 'clamp(2.2rem, 5vw, 4rem)' }}>
+                    {niche.name}
+                  </h1>
+                ) : (
+                  <h2 className="font-display leading-[0.98]" style={{ fontSize: 'clamp(1.9rem, 4.2vw, 3.4rem)' }}>
+                    {niche.name}
+                  </h2>
+                )}
+                <p className="mt-4 text-lg font-semibold" style={{ color: accentText }}>
                   {niche.tagline}
                 </p>
                 {niche.intro && (
                   <p className={`mt-5 max-w-md text-sm md:text-base leading-relaxed ${sub}`}>{niche.intro}</p>
+                )}
+                {!asPage && niche.key && (
+                  <Link
+                    to={href(niche.key)}
+                    data-cursor
+                    className="mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] transition-opacity hover:opacity-70"
+                    style={{ color: accentText }}
+                  >
+                    {t.discover_niche} <span aria-hidden className="rtl:rotate-180">→</span>
+                  </Link>
                 )}
               </motion.div>
 
@@ -85,7 +107,7 @@ export default function NicheChapter({ niche }: { niche: Niche }) {
                   className="absolute bottom-3 left-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em]"
                   style={{ background: accent, color: niche.accent === 'yellow' ? '#000' : '#fff' }}
                 >
-                  {niche.index} — {niche.services.length}{niche.expectedTotal ? `/${niche.expectedTotal}` : ''} services
+                  {niche.index} — {niche.services.length} {t.services_word}
                 </span>
               </motion.div>
             </div>
@@ -114,22 +136,6 @@ export default function NicheChapter({ niche }: { niche: Niche }) {
                 </motion.article>
               ))}
 
-              {/* Extensible slot — niche 7 grows to 11 */}
-              {niche.expectedTotal && niche.expectedTotal > niche.services.length && (
-                <motion.article
-                  initial={{ opacity: 0, y: 44, scale: 0.92 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.65, delay: 0.3 }}
-                  className={`grid place-items-center rounded-2xl border border-dashed p-6 text-center ${dark ? 'border-white/20' : 'border-black/20'}`}
-                >
-                  <p className={`text-sm font-semibold ${sub}`}>
-                    + {niche.expectedTotal - niche.services.length} autres services
-                    <br />
-                    <span className="text-xs font-normal">au catalogue — demandez la liste complète</span>
-                  </p>
-                </motion.article>
-              )}
             </div>
           </div>
         </div>

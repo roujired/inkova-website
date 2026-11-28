@@ -8,9 +8,10 @@ import Process from '../sections/Process';
 import WhyInkova from '../sections/WhyInkova';
 import Contact from '../sections/Contact';
 import Footer from '../sections/Footer';
-import { NICHES } from '../data/content';
+import { useNiches } from '../data/content';
 
 export default function Home() {
+  const NICHES = useNiches();
   return (
     <>
       <Header />

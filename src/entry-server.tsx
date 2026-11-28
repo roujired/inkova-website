@@ -1,0 +1,19 @@
+import { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router';
+import App from './App.tsx';
+
+export function render(url: string): string {
+  return renderToString(
+    <StrictMode>
+      <StaticRouter location={url}>
+        <App />
+      </StaticRouter>
+    </StrictMode>,
+  );
+}
+
+export { allRoutes, pathFor, LANG_ORDER } from './lib/routes';
+export { buildHead, headToHtml, metaFor, SITE_URL } from './lib/seo';
+export { NICHE_DATA } from './data/niches';
+export { PUBLIC_WORK } from './data/work';

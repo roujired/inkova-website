@@ -6,6 +6,7 @@ import { useLang } from '../lib/i18n';
 const COLORS = ['#0391D1', '#FAE926', '#CB056C', '#0391D1'];
 
 export default function Process() {
+  const { lang: __lang } = useLang();
   const { t } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.6'] });
@@ -38,7 +39,7 @@ export default function Process() {
             style={{ scaleX: lineScale }}
           />
           <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-            {PROCESS_STEPS.map((s, i) => (
+            {PROCESS_STEPS[__lang].map((s, i) => (
               <motion.div
                 key={s.n}
                 initial={{ opacity: 0, y: 36 }}

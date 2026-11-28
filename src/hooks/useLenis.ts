@@ -41,3 +41,9 @@ export function useLenis() {
     };
   }, []);
 }
+
+/** Jump to the top instantly (used on page change). */
+export function scrollTop() {
+  if (lenisInstance) lenisInstance.scrollTo(0, { immediate: true, force: true });
+  else window.scrollTo(0, 0);
+}
