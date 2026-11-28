@@ -1,3 +1,4 @@
+import { TRACKING_ON } from '../lib/analytics';
 import { Link } from 'react-router';
 import { PageShell, PageHero, Prose } from '../components/PageShell';
 import Contact from '../sections/Contact';
@@ -243,7 +244,7 @@ const PRIVACY: Record<Lang, { title: string; sections: { h: string; p: string }[
     sections: [
       { h: 'Données collectées', p: 'Nous recevons uniquement les informations que vous nous transmettez volontairement (formulaire de contact ou de devis, e-mail, WhatsApp) : nom, société, coordonnées et description de votre projet.' },
       { h: 'Utilisation', p: 'Ces informations servent seulement à vous répondre et à préparer votre devis. Elles ne sont ni vendues ni cédées à des tiers. Les formulaires du site sont transmis par e-mail via le service Web3Forms.' },
-      { h: 'Cookies', p: 'Ce site n’utilise pas de cookies publicitaires ou de mesure d’audience à ce jour. La carte de la page Contact est fournie par Google Maps. Si nous ajoutons des outils de mesure, un bandeau vous demandera votre accord au préalable.' },
+      { h: 'Cookies', p: TRACKING_ON ? 'Avec votre accord (bandeau cookies), nous utilisons Google Analytics, Meta Pixel et Microsoft Clarity pour mesurer l’audience et nos publicités. Sans accord, aucun de ces outils n’est chargé. Vous pouvez changer d’avis à tout moment via « Gérer les cookies » en bas de page. La carte de la page Contact est fournie par Google Maps.' : 'Ce site n’utilise pas de cookies publicitaires ou de mesure d’audience à ce jour. La carte de la page Contact est fournie par Google Maps. Si nous ajoutons des outils de mesure, un bandeau vous demandera votre accord au préalable.' },
       { h: 'Vos droits', p: 'Vous pouvez demander l’accès, la correction ou la suppression de vos données en écrivant à inkovacommunication@gmail.com.' },
     ],
   },
@@ -252,7 +253,7 @@ const PRIVACY: Record<Lang, { title: string; sections: { h: string; p: string }[
     sections: [
       { h: 'Data we collect', p: 'We only receive the information you choose to send us (contact or quote form, email, WhatsApp): name, company, contact details and a description of your project.' },
       { h: 'How we use it', p: 'This information is only used to reply to you and prepare your quote. It is never sold or passed on to third parties. Site forms are delivered by email through the Web3Forms service.' },
-      { h: 'Cookies', p: 'This site currently uses no advertising or analytics cookies. The map on the Contact page is provided by Google Maps. If we add analytics tools, a banner will ask for your consent first.' },
+      { h: 'Cookies', p: TRACKING_ON ? 'With your consent (cookie banner), we use Google Analytics, Meta Pixel and Microsoft Clarity to measure traffic and our advertising. Without consent, none of these tools is loaded. You can change your choice at any time via “Cookie settings” at the bottom of the page. The map on the Contact page is provided by Google Maps.' : 'This site currently uses no advertising or analytics cookies. The map on the Contact page is provided by Google Maps. If we add analytics tools, a banner will ask for your consent first.' },
       { h: 'Your rights', p: 'You can ask to access, correct or delete your data by writing to inkovacommunication@gmail.com.' },
     ],
   },
@@ -261,7 +262,7 @@ const PRIVACY: Record<Lang, { title: string; sections: { h: string; p: string }[
     sections: [
       { h: 'البيانات التي نجمعها', p: 'لا نتلقى سوى المعلومات التي ترسلها إلينا طوعًا (استمارة الاتصال أو طلب السعر، البريد الإلكتروني، واتساب): الاسم، المؤسسة، معلومات الاتصال ووصف مشروعك.' },
       { h: 'الاستخدام', p: 'تُستخدم هذه المعلومات فقط للرد عليك وإعداد عرض السعر. لا تُباع ولا تُنقل إلى أي طرف ثالث. تُرسل استمارات الموقع بالبريد الإلكتروني عبر خدمة Web3Forms.' },
-      { h: 'ملفات تعريف الارتباط', p: 'لا يستخدم هذا الموقع حاليًا ملفات تعريف ارتباط إعلانية أو لقياس الجمهور. الخريطة في صفحة الاتصال مقدمة من خرائط Google. إذا أضفنا أدوات قياس، سيطلب منك شريط موافقتك مسبقًا.' },
+      { h: 'ملفات تعريف الارتباط', p: TRACKING_ON ? 'بعد موافقتك (شريط ملفات تعريف الارتباط)، نستخدم Google Analytics وMeta Pixel وMicrosoft Clarity لقياس الزيارات وإعلاناتنا. بدون موافقتك، لا يتم تحميل أي من هذه الأدوات. يمكنك تغيير اختيارك في أي وقت عبر «إعدادات ملفات تعريف الارتباط» أسفل الصفحة. الخريطة في صفحة الاتصال مقدمة من خرائط Google.' : 'لا يستخدم هذا الموقع حاليًا ملفات تعريف ارتباط إعلانية أو لقياس الجمهور. الخريطة في صفحة الاتصال مقدمة من خرائط Google. إذا أضفنا أدوات قياس، سيطلب منك شريط موافقتك مسبقًا.' },
       { h: 'حقوقك', p: 'يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر الكتابة إلى inkovacommunication@gmail.com.' },
     ],
   },
@@ -270,7 +271,7 @@ const PRIVACY: Record<Lang, { title: string; sections: { h: string; p: string }[
     sections: [
       { h: 'Erhobene Daten', p: 'Wir erhalten nur die Informationen, die Sie uns freiwillig senden (Kontakt- oder Angebotsformular, E-Mail, WhatsApp): Name, Unternehmen, Kontaktdaten und eine Beschreibung Ihres Projekts.' },
       { h: 'Verwendung', p: 'Diese Informationen dienen ausschließlich dazu, Ihnen zu antworten und Ihr Angebot vorzubereiten. Sie werden weder verkauft noch an Dritte weitergegeben. Die Formulare der Website werden über den Dienst Web3Forms per E-Mail zugestellt.' },
-      { h: 'Cookies', p: 'Diese Website verwendet derzeit keine Werbe- oder Analyse-Cookies. Die Karte auf der Kontaktseite stammt von Google Maps. Sollten wir Analyse-Tools hinzufügen, fragt Sie ein Banner vorher nach Ihrer Zustimmung.' },
+      { h: 'Cookies', p: TRACKING_ON ? 'Mit Ihrer Zustimmung (Cookie-Banner) nutzen wir Google Analytics, Meta Pixel und Microsoft Clarity, um Besuche und unsere Werbung zu messen. Ohne Zustimmung wird keines dieser Tools geladen. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern. Die Karte auf der Kontaktseite stammt von Google Maps.' : 'Diese Website verwendet derzeit keine Werbe- oder Analyse-Cookies. Die Karte auf der Kontaktseite stammt von Google Maps. Sollten wir Analyse-Tools hinzufügen, fragt Sie ein Banner vorher nach Ihrer Zustimmung.' },
       { h: 'Ihre Rechte', p: 'Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an inkovacommunication@gmail.com schreiben.' },
     ],
   },

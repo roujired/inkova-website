@@ -11,6 +11,7 @@ import { scrollToId } from '../hooks/useLenis';
 import { useLang } from '../lib/i18n';
 import { FORM } from '../lib/formText';
 import { sendForm } from '../lib/sendForm';
+import { track } from '../lib/analytics';
 
 const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD'];
 const PILLAR_COLORS = ['#0391D1', '#FAE926', '#CB056C'];
@@ -72,6 +73,7 @@ export default function Devis() {
       Message: String(f.get('message') || '—'),
     }, String(f.get('email') || ''));
     if (r === 'ok') {
+      track('devis_sent');
       setSent(true);
       setStatus('idle');
     } else setStatus('error');

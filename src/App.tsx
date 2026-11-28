@@ -14,6 +14,7 @@ import { AboutPage, ContactPage, LegalPage, PrivacyPage, NotFoundPage, FaqPage }
 import ServicePage from './pages/ServicePage';
 import CasePage from './pages/CasePage';
 import WhatsAppButton from './components/WhatsAppButton';
+import CookieBanner from './components/CookieBanner';
 import type { ServiceKey } from './data/services';
 import { LangProvider, useLang, type Lang } from './lib/i18n';
 import { matchPath, NICHE_KEYS, type Match, type NicheKey } from './lib/routes';
@@ -113,6 +114,7 @@ export default function App() {
         <RouteTransition match={match} />
         <PageView match={match} />
         <WhatsAppButton />
+        <CookieBanner />
       </div>
     </LangProvider>
   );

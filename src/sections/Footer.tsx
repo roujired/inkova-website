@@ -1,3 +1,5 @@
+import { TRACKING_ON } from '../lib/analytics';
+import { COOKIE_TXT, openCookieSettings } from '../components/CookieBanner';
 import Logo from '../components/Logo';
 import {
   useNiches,
@@ -96,6 +98,9 @@ export default function Footer() {
           <p className="flex items-center gap-5">
             <Link to={href('legal')} className="hover:text-ink-yellow" data-cursor>{t.footer_legal}</Link>
             <Link to={href('privacy')} className="hover:text-ink-yellow" data-cursor>{t.footer_privacy}</Link>
+            {TRACKING_ON && (
+              <button type="button" onClick={openCookieSettings} className="hover:text-ink-yellow" data-cursor>{COOKIE_TXT[lang].manage}</button>
+            )}
             <span className="flex items-center gap-1.5" aria-hidden>
               <span className="inline-block h-2 w-2 rounded-full bg-ink-blue" />
               <span className="inline-block h-2 w-2 rounded-full bg-ink-yellow" />

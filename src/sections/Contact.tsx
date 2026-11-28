@@ -17,6 +17,7 @@ import Magnetic from '../components/Magnetic';
 import { useLang } from '../lib/i18n';
 import { FORM } from '../lib/formText';
 import { sendForm } from '../lib/sendForm';
+import { track } from '../lib/analytics';
 
 const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD'];
 
@@ -54,6 +55,7 @@ export default function Contact() {
       Message: String(f.get('message') || ''),
     }, String(f.get('email') || ''));
     if (r === 'ok') {
+      track('form_contact_sent');
       setSent(true);
       setStatus('idle');
       form.reset();
