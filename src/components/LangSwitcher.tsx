@@ -20,7 +20,7 @@ export default function LangSwitcher({ compact = false }: { compact?: boolean })
       <button
         onClick={() => setOpen((o) => !o)}
         data-cursor
-        aria-label="Choisir la langue"
+        aria-label={{ fr: 'Choisir la langue', en: 'Choose language', ar: 'اختر اللغة', de: 'Sprache wählen' }[lang]}
         className={`flex items-center gap-1.5 rounded-full border border-white/20 font-bold uppercase tracking-widest text-white/80 transition-colors hover:border-ink-yellow hover:text-ink-yellow ${
           compact ? 'px-3 py-1.5 text-[10px]' : 'px-3.5 py-1.5 text-[11px]'
         }`}

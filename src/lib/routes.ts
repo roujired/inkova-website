@@ -1,4 +1,6 @@
 import type { Lang } from './i18n';
+import { SERVICES, serviceByKey } from '../data/services';
+import { PUBLIC_WORK } from '../data/work';
 
 /**
  * Single source of truth for every URL of the site (decisions doc §4).
@@ -21,7 +23,9 @@ export type PageKey =
   | 'quote'
   | 'contact'
   | 'legal'
-  | 'privacy';
+  | 'privacy'
+  | 'service'
+  | 'case';
 
 export const NICHE_KEYS = ['print', 'events', 'strategy', 'design', 'digital', 'web', 'content'] as const;
 export type NicheKey = (typeof NICHE_KEYS)[number];
@@ -43,6 +47,8 @@ const SLUGS: Record<PageKey, Record<Lang, string>> = {
   contact: { fr: 'contact', en: 'contact', ar: 'contact', de: 'kontakt' },
   legal: { fr: 'mentions-legales', en: 'legal', ar: 'legal', de: 'impressum' },
   privacy: { fr: 'confidentialite', en: 'privacy', ar: 'privacy', de: 'datenschutz' },
+  service: { fr: '', en: '', ar: '', de: '' },
+  case: { fr: '', en: '', ar: '', de: '' },
 };
 
 /**
@@ -54,6 +60,7 @@ export const LIVE_PAGES: PageKey[] = [
   ...NICHE_KEYS,
   'work',
   'about',
+  'faq',
   'quote',
   'contact',
   'legal',
@@ -62,8 +69,13 @@ export const LIVE_PAGES: PageKey[] = [
 
 export const LANG_ORDER: Lang[] = ['fr', 'ar', 'en', 'de'];
 
-export function pathFor(key: PageKey, lang: Lang): string {
+export function pathFor(key: PageKey, lang: Lang, param?: string): string {
   const prefix = lang === 'fr' ? '' : `/${lang}`;
+  if (key === 'service' && param) {
+    const s = serviceByKey(param)!;
+    return `${prefix}/${SLUGS[s.niche][lang]}/${s.slug[lang]}/`;
+  }
+  if (key === 'case' && param) return `${prefix}/${SLUGS.work[lang]}/${param}/`;
   const slug = SLUGS[key][lang];
   return slug ? `${prefix}/${slug}/` : `${prefix}/`;
 }
@@ -71,6 +83,8 @@ export function pathFor(key: PageKey, lang: Lang): string {
 export interface Match {
   key: PageKey;
   lang: Lang;
+  /** service key or case-study slug */
+  param?: string;
 }
 
 /** Resolve a pathname (with or without trailing slash) to page + language. */
@@ -85,6 +99,11 @@ export function matchPath(pathname: string): Match | null {
   for (const key of LIVE_PAGES) {
     if (SLUGS[key][lang] === slug) return { key, lang };
   }
+  if (parts.length === 2) {
+    if (parts[0] === SLUGS.work[lang] && PUBLIC_WORK.some((w) => w.slug === parts[1])) return { key: 'case', lang, param: parts[1] };
+    const svc = SERVICES.find((s) => SLUGS[s.niche][lang] === parts[0] && s.slug[lang] === parts[1]);
+    if (svc) return { key: 'service', lang, param: svc.key };
+  }
   return null;
 }
 
@@ -92,5 +111,7 @@ export function matchPath(pathname: string): Match | null {
 export function allRoutes(): (Match & { path: string })[] {
   const out: (Match & { path: string })[] = [];
   for (const key of LIVE_PAGES) for (const lang of LANG_ORDER) out.push({ key, lang, path: pathFor(key, lang) });
+  for (const s of SERVICES) for (const lang of LANG_ORDER) out.push({ key: 'service', lang, param: s.key, path: pathFor('service', lang, s.key) });
+  for (const w of PUBLIC_WORK) for (const lang of LANG_ORDER) out.push({ key: 'case', lang, param: w.slug, path: pathFor('case', lang, w.slug) });
   return out;
 }

@@ -1,28 +1,25 @@
 import Header from '../components/Header';
-import ChapterNav from '../components/ChapterNav';
 import Hero from '../sections/Hero';
 import Manifesto from '../sections/Manifesto';
 import ServicesIndex from '../sections/ServicesIndex';
-import NicheChapter from '../sections/NicheChapter';
 import Process from '../sections/Process';
 import WhyInkova from '../sections/WhyInkova';
 import Contact from '../sections/Contact';
 import Footer from '../sections/Footer';
-import { useNiches } from '../data/content';
+import { ClientStrip, FeaturedWork, Showreel } from '../sections/HomeExtras';
 
+/** Home V2: proof first (real photos, featured work, showreel), then services and approach. */
 export default function Home() {
-  const NICHES = useNiches();
   return (
     <>
       <Header />
-      <ChapterNav />
       <main>
         <Hero />
-        <Manifesto />
+        <ClientStrip />
+        <FeaturedWork />
         <ServicesIndex />
-        {NICHES.map((n) => (
-          <NicheChapter key={n.id} niche={n} />
-        ))}
+        <Showreel />
+        <Manifesto />
         <Process />
         <WhyInkova />
         <Contact />

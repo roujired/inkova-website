@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import type { Service } from '../data/content';
+import { useLang } from '../lib/i18n';
+
+const TR = {
+  fr: ['Techniques d’impression signature', 'Offset, numérique, grand format…', 'tous supports, tous formats.'],
+  en: ['Signature printing techniques', 'Offset, digital, large format…', 'every medium, every format.'],
+  ar: ['تقنيات الطباعة المميزة', 'أوفست، رقمي، حجم كبير…', 'كل الوسائط، كل الأحجام.'],
+  de: ['Unsere Drucktechniken', 'Offset, Digital, Großformat …', 'jedes Medium, jedes Format.'],
+} as const;
 
 /**
  * Signature horizontal-scroll rail (desktop only) for the three flagship
@@ -17,6 +25,9 @@ export default function TechniquesRail({
   dark: boolean;
 }) {
   const reduce = useReducedMotion();
+  const { lang } = useLang();
+  const tr = TR[lang];
+  const accentText = !dark && accent.toUpperCase() === '#FAE926' ? '#000000' : accent;
   const [isDesktop, setIsDesktop] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -39,7 +50,7 @@ export default function TechniquesRail({
     <div className={`mb-10 flex items-center gap-4 ${fg}`}>
       <span className="h-[2px] w-12" style={{ background: accent }} />
       <span className={`text-xs font-bold uppercase tracking-[0.35em] ${sub}`}>
-        Techniques d’impression signature
+        {tr[0]}
       </span>
     </div>
   );
@@ -55,7 +66,7 @@ export default function TechniquesRail({
               key={t.title}
               className={`rounded-2xl border p-6 ${dark ? 'border-white/10 bg-white/[0.04]' : 'border-black/10 bg-black/[0.03]'}`}
             >
-              <h3 className="font-display text-xl" style={{ color: accent }}>{t.title}</h3>
+              <h3 className="font-display text-xl" style={{ color: accentText }}>{t.title}</h3>
               <p className={`mt-3 text-sm leading-relaxed ${sub}`}>{t.desc}</p>
             </article>
           ))}
@@ -101,9 +112,9 @@ export default function TechniquesRail({
           {/* end card */}
           <div className={`flex h-[52vh] w-[26rem] shrink-0 items-center justify-center rounded-3xl border border-dashed ${dark ? 'border-white/20' : 'border-black/20'}`}>
             <p className={`px-10 text-center text-sm font-semibold ${sub}`}>
-              Offset, numérique, grand format…
+              {tr[1]}
               <br />
-              <span style={{ color: accent }}>tous supports, tous formats.</span>
+              <span style={{ color: accentText }}>{tr[2]}</span>
             </p>
           </div>
         </motion.div>

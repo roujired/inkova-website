@@ -3,6 +3,9 @@ import { PageShell } from '../components/PageShell';
 import NicheChapter from '../sections/NicheChapter';
 import { useNiches, ACCENT_HEX } from '../data/content';
 import { PUBLIC_WORK } from '../data/work';
+import { servicesOf } from '../data/services';
+import { MediaItem } from '../components/Media';
+import { WorkCard } from '../components/WorkCards';
 import { useLang } from '../lib/i18n';
 import type { NicheKey } from '../lib/routes';
 
@@ -11,7 +14,8 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
   const niches = useNiches();
   const niche = niches.find((n) => n.key === nicheKey)!;
   const accent = ACCENT_HEX[niche.accent];
-  const related = PUBLIC_WORK.filter((w) => w.niches.includes(nicheKey)).slice(0, 4);
+  const related = PUBLIC_WORK.filter((w) => w.niches.includes(nicheKey)).slice(0, 6);
+  const keyServices = servicesOf(nicheKey);
   const others = niches.filter((n) => n.key !== nicheKey);
 
   return (
@@ -20,26 +24,54 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
         <NicheChapter niche={niche} asPage />
       </div>
 
-      {related.length > 0 && (
+      {keyServices.length > 0 && (
         <section className="border-t border-white/10 bg-ink-black text-white">
           <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.3em]" style={{ color: accent }}>
+              <span className="h-[2px] w-10" style={{ background: accent }} />
+              {t.key_services}
+            </p>
+            <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {keyServices.map((sv, i) => (
+                <li key={sv.key}>
+                  <Link to={href('service', undefined, sv.key)} data-cursor className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                    {sv.hero ? (
+                      <div className="absolute inset-0 opacity-70 transition-all duration-700 group-hover:scale-105 group-hover:opacity-90">
+                        <MediaItem slug={sv.hero.slug} src={sv.hero.src} kind={sv.hero.kind} alt={sv.title[lang]} sizes="(max-width: 768px) 100vw, 33vw" />
+                      </div>
+                    ) : (
+                      <div aria-hidden className="absolute inset-0 opacity-40 transition-opacity group-hover:opacity-70" style={{ background: `radial-gradient(circle at 80% 20%, ${accent}, transparent 60%)` }} />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6">
+                      <span className="font-display text-xs" style={{ color: accent }}>{String(i + 1).padStart(2, '0')}</span>
+                      <h3 className="mt-2 font-display text-xl leading-snug">{sv.title[lang]}</h3>
+                      <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-white/70 group-hover:text-white">
+                        {t.discover} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1 rtl:rotate-180">→</span>
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section className="bg-ink-black text-white">
+          <div className="mx-auto max-w-7xl px-6 pb-24">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-t border-white/10 pt-16">
               <h2 className="font-display text-3xl md:text-4xl">{t.related_work}</h2>
               <Link to={href('work')} className="text-xs font-bold uppercase tracking-[0.25em] hover:opacity-70" style={{ color: accent }} data-cursor>
                 {t.see_work} <span aria-hidden className="inline-block rtl:rotate-180">→</span>
               </Link>
             </div>
-            <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2">
-              {related.map((w) => (
-                <li key={w.slug} className="bg-ink-black p-7 md:p-9">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.28em]" style={{ color: accent }}>
-                    {w.client}
-                  </p>
-                  <h3 className="mt-3 font-display text-xl leading-snug">{w.title[lang]}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/60">{w.scope[lang]}</p>
-                </li>
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+              {related.map((w, i) => (
+                <WorkCard key={w.slug} w={w} i={i} showFact />
               ))}
-            </ul>
+            </div>
           </div>
         </section>
       )}

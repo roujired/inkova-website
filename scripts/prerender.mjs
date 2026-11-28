@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssr = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
-const { render, allRoutes, buildHead, headToHtml, pathFor, LANG_ORDER, SITE_URL, NICHE_DATA, metaFor, PUBLIC_WORK } = ssr;
+const { render, allRoutes, buildHead, headToHtml, pathFor, LANG_ORDER, SITE_URL, NICHE_DATA, metaFor, PUBLIC_WORK, SERVICES } = ssr;
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
@@ -24,7 +24,7 @@ function page(url, head, lang) {
 
 const routes = allRoutes();
 for (const r of routes) {
-  const h = buildHead(r.key, r.lang);
+  const h = buildHead(r.key, r.lang, r.param);
   const html = page(r.path, headToHtml(h), r.lang);
   const out = path.join(dist, r.path, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -39,15 +39,19 @@ fs.writeFileSync(
 
 // sitemap.xml with hreflang alternates
 const today = new Date().toISOString().slice(0, 10);
-const keys = [...new Set(routes.map((r) => r.key))];
 const urls = [];
-for (const key of keys) {
+const groups = new Map();
+for (const r of routes) {
+  const id = `${r.key}|${r.param ?? ''}`;
+  if (!groups.has(id)) groups.set(id, { key: r.key, param: r.param });
+}
+for (const { key, param } of groups.values()) {
+  const alts = LANG_ORDER.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${pathFor(key, l, param)}"/>`)
+    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${pathFor(key, 'fr', param)}"/>`)
+    .join('\n');
+  const priority = key === 'home' ? '1.0' : NICHE_DATA.some((n) => n.key === key) ? '0.9' : key === 'service' ? '0.85' : key === 'work' || key === 'quote' ? '0.8' : key === 'case' ? '0.7' : key === 'legal' || key === 'privacy' ? '0.2' : '0.6';
   for (const lang of LANG_ORDER) {
-    const alts = LANG_ORDER.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${pathFor(key, l)}"/>`)
-      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${pathFor(key, 'fr')}"/>`)
-      .join('\n');
-    const priority = key === 'home' ? '1.0' : NICHE_DATA.some((n) => n.key === key) ? '0.9' : key === 'work' || key === 'quote' ? '0.8' : key === 'legal' || key === 'privacy' ? '0.2' : '0.6';
-    urls.push(`  <url>\n    <loc>${SITE_URL}${pathFor(key, lang)}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>\n${alts}\n  </url>`);
+    urls.push(`  <url>\n    <loc>${SITE_URL}${pathFor(key, lang, param)}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>\n${alts}\n  </url>`);
   }
 }
 fs.writeFileSync(
@@ -89,12 +93,16 @@ const llms = [
   '## Services',
   ...NICHE_DATA.map((n) => `- [${n.name.en} / ${n.name.fr}](${SITE_URL}${pathFor(n.key, fr)}): ${n.short.en}. ${[...n.services, ...(n.techniques ?? [])].map((s) => s.title.en).join(', ')}.`),
   '',
-  '## Selected work',
-  ...PUBLIC_WORK.map((w) => `- ${w.client} (${w.place.en}, ${w.year}): ${w.title.en}. What INKOVA did: ${w.scope.en}`),
+  '## Key service pages',
+  ...SERVICES.map((s) => `- [${s.title.en} / ${s.title.fr}](${SITE_URL}${pathFor('service', fr, s.key)}): ${s.lead.en}`),
+  '',
+  '## Selected work (case studies)',
+  ...PUBLIC_WORK.map((w) => `- [${w.client} (${w.place.en}, ${w.year})](${SITE_URL}${pathFor('case', fr, w.slug)}): ${w.title.en}. What INKOVA did: ${w.scope.en}`),
   '',
   '## Pages',
   `- [Work / Réalisations](${SITE_URL}${pathFor('work', fr)})`,
   `- [About / À propos](${SITE_URL}${pathFor('about', fr)})`,
+  `- [FAQ](${SITE_URL}${pathFor('faq', fr)})`,
   `- [Contact](${SITE_URL}${pathFor('contact', fr)})`,
   `- [Request a quote / Devis](${SITE_URL}${pathFor('quote', fr)})`,
   '',

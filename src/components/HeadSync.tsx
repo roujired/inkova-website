@@ -17,7 +17,7 @@ export default function HeadSync({ match }: { match: Match | null }) {
       document.title = '404 — INKOVA Communication';
       return;
     }
-    const h = buildHead(match.key, match.lang);
+    const h = buildHead(match.key, match.lang, match.param);
     document.title = h.title;
     setMeta('meta[name="description"]', 'content', h.description);
     setMeta('link[rel="canonical"]', 'href', h.canonical);
@@ -35,6 +35,6 @@ export default function HeadSync({ match }: { match: Match | null }) {
       s.textContent = JSON.stringify(j);
       document.head.appendChild(s);
     }
-  }, [match?.key, match?.lang]);
+  }, [match?.key, match?.lang, match?.param]);
   return null;
 }

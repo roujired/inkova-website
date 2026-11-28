@@ -1,6 +1,9 @@
 import type { Lang } from './i18n';
 import { LANG_ORDER, NICHE_KEYS, pathFor, type PageKey } from './routes';
 import { NICHE_DATA } from '../data/niches';
+import { SERVICES, serviceByKey } from '../data/services';
+import { PUBLIC_WORK, workBySlug, mediaUrl } from '../data/work';
+import { FAQ } from '../data/faq';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_TEL,
@@ -60,6 +63,12 @@ const META: Partial<Record<PageKey, L<Meta>>> = {
     ar: { title: 'اتصل بنا — INKOVA Communication، الجزائر العاصمة', description: 'تواصل مع INKOVA Communication: الهاتف وواتساب ‎+213 667 96 97 58، inkovacommunication@gmail.com، طريق بيرتوتة، خرايسية، الجزائر العاصمة.' },
     de: { title: 'Kontakt — INKOVA Communication, Algier', description: 'Kontaktieren Sie INKOVA Communication: Telefon und WhatsApp +213 667 96 97 58, inkovacommunication@gmail.com, Route de Birtouta, Khraïcia, Algier.' },
   },
+  faq: {
+    fr: { title: 'FAQ — INKOVA Communication', description: 'Délais, devis, impression, livraison en Algérie et à l’international : les réponses aux questions les plus fréquentes.' },
+    en: { title: 'FAQ — INKOVA Communication', description: 'Lead times, quotes, printing, delivery in Algeria and abroad: answers to the most common questions.' },
+    ar: { title: 'الأسئلة الشائعة — INKOVA Communication', description: 'الآجال، عروض الأسعار، الطباعة، التوصيل في الجزائر وخارجها: إجابات عن أكثر الأسئلة شيوعًا.' },
+    de: { title: 'FAQ — INKOVA Communication', description: 'Lieferzeiten, Angebote, Druck, Versand in Algerien und ins Ausland: Antworten auf die häufigsten Fragen.' },
+  },
   legal: {
     fr: { title: 'Mentions légales — INKOVA Communication', description: 'Mentions légales du site INKOVA Communication.' },
     en: { title: 'Legal notice — INKOVA Communication', description: 'Legal notice for the INKOVA Communication website.' },
@@ -76,7 +85,17 @@ const META: Partial<Record<PageKey, L<Meta>>> = {
 
 const CITY: L<string> = { fr: 'Alger', en: 'Algiers', ar: 'الجزائر العاصمة', de: 'Algier' };
 
-export function metaFor(key: PageKey, lang: Lang): Meta {
+const short = (t: string, n = 158) => (t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…');
+
+export function metaFor(key: PageKey, lang: Lang, param?: string): Meta {
+  if (key === 'service' && param) {
+    const sv = serviceByKey(param)!;
+    return { title: `${sv.title[lang]} — ${CITY[lang]} | INKOVA`, description: short(sv.lead[lang]) };
+  }
+  if (key === 'case' && param) {
+    const w = workBySlug(param)!;
+    return { title: `${w.title[lang]} | INKOVA`, description: short(w.scope[lang]) };
+  }
   const direct = META[key]?.[lang];
   if (direct) return direct;
   const niche = NICHE_DATA.find((n) => n.key === key);
@@ -100,6 +119,7 @@ export interface HeadData {
   alternates: { hreflang: string; href: string }[];
   jsonLd: object[];
   noindex?: boolean;
+  og?: string;
 }
 
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -148,12 +168,20 @@ function breadcrumb(key: PageKey, lang: Lang, title: string) {
   };
 }
 
-export function buildHead(key: PageKey, lang: Lang): HeadData {
-  const meta = metaFor(key, lang);
-  const canonical = `${SITE_URL}${pathFor(key, lang)}`;
+function faqLd(items: { q: Record<Lang, string>; a: Record<Lang, string> }[], lang: Lang) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })),
+  };
+}
+
+export function buildHead(key: PageKey, lang: Lang, param?: string): HeadData {
+  const meta = metaFor(key, lang, param);
+  const canonical = `${SITE_URL}${pathFor(key, lang, param)}`;
   const alternates = [
-    ...LANG_ORDER.map((l) => ({ hreflang: l, href: `${SITE_URL}${pathFor(key, l)}` })),
-    { hreflang: 'x-default', href: `${SITE_URL}${pathFor(key, 'fr')}` },
+    ...LANG_ORDER.map((l) => ({ hreflang: l, href: `${SITE_URL}${pathFor(key, l, param)}` })),
+    { hreflang: 'x-default', href: `${SITE_URL}${pathFor(key, 'fr', param)}` },
   ];
   const jsonLd: object[] = [organization(lang)];
   const niche = NICHE_DATA.find((n) => n.key === key);
@@ -176,15 +204,66 @@ export function buildHead(key: PageKey, lang: Lang): HeadData {
       },
     });
   }
-  if (key !== 'home') jsonLd.push(breadcrumb(key, lang, meta.title.split(' — ')[0].split(' | ')[0]));
-  return { lang, dir: lang === 'ar' ? 'rtl' : 'ltr', title: meta.title, description: meta.description, canonical, alternates, jsonLd };
+  let og: string | undefined;
+  if (key === 'service' && param) {
+    const sv = serviceByKey(param)!;
+    const parent = NICHE_DATA.find((n) => n.key === sv.niche)!;
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: sv.title[lang],
+      description: sv.lead[lang],
+      serviceType: sv.title[lang],
+      provider: { '@id': ORG_ID },
+      areaServed: [{ '@type': 'Country', name: 'Algeria' }, 'International'],
+      url: canonical,
+    });
+    jsonLd.push(faqLd(sv.faq, lang));
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'INKOVA', item: `${SITE_URL}${pathFor('home', lang)}` },
+        { '@type': 'ListItem', position: 2, name: parent.name[lang], item: `${SITE_URL}${pathFor(parent.key, lang)}` },
+        { '@type': 'ListItem', position: 3, name: sv.title[lang], item: canonical },
+      ],
+    });
+    if (sv.hero && sv.hero.kind === 'img') og = `${SITE_URL}${mediaUrl(sv.hero.slug, sv.hero.src)}`;
+  } else if (key === 'case' && param) {
+    const w = workBySlug(param)!;
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      name: w.title[lang],
+      description: w.scope[lang],
+      creator: { '@id': ORG_ID },
+      dateCreated: w.year,
+      locationCreated: w.place[lang],
+      url: canonical,
+      ...(w.cover && w.coverKind !== 'video' ? { image: `${SITE_URL}${mediaUrl(w.slug, w.cover)}` } : {}),
+    });
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'INKOVA', item: `${SITE_URL}${pathFor('home', lang)}` },
+        { '@type': 'ListItem', position: 2, name: metaFor('work', lang).title.split(' — ')[0], item: `${SITE_URL}${pathFor('work', lang)}` },
+        { '@type': 'ListItem', position: 3, name: w.client, item: canonical },
+      ],
+    });
+    if (w.cover && w.coverKind !== 'video') og = `${SITE_URL}${mediaUrl(w.slug, w.cover)}`;
+  } else if (key !== 'home') {
+    jsonLd.push(breadcrumb(key, lang, meta.title.split(' — ')[0].split(' | ')[0]));
+  }
+  if (key === 'faq') jsonLd.push(faqLd(FAQ, lang));
+  return { lang, dir: lang === 'ar' ? 'rtl' : 'ltr', title: meta.title, description: meta.description, canonical, alternates, jsonLd, og };
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Serialised <head> tags for the static HTML files. */
 export function headToHtml(h: HeadData): string {
-  const og = `${SITE_URL}/og/inkova-${h.lang}.png`;
+  const og = h.og ?? `${SITE_URL}/og/inkova-${h.lang}.png`;
   return [
     `<title>${esc(h.title)}</title>`,
     `<meta name="description" content="${esc(h.description)}" />`,
@@ -197,8 +276,7 @@ export function headToHtml(h: HeadData): string {
     `<meta property="og:description" content="${esc(h.description)}" />`,
     `<meta property="og:url" content="${h.canonical}" />`,
     `<meta property="og:image" content="${og}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    ...(h.og ? [] : [`<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`]),
     `<meta property="og:locale" content="${OG_LOCALE[h.lang]}" />`,
     ...LANG_ORDER.filter((l) => l !== h.lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`),
     `<meta name="twitter:card" content="summary_large_image" />`,
@@ -209,4 +287,4 @@ export function headToHtml(h: HeadData): string {
   ].join('\n    ');
 }
 
-export { NICHE_KEYS };
+export { NICHE_KEYS, SERVICES, PUBLIC_WORK };

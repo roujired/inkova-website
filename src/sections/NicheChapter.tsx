@@ -3,6 +3,16 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 import { ACCENT_HEX, type Niche } from '../data/content';
 import NicheArt from '../components/NicheArt';
 import TechniquesRail from './TechniquesRail';
+import { MediaItem } from '../components/Media';
+
+/** Real project photo shown in each area's chapter when we have one. */
+const NICHE_PHOTO: Record<string, { slug: string; src: string; kind: 'img' | 'video' } | undefined> = {
+  print: { slug: 'yupa-jugendsession-schwyz', src: 'backdrop-print', kind: 'img' },
+  events: { slug: 'astoria-ecsel-expo-2026', src: 'after', kind: 'img' },
+  design: { slug: 'amk-onglerie', src: 'guidelines', kind: 'img' },
+  digital: { slug: 'career-pro-kit', src: 'posts', kind: 'img' },
+  content: { slug: 'bosco-led-wall', src: 'logo-reveal', kind: 'video' },
+};
 import { Link } from 'react-router';
 import { useLang } from '../lib/i18n';
 import type { NicheKey } from '../lib/routes';
@@ -100,7 +110,11 @@ export default function NicheChapter({ niche, asPage = false }: { niche: Niche &
               >
                 {niche.art && (
                   <div className="aspect-[4/3]">
-                    <NicheArt kind={niche.art} accent={niche.accent} />
+                    {NICHE_PHOTO[niche.id] ? (
+                      <MediaItem {...NICHE_PHOTO[niche.id]!} alt={niche.name} sizes="(max-width: 1024px) 100vw, 40vw" />
+                    ) : (
+                      <NicheArt kind={niche.art} accent={niche.accent} />
+                    )}
                   </div>
                 )}
                 <span

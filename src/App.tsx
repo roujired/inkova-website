@@ -9,10 +9,15 @@ import Home from './pages/Home';
 import Devis from './pages/Devis';
 import NichePage from './pages/NichePage';
 import WorkPage from './pages/WorkPage';
-import { AboutPage, ContactPage, LegalPage, PrivacyPage, NotFoundPage } from './pages/TextPages';
+import { AboutPage, ContactPage, LegalPage, PrivacyPage, NotFoundPage, FaqPage } from './pages/TextPages';
+import ServicePage from './pages/ServicePage';
+import CasePage from './pages/CasePage';
+import WhatsAppButton from './components/WhatsAppButton';
+import type { ServiceKey } from './data/services';
 import { LangProvider, useLang, type Lang } from './lib/i18n';
 import { matchPath, NICHE_KEYS, type Match, type NicheKey } from './lib/routes';
 import { nicheByKey, ACCENT_HEX } from './data/niches';
+import { serviceByKey } from './data/services';
 
 function Preloader() {
   const bars = ['#0391D1', '#FAE926', '#CB056C', '#FFFFFF'];
@@ -42,9 +47,10 @@ function RouteTransition({ match }: { match: Match | null }) {
     prevPath.current = location.pathname;
     scrollTop();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const niche = match ? nicheByKey(match.key) : undefined;
+    const niche = match ? nicheByKey(match.key === 'service' ? serviceByKey(match.param!)!.niche : match.key) : undefined;
     const color = niche ? ACCENT_HEX[niche.accent] : match?.key === 'quote' ? '#0391D1' : '#CB056C';
-    const label = niche ? niche.name[match!.lang] : match?.key === 'quote' ? t.devis_title2 : 'INKOVA';
+    const svc = match?.key === 'service' ? serviceByKey(match.param!) : undefined;
+    const label = svc ? svc.title[match!.lang] : niche ? niche.name[match!.lang] : match?.key === 'quote' ? t.devis_title2 : 'INKOVA';
     keyRef.current += 1;
     setWipe({ color, label, key: keyRef.current });
   }, [location.pathname, match, t]);
@@ -71,6 +77,12 @@ function PageView({ match }: { match: Match | null }) {
       return <LegalPage />;
     case 'privacy':
       return <PrivacyPage />;
+    case 'faq':
+      return <FaqPage />;
+    case 'service':
+      return <ServicePage key={match.param} serviceKey={match.param as ServiceKey} />;
+    case 'case':
+      return <CasePage key={match.param} slug={match.param!} />;
     default:
       return <NotFoundPage />;
   }
@@ -88,13 +100,14 @@ export default function App() {
   const lang = match?.lang ?? langFromPath(location.pathname);
 
   return (
-    <LangProvider lang={lang} page={match?.key ?? 'home'}>
+    <LangProvider lang={lang} page={match?.key ?? 'home'} param={match?.param}>
       <div className="bg-ink-black" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         <Preloader />
         <HeadSync match={match} />
         <Cursor />
         <RouteTransition match={match} />
         <PageView match={match} />
+        <WhatsAppButton />
       </div>
     </LangProvider>
   );

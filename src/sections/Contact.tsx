@@ -15,12 +15,14 @@ import {
 } from '../data/content';
 import Magnetic from '../components/Magnetic';
 import { useLang } from '../lib/i18n';
+import { FORM } from '../lib/formText';
 
 const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD', 'À définir'];
 
 export default function Contact() {
   const NICHES = useNiches();
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const F = FORM[lang];
   const [selected, setSelected] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
 
@@ -96,8 +98,8 @@ export default function Contact() {
               </a>
 
               {[
-                { label: 'Téléphone', value: CONTACT_PHONE, href: `tel:${CONTACT_PHONE_TEL}` },
-                { label: 'Adresse', value: CONTACT_ADDRESS, href: CONTACT_MAP_URL },
+                { label: F.phoneLbl, value: CONTACT_PHONE, href: `tel:${CONTACT_PHONE_TEL}` },
+                { label: F.address, value: CONTACT_ADDRESS, href: CONTACT_MAP_URL },
                 { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
                 { label: 'LinkedIn', value: LINKEDIN_HANDLE, href: LINKEDIN_URL },
               ].map(({ label, value, href }) => (
@@ -134,10 +136,10 @@ export default function Contact() {
             className="rounded-3xl border border-black/10 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)] md:p-9"
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <input required name="name" placeholder="Nom *" className={inputCls} />
-              <input name="company" placeholder="Société" className={inputCls} />
-              <input required type="email" name="email" placeholder="Email *" className={inputCls} />
-              <input name="phone" placeholder="Téléphone" className={inputCls} />
+              <input required name="name" placeholder={F.name} className={inputCls} />
+              <input name="company" placeholder={F.company} className={inputCls} />
+              <input required type="email" name="email" placeholder={F.email} className={inputCls} />
+              <input name="phone" placeholder={F.phone} className={inputCls} />
             </div>
 
             <div className="mt-5">
@@ -182,7 +184,7 @@ export default function Contact() {
               required
               name="message"
               rows={4}
-              placeholder="Votre message *"
+              placeholder={F.message}
               className={`${inputCls} mt-5 resize-none`}
             />
 
@@ -193,7 +195,7 @@ export default function Contact() {
                 className="group relative mt-6 w-full overflow-hidden rounded-full bg-ink-blue px-8 py-4 text-sm font-bold uppercase tracking-widest text-white"
               >
                 <span className="absolute inset-0 translate-y-full bg-ink-magenta transition-transform duration-400 ease-out group-hover:translate-y-0" />
-                <span className="relative">Envoyer le message</span>
+                <span className="relative">{F.send}</span>
               </button>
             </Magnetic>
             {sent && (

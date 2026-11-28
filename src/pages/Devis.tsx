@@ -7,34 +7,10 @@ import Magnetic from '../components/Magnetic';
 import LangSwitcher from '../components/LangSwitcher';
 import { scrollToId } from '../hooks/useLenis';
 import { useLang } from '../lib/i18n';
+import { FORM } from '../lib/formText';
 
-const BUDGETS = [
-  '< 100 000 DZD',
-  '100 000 – 500 000 DZD',
-  '500 000 – 2 000 000 DZD',
-  '> 2 000 000 DZD',
-  'À définir',
-];
-
-const TIMELINES = ['Urgent (< 1 semaine)', '2 – 4 semaines', '1 – 3 mois', 'À définir'];
-
-const PILLARS = [
-  {
-    title: 'Un seul interlocuteur',
-    desc: 'De la stratégie à la pose sur site, tout est produit sous le même toit — pas de sous-traitance cachée.',
-    color: '#0391D1',
-  },
-  {
-    title: 'Expertise matière',
-    desc: 'Bois, métal, forex, plexi, verre, carton, grand format : le bon matériau et la bonne technique pour chaque projet.',
-    color: '#FAE926',
-  },
-  {
-    title: 'Réponse rapide',
-    desc: 'Un brief, une idée, un doute — nous revenons vers vous avec un premier retour sous 24 à 48h.',
-    color: '#CB056C',
-  },
-];
+const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD'];
+const PILLAR_COLORS = ['#0391D1', '#FAE926', '#CB056C'];
 
 function fmtSubmitTime() {
   return new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -42,7 +18,10 @@ function fmtSubmitTime() {
 
 export default function Devis() {
   const NICHES = useNiches();
-  const { t, href } = useLang();
+  const { t, href, lang } = useLang();
+  const F = FORM[lang];
+  const budgets = [...BUDGETS, F.tbd];
+  const timelines = [...F.timelines, F.tbd];
   const [selected, setSelected] = useState<string[]>([]);
   const [budget, setBudget] = useState('');
   const [timeline, setTimeline] = useState('');
@@ -87,7 +66,7 @@ export default function Devis() {
       {/* Minimal top bar */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <Link to={href('home')} aria-label="Retour à l'accueil INKOVA" data-cursor>
+          <Link to={href('home')} aria-label={F.backHome} data-cursor>
             <Logo height={42} />
           </Link>
           <div className="flex items-center gap-5">
@@ -143,8 +122,7 @@ export default function Devis() {
             transition={{ duration: 0.8, delay: 0.22 }}
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg"
           >
-            Stratégie, design, production, événementiel — 7 pôles et 49 services sous un même
-            toit. Décrivez votre besoin, on revient vers vous avec une proposition claire.
+            {F.heroSub}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 22 }}
@@ -173,13 +151,9 @@ export default function Devis() {
             transition={{ duration: 0.8, delay: 0.46 }}
             className="mx-auto mt-16 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/10 pt-8"
           >
-            {[
-              ['7', 'pôles d’expertise'],
-              ['49', 'services au catalogue'],
-              ['24-48h', 'délai de réponse'],
-            ].map(([v, l]) => (
+            {F.trust.map(([v, l]) => (
               <div key={l}>
-                <div className="font-display text-2xl text-ink-yellow md:text-4xl">{v}</div>
+                <div className="font-display text-xl text-ink-yellow md:text-3xl">{v}</div>
                 <p className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-white/50 md:text-xs">
                   {l}
                 </p>
@@ -192,7 +166,7 @@ export default function Devis() {
       {/* Why Inkova — condensed */}
       <section className="border-y border-white/10 bg-white/[0.02] px-6 py-16 md:py-20">
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3">
-          {PILLARS.map((p, i) => (
+          {F.pillars.map((p, i) => (
             <motion.div
               key={p.title}
               initial={{ opacity: 0, y: 26 }}
@@ -201,7 +175,7 @@ export default function Devis() {
               transition={{ duration: 0.6, delay: i * 0.1 }}
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
             >
-              <span className="mb-4 block h-1.5 w-10 rounded-full" style={{ background: p.color }} />
+              <span className="mb-4 block h-1.5 w-10 rounded-full" style={{ background: PILLAR_COLORS[i] }} />
               <h3 className="font-display text-lg">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/60">{p.desc}</p>
             </motion.div>
@@ -222,7 +196,7 @@ export default function Devis() {
             <div className="mb-4 flex items-center justify-center gap-4">
               <span className="h-[2px] w-12 bg-ink-blue" />
               <span className="text-xs font-bold uppercase tracking-[0.35em] text-black/60">
-                Formulaire de devis
+                {F.formKicker}
               </span>
               <span className="h-[2px] w-12 bg-ink-blue" />
             </div>
@@ -239,10 +213,9 @@ export default function Devis() {
               animate={{ opacity: 1, y: 0 }}
               className="rounded-2xl border border-ink-blue/30 bg-ink-blue/5 p-10 text-center"
             >
-              <p className="font-display text-xl text-ink-blue">Merci !</p>
+              <p className="font-display text-xl text-ink-blue">{F.thanks}</p>
               <p className="mt-3 text-sm leading-relaxed text-black/60">
-                Votre client mail devrait s'être ouvert avec votre demande pré-remplie. Il ne
-                reste qu'à cliquer sur envoyer — nous revenons vers vous sous 24 à 48h.
+                {F.thanksText}
               </p>
             </motion.div>
           ) : (
@@ -256,16 +229,16 @@ export default function Devis() {
             >
               {/* Identity */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <input name="name" required placeholder="Nom complet *" className={inputCls} data-cursor />
-                <input name="company" placeholder="Société" className={inputCls} data-cursor />
-                <input name="email" type="email" required placeholder="Email *" className={inputCls} data-cursor />
-                <input name="phone" type="tel" placeholder="Téléphone" className={inputCls} data-cursor />
+                <input name="name" required placeholder={F.fullName} className={inputCls} data-cursor />
+                <input name="company" placeholder={F.company} className={inputCls} data-cursor />
+                <input name="email" type="email" required placeholder={F.email} className={inputCls} data-cursor />
+                <input name="phone" type="tel" placeholder={F.phone} className={inputCls} data-cursor />
               </div>
 
               {/* Services */}
               <div>
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-black/50">
-                  Quels services vous intéressent ?
+                  {F.services}
                 </p>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {NICHES.map((n) => {
@@ -276,7 +249,7 @@ export default function Devis() {
                         key={n.id}
                         onClick={() => toggle(n.id)}
                         data-cursor
-                        className="flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors"
+                        className="flex items-center gap-3 rounded-xl border px-4 py-3 text-start text-sm font-medium transition-colors"
                         style={{
                           borderColor: isSel ? ACCENT_HEX[n.accent] : 'rgba(0,0,0,.12)',
                           background: isSel ? `${ACCENT_HEX[n.accent]}14` : 'transparent',
@@ -305,9 +278,9 @@ export default function Devis() {
               {/* Budget + timeline */}
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-black/50">Budget estimé</p>
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-black/50">{F.budget}</p>
                   <div className="flex flex-wrap gap-2">
-                    {BUDGETS.map((b) => (
+                    {budgets.map((b) => (
                       <button
                         type="button"
                         key={b}
@@ -326,9 +299,9 @@ export default function Devis() {
                   </div>
                 </div>
                 <div>
-                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-black/50">Délai souhaité</p>
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-black/50">{F.timeline}</p>
                   <div className="flex flex-wrap gap-2">
-                    {TIMELINES.map((t) => (
+                    {timelines.map((t) => (
                       <button
                         type="button"
                         key={t}
@@ -351,7 +324,7 @@ export default function Devis() {
               <textarea
                 name="message"
                 rows={4}
-                placeholder="Parlez-nous de votre projet — contexte, objectifs, contraintes…"
+                placeholder={F.projectMsg}
                 className={inputCls}
                 data-cursor
               />
@@ -364,13 +337,12 @@ export default function Devis() {
                 >
                   <span className="absolute inset-0 translate-y-full bg-ink-yellow transition-transform duration-400 ease-out group-hover:translate-y-0" />
                   <span className="relative transition-colors duration-300 group-hover:text-black">
-                    Envoyer ma demande
+                    {F.sendQuote}
                   </span>
                 </button>
               </Magnetic>
               <p className="text-xs text-black/40">
-                * champs obligatoires. L'envoi ouvre votre client mail avec le message
-                pré-rempli, à destination de {CONTACT_EMAIL}.
+                {F.required} {CONTACT_EMAIL}.
               </p>
             </motion.form>
           )}

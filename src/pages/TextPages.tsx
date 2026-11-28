@@ -3,6 +3,8 @@ import { PageShell, PageHero, Prose } from '../components/PageShell';
 import Contact from '../sections/Contact';
 import Process from '../sections/Process';
 import { useLang, type Lang } from '../lib/i18n';
+import { Faq } from './ServicePage';
+import { FAQ } from '../data/faq';
 import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, MANIFESTO } from '../data/content';
 
 /* ───────────────────────── About ───────────────────────── */
@@ -202,6 +204,39 @@ export function NotFoundPage() {
           {t.back_home}
         </Link>
       </PageHero>
+    </PageShell>
+  );
+}
+
+/* ───────────────────────── FAQ ───────────────────────── */
+
+const FAQ_COPY: Record<Lang, { title: string; intro: string; more: string }> = {
+  fr: { title: 'QUESTIONS FRÉQUENTES.', intro: 'Délais, devis, impression, livraison : les réponses courtes aux questions qu’on nous pose le plus.', more: 'Une autre question ? Écrivez-nous sur WhatsApp.' },
+  en: { title: 'FREQUENTLY ASKED QUESTIONS.', intro: 'Lead times, quotes, printing, delivery: short answers to the questions we hear most.', more: 'Another question? Message us on WhatsApp.' },
+  ar: { title: 'أسئلة شائعة.', intro: 'الآجال، عروض الأسعار، الطباعة، التوصيل: إجابات قصيرة عن أكثر الأسئلة التي تصلنا.', more: 'لديك سؤال آخر؟ راسلنا على واتساب.' },
+  de: { title: 'HÄUFIGE FRAGEN.', intro: 'Lieferzeiten, Angebote, Druck, Versand: kurze Antworten auf die häufigsten Fragen.', more: 'Noch eine Frage? Schreiben Sie uns auf WhatsApp.' },
+};
+
+export function FaqPage() {
+  const { lang } = useLang();
+  const c = FAQ_COPY[lang];
+  return (
+    <PageShell>
+      <PageHero kicker="FAQ" title={c.title} intro={c.intro} accent="#0391D1" />
+      <section className="bg-ink-white text-ink-black">
+        <div className="mx-auto max-w-4xl px-6 py-20 md:py-28">
+          <Faq items={FAQ} />
+          <a
+            href="https://wa.me/213667969758"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-12 inline-flex items-center gap-3 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-black"
+            data-cursor
+          >
+            {c.more}
+          </a>
+        </div>
+      </section>
     </PageShell>
   );
 }

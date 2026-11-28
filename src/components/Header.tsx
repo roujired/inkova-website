@@ -8,7 +8,7 @@ import { useNiches, ACCENT_HEX } from '../data/content';
 import type { PageKey } from '../lib/routes';
 
 export default function Header() {
-  const { t, href, page } = useLang();
+  const { t, href, page, lang } = useLang();
   const NICHES = useNiches();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -67,7 +67,7 @@ export default function Header() {
             <Logo height={46} />
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
+          <nav className="hidden items-center gap-7 lg:flex" aria-label={{ fr: 'Navigation principale', en: 'Main navigation', ar: 'التنقل الرئيسي', de: 'Hauptnavigation' }[lang]}>
             <div className="relative" onMouseEnter={openServices} onMouseLeave={closeServices}>
               <button
                 className={`${linkCls(isNiche)} flex items-center gap-1.5`}

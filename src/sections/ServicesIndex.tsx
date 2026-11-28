@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
 import { useNiches, ACCENT_HEX } from '../data/content';
-import { scrollToId } from '../hooks/useLenis';
+import { Link } from 'react-router';
 import { useLang } from '../lib/i18n';
+
+const MotionLink = motion.create(Link);
 
 export default function ServicesIndex() {
   const NICHES = useNiches();
-  const { t } = useLang();
+  const { t, href } = useLang();
   return (
     <section id="services" className="relative bg-ink-black text-white">
       {/* marquee ribbon */}
@@ -51,19 +53,19 @@ export default function ServicesIndex() {
         {/* Index rows */}
         <div className="border-t border-white/10">
           {NICHES.map((n, i) => (
-            <motion.button
+            <MotionLink
               key={n.id}
-              onClick={() => scrollToId(`niche-${n.id}`)}
+              to={href(n.key)}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: i * 0.06 }}
-              className="group relative block w-full overflow-hidden border-b border-white/10 text-left"
+              className="group relative block w-full overflow-hidden border-b border-white/10 text-start"
               data-cursor
             >
               {/* hover fill */}
               <span
-                className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-&lsqb;cubic-bezier(0.22,1,0.36,1)&rsqb; group-hover:scale-y-100"
+                className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
                 style={{ background: ACCENT_HEX[n.accent] }}
               />
               <span className="relative flex items-center gap-5 px-2 py-6 md:gap-10 md:px-6 md:py-8">
@@ -77,7 +79,7 @@ export default function ServicesIndex() {
                   {n.name}
                 </span>
                 <span className="hidden md:block text-xs font-semibold uppercase tracking-widest text-white/40 transition-colors duration-300 group-hover:text-black/70">
-                  {n.services.length}{n.expectedTotal ? ` / ${n.expectedTotal}` : ''} services
+                  {n.services.length} {t.services_word}
                 </span>
                 <span className="grid h-10 w-10 md:h-12 md:w-12 place-items-center rounded-full border border-white/25 transition-all duration-300 group-hover:rotate-45 group-hover:border-black/40">
                   <svg width="16" height="16" viewBox="0 0 16 16" className="stroke-white transition-colors duration-300 group-hover:stroke-black" fill="none" strokeWidth="2">
@@ -85,7 +87,7 @@ export default function ServicesIndex() {
                   </svg>
                 </span>
               </span>
-            </motion.button>
+            </MotionLink>
           ))}
         </div>
       </div>

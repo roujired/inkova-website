@@ -16,7 +16,7 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
   if (kind === 'strategy') {
     // Compass / target with a plotted path converging on the goal
     return (
-      <svg viewBox="0 0 560 420" className="w-full h-full" role="img" aria-label="Stratégie de marque">
+      <svg viewBox="0 0 560 420" className="w-full h-full" aria-hidden="true">
         <rect x="0" y="0" width="560" height="420" rx="24" fill="#0a0a0a" stroke="#222" />
         {[150, 110, 70, 30].map((r, i) => (
           <motion.circle key={r} cx="360" cy="180" r={r} fill="none" stroke={i === 3 ? third : '#2a2a2a'} strokeWidth={i === 3 ? 2.5 : 1.5}
@@ -34,7 +34,6 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
             initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: false, amount: 0.4 }}
             style={{ transformOrigin: `${70 + i * 44}px 375px` }} transition={{ delay: 1 + i * 0.1 }} />
         ))}
-        <text x="44" y="52" fill="#666" fontSize="13" fontFamily="Poppins" letterSpacing="3">POSITIONNEMENT</text>
       </svg>
     );
   }
@@ -42,7 +41,7 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
   if (kind === 'design') {
     // Pen nib drawing a bezier curve through color swatches
     return (
-      <svg viewBox="0 0 560 420" className="w-full h-full" role="img" aria-label="Design créatif">
+      <svg viewBox="0 0 560 420" className="w-full h-full" aria-hidden="true">
         <rect x="0" y="0" width="560" height="420" rx="24" fill="#0a0a0a" stroke="#222" />
         {[
           { x: 90, fill: '#0391D1' },
@@ -62,7 +61,6 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
           <motion.circle key={i} cx={70 + i * 140} cy={300 - i * 6} r="4" fill={other}
             initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: false, amount: 0.4 }} transition={{ delay: 0.4 + i * 0.25 }} />
         ))}
-        <text x="44" y="52" fill="#666" fontSize="13" fontFamily="Poppins" letterSpacing="3">IDENTITÉ VISUELLE</text>
       </svg>
     );
   }
@@ -70,7 +68,7 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
   if (kind === 'content') {
     // Story tiles feed with a play button — social content production
     return (
-      <svg viewBox="0 0 560 420" className="w-full h-full" role="img" aria-label="Contenu & production média">
+      <svg viewBox="0 0 560 420" className="w-full h-full" aria-hidden="true">
         <rect x="0" y="0" width="560" height="420" rx="24" fill="#0a0a0a" stroke="#222" />
         {[0, 1, 2].map((i) => (
           <motion.rect key={i} x={70 + i * 130} y="90" width="100" height="170" rx="14" fill="#141414" stroke={i === 1 ? c : '#2a2a2a'} strokeWidth={i === 1 ? 2.5 : 1.5}
@@ -91,7 +89,6 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
         </motion.g>
         <motion.circle cx="450" cy="205" r="9" fill={other} opacity="0.85"
           animate={reduce ? {} : { scale: [1, 1.3, 1] }} transition={{ duration: 2.4, repeat: Infinity, delay: 0.5 }} />
-        <text x="44" y="52" fill="#666" fontSize="13" fontFamily="Poppins" letterSpacing="3">CONTENU SOCIAL</text>
       </svg>
     );
   }
@@ -99,7 +96,7 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
   if (kind === 'print') {
     // Layered press sheets with CMYK registration dots
     return (
-      <svg viewBox="0 0 560 420" className="w-full h-full" role="img" aria-label="Impression & personnalisation">
+      <svg viewBox="0 0 560 420" className="w-full h-full" aria-hidden="true">
         <rect x="0" y="0" width="560" height="420" rx="24" fill="#0a0a0a" stroke="#222" />
         {[
           { x: 130, y: 260, fill: '#141414', stroke: '#2a2a2a' },
@@ -124,7 +121,6 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
         <motion.g animate={reduce ? {} : { x: [0, 6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}>
           <rect x="90" y="150" width="18" height="120" rx="9" fill={third} opacity="0.8" />
         </motion.g>
-        <text x="44" y="52" fill="#666" fontSize="13" fontFamily="Poppins" letterSpacing="3">GRAND FORMAT</text>
       </svg>
     );
   }
@@ -132,7 +128,7 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
   if (kind === 'materials') {
     // Material swatches — wood, metal, plexi, textile grain
     return (
-      <svg viewBox="0 0 560 420" className="w-full h-full" role="img" aria-label="Matériaux et fabrication">
+      <svg viewBox="0 0 560 420" className="w-full h-full" aria-hidden="true">
         <rect x="0" y="0" width="560" height="420" rx="24" fill="#0a0a0a" stroke="#222" />
         {[
           { x: 60, fill: '#8a5a34' },
@@ -153,7 +149,6 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
         ))}
         <motion.circle cx="400" cy="210" r="26" fill="none" stroke={third} strokeWidth="2"
           animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: 'linear' }} style={{ transformOrigin: '400px 210px' }} />
-        <text x="44" y="52" fill="#666" fontSize="13" fontFamily="Poppins" letterSpacing="3">EXPERTISE MATIÈRE</text>
       </svg>
     );
   }
@@ -161,7 +156,7 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
   if (kind === 'digital') {
     // Growth dashboard: self-drawing curves + rising bars
     return (
-      <svg viewBox="0 0 560 420" className="w-full h-full" role="img" aria-label="Croissance digitale">
+      <svg viewBox="0 0 560 420" className="w-full h-full" aria-hidden="true">
         <defs>
           <linearGradient id="dg" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" stopColor={c} stopOpacity=".05" />
@@ -212,7 +207,6 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
           animate={reduce ? {} : { r: [7, 11, 7], opacity: [1, 0.6, 1] }}
           transition={{ duration: 2, repeat: Infinity }}
         />
-        <text x="44" y="52" fill="#666" fontSize="13" fontFamily="Poppins" letterSpacing="3">CROISSANCE</text>
       </svg>
     );
   }
@@ -220,7 +214,7 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
   if (kind === 'web') {
     // Browser window with blocks assembling themselves
     return (
-      <svg viewBox="0 0 560 420" className="w-full h-full" role="img" aria-label="Expérience web">
+      <svg viewBox="0 0 560 420" className="w-full h-full" aria-hidden="true">
         <rect x="0" y="0" width="560" height="420" rx="24" fill="#0a0a0a" stroke="#222" />
         {/* window chrome */}
         <motion.g
@@ -290,7 +284,7 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
 
   // events — exhibition stand wireframe with animated spotlights
   return (
-    <svg viewBox="0 0 560 420" className="w-full h-full" role="img" aria-label="Stand événementiel">
+    <svg viewBox="0 0 560 420" className="w-full h-full" aria-hidden="true">
       <rect x="0" y="0" width="560" height="420" rx="24" fill="#0a0a0a" stroke="#222" />
       {/* floor grid */}
       {[0, 1, 2, 3, 4].map((i) => (
@@ -341,7 +335,6 @@ export default function NicheArt({ kind, accent }: { kind: ArtKind; accent: Acce
           transition={{ duration: 3, repeat: Infinity, delay: i * 0.7 }}
         />
       ))}
-      <text x="44" y="52" fill="#666" fontSize="13" fontFamily="Poppins" letterSpacing="3">STAND / PLV / ESPACE</text>
     </svg>
   );
 }
