@@ -11,11 +11,11 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Clients: two rows of real logos moving in opposite directions (decisions doc §11). */
 /** Logo aspect ratios (width / height), used to give every logo the same visual weight. */
-const RATIO: Record<string, number> = {"frater-razes": 2.967, "a-asma-resp": 4.8, "all-plast": 1.621, "amk-onglerie": 3.225, "astoria": 0.867, "bosco": 1.754, "campus-diabete": 2.279, "career-pro-kit": 1.004, "dhl": 7.058, "elysium": 1.029, "golden-tulip": 7.016, "goobiro": 1.617, "jsb": 0.954, "le-audin": 2.583, "le-simou-crepe": 0.933, "msl-designs": 5.696, "salvino-beauty": 1.454, "saonorl": 6.879, "saturne-export": 4.092, "sdb-communication": 5.839, "sheout": 7.389, "sparta": 2.025, "undeniable": 11.863, "winnpro": 4.608, "woodhaus": 1.012, "yupa": 0.887};
+const RATIO: Record<string, number> = {"crds": 0.971, "daguiani": 1.479, "frater-razes": 2.967, "a-asma-resp": 4.8, "all-plast": 1.621, "amk-onglerie": 3.225, "astoria": 0.867, "bosco": 1.754, "campus-diabete": 2.279, "career-pro-kit": 1.004, "dhl": 7.058, "elysium": 1.029, "golden-tulip": 7.016, "goobiro": 1.617, "jsb": 0.954, "le-audin": 2.583, "le-simou-crepe": 0.933, "msl-designs": 5.696, "salvino-beauty": 1.454, "saonorl": 6.879, "saturne-export": 4.092, "sdb-communication": 5.839, "sheout": 7.389, "sparta": 2.025, "undeniable": 11.863, "winnpro": 4.608, "woodhaus": 1.012, "yupa": 0.887};
 
 const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'YUPA', logo: 'yupa' },
-  { name: 'CRDS' },
+  { name: 'CRDS', logo: 'crds' },
   { name: 'Astoria', logo: 'astoria' },
   { name: 'A.ASMA.RESP', logo: 'a-asma-resp' },
   { name: 'Campus Diabète', logo: 'campus-diabete' },
@@ -31,7 +31,7 @@ const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'SPARTA', logo: 'sparta' },
   { name: 'Winnpro', logo: 'winnpro' },
   { name: 'Bosco', logo: 'bosco' },
-  { name: 'DAGUIANI' },
+  { name: 'Daguiani Promotions', logo: 'daguiani' },
   { name: 'Salvino Beauty', logo: 'salvino-beauty' },
   { name: 'J.S.B', logo: 'jsb' },
   { name: 'Woodhaus', logo: 'woodhaus' },
