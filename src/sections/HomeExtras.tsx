@@ -11,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Clients: two rows of real logos moving in opposite directions (decisions doc §11). */
 /** Logo aspect ratios (width / height), used to give every logo the same visual weight. */
-const RATIO: Record<string, number> = {"a-asma-resp": 4.8, "all-plast": 1.621, "amk-onglerie": 3.225, "astoria": 0.867, "bosco": 1.754, "campus-diabete": 2.279, "career-pro-kit": 1.004, "dhl": 7.058, "elysium": 1.029, "golden-tulip": 7.016, "goobiro": 1.617, "jsb": 0.954, "le-audin": 2.583, "le-simou-crepe": 0.933, "msl-designs": 5.696, "salvino-beauty": 1.454, "saonorl": 6.879, "saturne-export": 4.092, "sdb-communication": 5.839, "sheout": 7.389, "sparta": 2.025, "undeniable": 11.863, "winnpro": 4.608, "woodhaus": 1.012, "yupa": 0.887};
+const RATIO: Record<string, number> = {"frater-razes": 2.967, "a-asma-resp": 4.8, "all-plast": 1.621, "amk-onglerie": 3.225, "astoria": 0.867, "bosco": 1.754, "campus-diabete": 2.279, "career-pro-kit": 1.004, "dhl": 7.058, "elysium": 1.029, "golden-tulip": 7.016, "goobiro": 1.617, "jsb": 0.954, "le-audin": 2.583, "le-simou-crepe": 0.933, "msl-designs": 5.696, "salvino-beauty": 1.454, "saonorl": 6.879, "saturne-export": 4.092, "sdb-communication": 5.839, "sheout": 7.389, "sparta": 2.025, "undeniable": 11.863, "winnpro": 4.608, "woodhaus": 1.012, "yupa": 0.887};
 
 const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'YUPA', logo: 'yupa' },
@@ -38,7 +38,7 @@ const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'SARL Saturne Export', logo: 'saturne-export' },
   { name: 'Le Audin', logo: 'le-audin' },
   { name: 'Golden Tulip', logo: 'golden-tulip' },
-  { name: 'ULTRA PACK' },
+  { name: 'Ultra Pack — Frater-Razes Group', logo: 'frater-razes' },
   { name: 'GooBiro', logo: 'goobiro' },
   { name: 'Le Simou Crêpe', logo: 'le-simou-crepe' },
   { name: 'SheOut', logo: 'sheout' },
