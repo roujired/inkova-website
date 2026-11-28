@@ -5,9 +5,24 @@ import Process from '../sections/Process';
 import { useLang, type Lang } from '../lib/i18n';
 import { Faq } from './ServicePage';
 import { FAQ } from '../data/faq';
-import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, MANIFESTO } from '../data/content';
+import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_MAP_URL, CONTACT_PHONE, CONTACT_PHONE_TEL, INSTAGRAM_HANDLE, INSTAGRAM_URL, MANIFESTO, ACCENT_HEX, useNiches } from '../data/content';
+import { Photo } from '../components/Media';
+import { ClientStrip } from '../sections/HomeExtras';
 
 /* ───────────────────────── About ───────────────────────── */
+
+const ABOUT_X: Record<Lang, { areas: string; cta: string; captions: string[] }> = {
+  fr: { areas: 'Nos 7 pôles', cta: 'Parlons de votre projet', captions: ['YUPA — Schwyz, Suisse', 'Astoria — ECSEL EXPO', 'AMK Onglerie — identité et print'] },
+  en: { areas: 'Our 7 fields', cta: 'Let’s talk about your project', captions: ['YUPA — Schwyz, Switzerland', 'Astoria — ECSEL EXPO', 'AMK Onglerie — identity and print'] },
+  ar: { areas: 'أقطابنا السبعة', cta: 'لنتحدث عن مشروعك', captions: ['YUPA — شفيتس، سويسرا', 'Astoria — ECSEL EXPO', 'AMK Onglerie — الهوية والطباعة'] },
+  de: { areas: 'Unsere 7 Bereiche', cta: 'Sprechen wir über Ihr Projekt', captions: ['YUPA — Schwyz, Schweiz', 'Astoria — ECSEL EXPO', 'AMK Onglerie — Identität und Druck'] },
+};
+
+const ABOUT_PHOTOS = [
+  { slug: 'yupa-jugendsession-schwyz', src: 'backdrop-group' },
+  { slug: 'astoria-ecsel-expo-2026', src: 'install-night' },
+  { slug: 'amk-onglerie', src: 'flatlay' },
+];
 
 const ABOUT: Record<Lang, { kicker: string; title: string; blocks: { h: string; p: string }[] }> = {
   fr: {
@@ -53,11 +68,25 @@ const ABOUT: Record<Lang, { kicker: string; title: string; blocks: { h: string; 
 };
 
 export function AboutPage() {
-  const { lang } = useLang();
+  const { lang, href } = useLang();
   const c = ABOUT[lang];
+  const x = ABOUT_X[lang];
+  const niches = useNiches();
   return (
     <PageShell>
       <PageHero kicker={c.kicker} title={c.title} intro={MANIFESTO[lang]} accent="#FAE926" />
+      <section className="bg-ink-black pb-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 sm:grid-cols-3">
+          {ABOUT_PHOTOS.map((p, i) => (
+            <figure key={p.slug} className={i === 1 ? 'sm:translate-y-10' : ''}>
+              <div className="aspect-[4/5] overflow-hidden rounded-2xl">
+                <Photo slug={p.slug} src={p.src} alt={x.captions[i]} sizes="(max-width: 640px) 100vw, 33vw" />
+              </div>
+              <figcaption className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/45">{x.captions[i]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
       <section className="bg-ink-white text-ink-black">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-px px-6 py-20 md:grid-cols-2 md:py-28">
           {c.blocks.map((b, i) => (
@@ -69,7 +98,28 @@ export function AboutPage() {
           ))}
         </div>
       </section>
+      <section className="bg-ink-black text-white">
+        <div className="mx-auto max-w-7xl px-6 py-20">
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/45">{x.areas}</p>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {niches.map((n) => (
+              <li key={n.key}>
+                <Link to={href(n.key)} data-cursor className="inline-flex items-center gap-3 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white/85 transition-colors hover:border-white">
+                  <span className="h-2 w-2 rounded-full" style={{ background: ACCENT_HEX[n.accent] }} />
+                  {n.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <ClientStrip />
       <Process />
+      <section className="bg-ink-black px-6 py-20 text-center text-white">
+        <Link to={href('quote')} data-cursor className="inline-block rounded-full bg-ink-blue px-9 py-4 text-sm font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-ink-magenta">
+          {x.cta}
+        </Link>
+      </section>
     </PageShell>
   );
 }
@@ -83,13 +133,67 @@ const CONTACT: Record<Lang, { kicker: string; title: string; intro: string }> = 
   de: { kicker: 'Kontakt', title: 'SPRECHEN WIR ÜBER IHR NÄCHSTES PROJEKT.', intro: 'Anruf, WhatsApp, E-Mail oder Formular: Wählen Sie den Kanal, der Ihnen passt. Wir antworten innerhalb von 24–48 Stunden.' },
 };
 
+const QUICK: Record<Lang, { call: string; wa: string; mail: string; ig: string; map: string; open: string }> = {
+  fr: { call: 'Appeler', wa: 'WhatsApp', mail: 'E-mail', ig: 'Instagram', map: 'Nous trouver', open: 'Ouvrir dans Google Maps' },
+  en: { call: 'Call', wa: 'WhatsApp', mail: 'Email', ig: 'Instagram', map: 'Find us', open: 'Open in Google Maps' },
+  ar: { call: 'اتصل', wa: 'واتساب', mail: 'البريد الإلكتروني', ig: 'إنستغرام', map: 'موقعنا', open: 'افتح في خرائط Google' },
+  de: { call: 'Anrufen', wa: 'WhatsApp', mail: 'E-Mail', ig: 'Instagram', map: 'So finden Sie uns', open: 'In Google Maps öffnen' },
+};
+
 export function ContactPage() {
   const { lang } = useLang();
   const c = CONTACT[lang];
+  const q = QUICK[lang];
+  const cards = [
+    { label: q.call, value: CONTACT_PHONE, href: `tel:${CONTACT_PHONE_TEL}`, color: '#0391D1', ext: false },
+    { label: q.wa, value: '+213 667 96 97 58', href: 'https://wa.me/213667969758', color: '#25D366', ext: true },
+    { label: q.mail, value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, color: '#CB056C', ext: false },
+    { label: q.ig, value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL, color: '#FAE926', ext: true },
+  ];
   return (
     <PageShell>
       <PageHero kicker={c.kicker} title={c.title} intro={c.intro} accent="#0391D1" />
+      <section className="bg-ink-black pb-20 text-white">
+        <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((k) => (
+            <li key={k.label}>
+              <a
+                href={k.href}
+                {...(k.ext ? { target: '_blank', rel: 'noreferrer' } : {})}
+                data-cursor
+                className="group block rounded-2xl border border-white/10 p-6 transition-colors hover:border-white/40"
+              >
+                <span className="block h-1.5 w-10 rounded-full" style={{ background: k.color }} />
+                <span className="mt-5 block font-display text-xl">{k.label}</span>
+                <span className="mt-1 block truncate text-sm text-white/60" dir="ltr">{k.value}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <Contact />
+      <section className="bg-ink-black text-white">
+        <div className="mx-auto max-w-7xl px-6 py-20">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/45">{q.map}</p>
+              <p className="mt-3 text-lg font-semibold">{CONTACT_ADDRESS}</p>
+            </div>
+            <a href={CONTACT_MAP_URL} target="_blank" rel="noreferrer" data-cursor className="rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] transition-colors hover:border-white">
+              {q.open}
+            </a>
+          </div>
+          <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 md:aspect-[21/9]">
+            <iframe
+              title={q.map}
+              src="https://www.google.com/maps?q=Route%20de%20Birtouta%2C%20Khra%C3%AFcia%2016103%2C%20Alger&output=embed"
+              className="h-full w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
     </PageShell>
   );
 }
@@ -138,8 +242,8 @@ const PRIVACY: Record<Lang, { title: string; sections: { h: string; p: string }[
     title: 'CONFIDENTIALITÉ',
     sections: [
       { h: 'Données collectées', p: 'Nous recevons uniquement les informations que vous nous transmettez volontairement (formulaire de contact ou de devis, e-mail, WhatsApp) : nom, société, coordonnées et description de votre projet.' },
-      { h: 'Utilisation', p: 'Ces informations servent seulement à vous répondre et à préparer votre devis. Elles ne sont ni vendues ni cédées à des tiers.' },
-      { h: 'Cookies', p: 'Ce site n’utilise pas de cookies publicitaires ou de mesure d’audience à ce jour. Si nous en ajoutons, un bandeau vous demandera votre accord au préalable.' },
+      { h: 'Utilisation', p: 'Ces informations servent seulement à vous répondre et à préparer votre devis. Elles ne sont ni vendues ni cédées à des tiers. Les formulaires du site sont transmis par e-mail via le service Web3Forms.' },
+      { h: 'Cookies', p: 'Ce site n’utilise pas de cookies publicitaires ou de mesure d’audience à ce jour. La carte de la page Contact est fournie par Google Maps. Si nous ajoutons des outils de mesure, un bandeau vous demandera votre accord au préalable.' },
       { h: 'Vos droits', p: 'Vous pouvez demander l’accès, la correction ou la suppression de vos données en écrivant à inkovacommunication@gmail.com.' },
     ],
   },
@@ -147,8 +251,8 @@ const PRIVACY: Record<Lang, { title: string; sections: { h: string; p: string }[
     title: 'PRIVACY',
     sections: [
       { h: 'Data we collect', p: 'We only receive the information you choose to send us (contact or quote form, email, WhatsApp): name, company, contact details and a description of your project.' },
-      { h: 'How we use it', p: 'This information is only used to reply to you and prepare your quote. It is never sold or passed on to third parties.' },
-      { h: 'Cookies', p: 'This site currently uses no advertising or analytics cookies. If we add any, a banner will ask for your consent first.' },
+      { h: 'How we use it', p: 'This information is only used to reply to you and prepare your quote. It is never sold or passed on to third parties. Site forms are delivered by email through the Web3Forms service.' },
+      { h: 'Cookies', p: 'This site currently uses no advertising or analytics cookies. The map on the Contact page is provided by Google Maps. If we add analytics tools, a banner will ask for your consent first.' },
       { h: 'Your rights', p: 'You can ask to access, correct or delete your data by writing to inkovacommunication@gmail.com.' },
     ],
   },
@@ -156,8 +260,8 @@ const PRIVACY: Record<Lang, { title: string; sections: { h: string; p: string }[
     title: 'الخصوصية',
     sections: [
       { h: 'البيانات التي نجمعها', p: 'لا نتلقى سوى المعلومات التي ترسلها إلينا طوعًا (استمارة الاتصال أو طلب السعر، البريد الإلكتروني، واتساب): الاسم، المؤسسة، معلومات الاتصال ووصف مشروعك.' },
-      { h: 'الاستخدام', p: 'تُستخدم هذه المعلومات فقط للرد عليك وإعداد عرض السعر. لا تُباع ولا تُنقل إلى أي طرف ثالث.' },
-      { h: 'ملفات تعريف الارتباط', p: 'لا يستخدم هذا الموقع حاليًا ملفات تعريف ارتباط إعلانية أو لقياس الجمهور. إذا أضفناها، سيطلب منك شريط موافقتك مسبقًا.' },
+      { h: 'الاستخدام', p: 'تُستخدم هذه المعلومات فقط للرد عليك وإعداد عرض السعر. لا تُباع ولا تُنقل إلى أي طرف ثالث. تُرسل استمارات الموقع بالبريد الإلكتروني عبر خدمة Web3Forms.' },
+      { h: 'ملفات تعريف الارتباط', p: 'لا يستخدم هذا الموقع حاليًا ملفات تعريف ارتباط إعلانية أو لقياس الجمهور. الخريطة في صفحة الاتصال مقدمة من خرائط Google. إذا أضفنا أدوات قياس، سيطلب منك شريط موافقتك مسبقًا.' },
       { h: 'حقوقك', p: 'يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر الكتابة إلى inkovacommunication@gmail.com.' },
     ],
   },
@@ -165,8 +269,8 @@ const PRIVACY: Record<Lang, { title: string; sections: { h: string; p: string }[
     title: 'DATENSCHUTZ',
     sections: [
       { h: 'Erhobene Daten', p: 'Wir erhalten nur die Informationen, die Sie uns freiwillig senden (Kontakt- oder Angebotsformular, E-Mail, WhatsApp): Name, Unternehmen, Kontaktdaten und eine Beschreibung Ihres Projekts.' },
-      { h: 'Verwendung', p: 'Diese Informationen dienen ausschließlich dazu, Ihnen zu antworten und Ihr Angebot vorzubereiten. Sie werden weder verkauft noch an Dritte weitergegeben.' },
-      { h: 'Cookies', p: 'Diese Website verwendet derzeit keine Werbe- oder Analyse-Cookies. Sollten wir welche hinzufügen, fragt Sie ein Banner vorher nach Ihrer Zustimmung.' },
+      { h: 'Verwendung', p: 'Diese Informationen dienen ausschließlich dazu, Ihnen zu antworten und Ihr Angebot vorzubereiten. Sie werden weder verkauft noch an Dritte weitergegeben. Die Formulare der Website werden über den Dienst Web3Forms per E-Mail zugestellt.' },
+      { h: 'Cookies', p: 'Diese Website verwendet derzeit keine Werbe- oder Analyse-Cookies. Die Karte auf der Kontaktseite stammt von Google Maps. Sollten wir Analyse-Tools hinzufügen, fragt Sie ein Banner vorher nach Ihrer Zustimmung.' },
       { h: 'Ihre Rechte', p: 'Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an inkovacommunication@gmail.com schreiben.' },
     ],
   },

@@ -72,7 +72,7 @@ export default function ServicePage({ serviceKey }: { serviceKey: ServiceKey }) 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">{s.lead[lang]}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
-                to={href('quote')}
+                to={`${href('quote')}?service=${s.key}`}
                 data-cursor
                 className="rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-[0.18em] transition-transform hover:scale-[1.03]"
                 style={{ background: accent, color: niche.accent === 'yellow' ? '#000' : '#fff' }}

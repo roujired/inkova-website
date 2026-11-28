@@ -82,7 +82,7 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
             {niche.tagline}
           </p>
           <Link
-            to={href('quote')}
+            to={`${href('quote')}?pole=${niche.key}`}
             data-cursor
             className="rounded-full px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] transition-transform hover:scale-[1.03]"
             style={{ background: accent, color: niche.accent === 'yellow' ? '#000' : '#fff' }}

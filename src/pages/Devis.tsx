@@ -1,4 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { serviceByKey, type ServiceKey } from '../data/services';
+import { NICHE_DATA } from '../data/niches';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router';
 import { useNiches, ACCENT_HEX, CONTACT_EMAIL } from '../data/content';
@@ -27,6 +29,20 @@ export default function Devis() {
   const [budget, setBudget] = useState('');
   const [timeline, setTimeline] = useState('');
   const [sent, setSent] = useState(false);
+  const [service, setService] = useState<ServiceKey | null>(null);
+
+  // Pre-fill from the page the visitor came from: ?service=<key> or ?pole=<area key>
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const sv = q.get('service');
+    const pole = q.get('pole');
+    const svc = sv ? serviceByKey(sv as ServiceKey) : undefined;
+    const nicheKey = svc ? svc.niche : pole;
+    const anchor = NICHE_DATA.find((n) => n.key === nicheKey)?.anchor;
+    if (svc) setService(svc.key);
+    if (anchor) setSelected((cur) => (cur.includes(anchor) ? cur : [...cur, anchor]));
+  }, []);
+  const svcTitle = service ? serviceByKey(service)?.title[lang] : undefined;
 
   const toggle = (id: string) =>
     setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -49,6 +65,7 @@ export default function Devis() {
       Société: String(f.get('company') || '—'),
       Email: String(f.get('email') || ''),
       Téléphone: String(f.get('phone') || '—'),
+      'Service précis': service ? serviceByKey(service)!.title.fr : '—',
       'Services souhaités': services || '—',
       'Budget estimé': budget || '—',
       'Délai souhaité': timeline || '—',
@@ -240,6 +257,12 @@ export default function Devis() {
 
               {/* Services */}
               <div>
+                {svcTitle && (
+                  <p className="mb-4 inline-flex items-center gap-3 rounded-full bg-ink-blue/10 px-4 py-2 text-sm font-semibold text-ink-blue">
+                    {svcTitle}
+                    <button type="button" onClick={() => setService(null)} aria-label="×" className="text-ink-blue/60 hover:text-ink-blue" data-cursor>×</button>
+                  </p>
+                )}
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-black/50">
                   {F.services}
                 </p>

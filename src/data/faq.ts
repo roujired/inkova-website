@@ -72,4 +72,58 @@ export const FAQ: { q: L; a: L }[] = [
       'Per WhatsApp oder Telefon unter +213 667 96 97 58 oder über das Angebotsformular.',
     ),
   },
+  {
+    q: l('Pouvez-vous aussi créer le design ?', 'Can you also create the design?', 'هل تقومون بالتصميم أيضًا؟', 'Können Sie auch das Design erstellen?'),
+    a: l(
+      'Oui : identité visuelle, supports print, stands, contenus. Nous pouvons aussi partir de votre charte ou de vos fichiers existants.',
+      'Yes: visual identity, print materials, stands, content. We can also start from your brand guidelines or existing files.',
+      'نعم: الهوية البصرية، المطبوعات، الأجنحة، المحتوى. ويمكننا أيضًا الانطلاق من ميثاقك البصري أو ملفاتك الحالية.',
+      'Ja: visuelle Identität, Drucksachen, Messestände, Inhalte. Wir können auch von Ihrem Corporate Design oder vorhandenen Dateien ausgehen.',
+    ),
+  },
+  {
+    q: l('Quels fichiers dois-je fournir ?', 'Which files should I send?', 'ما الملفات التي يجب أن أرسلها؟', 'Welche Dateien soll ich schicken?'),
+    a: l(
+      'Idéalement un PDF ou un fichier vectoriel (AI, EPS, SVG) en CMJN avec fonds perdus. Si vous n’avez qu’un logo ou une image, envoyez-les : nous vérifions et préparons les fichiers pour l’impression.',
+      'Ideally a PDF or vector file (AI, EPS, SVG) in CMYK with bleed. If you only have a logo or an image, send it: we check and prepare the files for print.',
+      'يُفضّل ملف PDF أو ملف فيكتور (AI، EPS، SVG) بنظام CMYK مع هوامش القص. إذا كان لديك شعار أو صورة فقط، أرسلها: نتحقق منها ونجهّز الملفات للطباعة.',
+      'Idealerweise ein PDF oder eine Vektordatei (AI, EPS, SVG) in CMYK mit Beschnitt. Wenn Sie nur ein Logo oder ein Bild haben, schicken Sie es: Wir prüfen und bereiten die Dateien für den Druck vor.',
+    ),
+  },
+  {
+    q: l('Vais-je valider avant la production ?', 'Will I approve before production?', 'هل أوافق قبل بدء الإنتاج؟', 'Gebe ich vor der Produktion frei?'),
+    a: l(
+      'Oui. Vous recevez la maquette finale à valider avant le lancement de la production.',
+      'Yes. You receive the final proof to approve before production starts.',
+      'نعم. تستلم النموذج النهائي للموافقة عليه قبل انطلاق الإنتاج.',
+      'Ja. Sie erhalten den finalen Entwurf zur Freigabe, bevor die Produktion startet.',
+    ),
+  },
+  {
+    q: l('Y a-t-il une quantité minimum ?', 'Is there a minimum quantity?', 'هل هناك حد أدنى للكمية؟', 'Gibt es eine Mindestmenge?'),
+    a: l(
+      'Cela dépend de la technique. Le DTF et l’impression numérique conviennent aux petites séries ; la sérigraphie et l’offset deviennent intéressants sur de plus grandes quantités. Nous vous orientons selon votre besoin.',
+      'It depends on the technique. DTF and digital printing suit short runs; screen printing and offset pay off on larger quantities. We guide you based on your need.',
+      'يعتمد ذلك على التقنية. تناسب طباعة DTF والطباعة الرقمية الكميات الصغيرة، بينما تصبح الطباعة بالشاشة والأوفست مجدية في الكميات الكبيرة. نوجّهك حسب احتياجك.',
+      'Das hängt von der Technik ab. DTF und Digitaldruck eignen sich für Kleinserien; Siebdruck und Offset lohnen sich bei größeren Mengen. Wir beraten Sie je nach Bedarf.',
+    ),
+  },
+  {
+    q: l('Assurez-vous la pose sur site ?', 'Do you handle on-site installation?', 'هل تتكفلون بالتركيب في الموقع؟', 'Übernehmen Sie die Montage vor Ort?'),
+    a: l(
+      'Oui : habillage de stands, bâches, adhésifs et signalétique. Pour Astoria, nous avons habillé les murs du stand la nuit avant l’ouverture du salon.',
+      'Yes: stand dressing, banners, vinyl and signage. For Astoria, we dressed the stand’s walls the night before the fair opened.',
+      'نعم: تكسية الأجنحة، اللافتات، الملصقات واللوحات الإرشادية. بالنسبة لـ Astoria، كسونا جدران الجناح ليلة قبل افتتاح المعرض.',
+      'Ja: Standgestaltung, Banner, Folien und Beschilderung. Für Astoria haben wir die Standwände in der Nacht vor Messebeginn gestaltet.',
+    ),
+  },
+  {
+    q: l('Intervenez-vous hors d’Alger ?', 'Do you work outside Algiers?', 'هل تعملون خارج الجزائر العاصمة؟', 'Arbeiten Sie auch außerhalb von Algier?'),
+    a: l(
+      'Oui, dans toutes les wilayas. Nous avons par exemple travaillé pour des projets à Djelfa et à Tiaret, et livré un projet jusqu’en Suisse.',
+      'Yes, in every wilaya. For example, we have worked on projects in Djelfa and Tiaret, and delivered a project all the way to Switzerland.',
+      'نعم، في جميع الولايات. عملنا مثلًا على مشاريع في الجلفة وتيارت، وأوصلنا مشروعًا حتى سويسرا.',
+      'Ja, in allen Wilayas. Wir haben zum Beispiel Projekte in Djelfa und Tiaret umgesetzt und ein Projekt bis in die Schweiz geliefert.',
+    ),
+  },
 ];
