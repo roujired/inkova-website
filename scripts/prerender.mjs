@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssr = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
-const { render, allRoutes, buildHead, headToHtml, pathFor, LANG_ORDER, SITE_URL, NICHE_DATA, metaFor, PUBLIC_WORK, SERVICES } = ssr;
+const { render, allRoutes, buildHead, headToHtml, pathFor, LANG_ORDER, SITE_URL, NICHE_DATA, metaFor, PUBLIC_WORK, SERVICES, POSTS, langsFor } = ssr;
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
@@ -46,11 +46,12 @@ for (const r of routes) {
   if (!groups.has(id)) groups.set(id, { key: r.key, param: r.param });
 }
 for (const { key, param } of groups.values()) {
-  const alts = LANG_ORDER.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${pathFor(key, l, param)}"/>`)
+  const langs = langsFor(key);
+  const alts = langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${pathFor(key, l, param)}"/>`)
     .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${pathFor(key, 'fr', param)}"/>`)
     .join('\n');
-  const priority = key === 'home' ? '1.0' : NICHE_DATA.some((n) => n.key === key) ? '0.9' : key === 'service' ? '0.85' : key === 'work' || key === 'quote' ? '0.8' : key === 'case' ? '0.7' : key === 'legal' || key === 'privacy' ? '0.2' : '0.6';
-  for (const lang of LANG_ORDER) {
+  const priority = key === 'home' ? '1.0' : NICHE_DATA.some((n) => n.key === key) ? '0.9' : key === 'service' ? '0.85' : key === 'work' || key === 'quote' ? '0.8' : key === 'case' || key === 'post' ? '0.7' : key === 'blog' ? '0.6' : key === 'legal' || key === 'privacy' ? '0.2' : '0.6';
+  for (const lang of langs) {
     urls.push(`  <url>\n    <loc>${SITE_URL}${pathFor(key, lang, param)}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>\n${alts}\n  </url>`);
   }
 }
@@ -99,10 +100,14 @@ const llms = [
   '## Selected work (case studies)',
   ...PUBLIC_WORK.map((w) => `- [${w.client} (${w.place.en}, ${w.year})](${SITE_URL}${pathFor('case', fr, w.slug)}): ${w.title.en}. What INKOVA did: ${w.scope.en}`),
   '',
+  '## Guides (blog, French)',
+  ...POSTS.map((p) => `- [${p.title}](${SITE_URL}${pathFor('post', fr, p.slug)}): ${p.description}`),
+  '',
   '## Pages',
   `- [Work / Réalisations](${SITE_URL}${pathFor('work', fr)})`,
   `- [About / À propos](${SITE_URL}${pathFor('about', fr)})`,
   `- [FAQ](${SITE_URL}${pathFor('faq', fr)})`,
+  `- [Blog (French)](${SITE_URL}${pathFor('blog', fr)})`,
   `- [Contact](${SITE_URL}${pathFor('contact', fr)})`,
   `- [Request a quote / Devis](${SITE_URL}${pathFor('quote', fr)})`,
   '',

@@ -16,7 +16,7 @@ import { useLang } from '../lib/i18n';
 
 export default function Footer() {
   const NICHES = useNiches();
-  const { t, href } = useLang();
+  const { t, href, lang } = useLang();
   return (
     <footer className="relative border-t border-white/10 bg-ink-black text-white">
       <div className="mx-auto max-w-7xl px-6 py-16">
@@ -40,6 +40,18 @@ export default function Footer() {
             </ul>
             <h4 className="mb-4 mt-8 text-xs font-bold uppercase tracking-[0.3em] text-white/40">{t.footer_nav}</h4>
             <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+              {lang === 'fr' && (
+                <li>
+                  <Link to={href('blog')} className="text-sm text-white/65 transition-colors hover:text-ink-yellow" data-cursor>
+                    Blog
+                  </Link>
+                </li>
+              )}
+              <li>
+                <Link to={href('faq')} className="text-sm text-white/65 transition-colors hover:text-ink-yellow" data-cursor>
+                  FAQ
+                </Link>
+              </li>
               {(['work', 'about', 'contact', 'quote'] as const).map((k) => (
                 <li key={k}>
                   <Link to={href(k)} className="text-sm text-white/65 transition-colors hover:text-ink-yellow" data-cursor>

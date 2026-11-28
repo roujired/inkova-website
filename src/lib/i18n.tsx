@@ -143,7 +143,7 @@ export function LangProvider({ lang, page, param, children }: { lang: Lang; page
       t: T[lang] as unknown as ChromeStrings,
       param,
       href: (key, l, p) => pathFor(key, l ?? lang, p),
-      setLang: (l) => navigate(pathFor(page, l, param)),
+      setLang: (l) => navigate((page === 'blog' || page === 'post') && l !== 'fr' ? pathFor('home', l) : pathFor(page, l, param)),
     }),
     [lang, page, param, navigate],
   );

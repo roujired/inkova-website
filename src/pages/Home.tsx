@@ -6,7 +6,7 @@ import Process from '../sections/Process';
 import WhyInkova from '../sections/WhyInkova';
 import Contact from '../sections/Contact';
 import Footer from '../sections/Footer';
-import { ClientStrip, FeaturedWork, Showreel } from '../sections/HomeExtras';
+import { ClientStrip, FeaturedWork, LatestPosts, Showreel } from '../sections/HomeExtras';
 
 /** Home V2: proof first (real photos, featured work, showreel), then services and approach. */
 export default function Home() {
@@ -22,6 +22,7 @@ export default function Home() {
         <Manifesto />
         <Process />
         <WhyInkova />
+        <LatestPosts />
         <Contact />
       </main>
       <Footer />

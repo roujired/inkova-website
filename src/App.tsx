@@ -1,3 +1,4 @@
+import { BlogPage, PostPage } from './pages/BlogPages';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { useLenis, scrollTop } from './hooks/useLenis';
@@ -81,6 +82,10 @@ function PageView({ match }: { match: Match | null }) {
       return <FaqPage />;
     case 'service':
       return <ServicePage key={match.param} serviceKey={match.param as ServiceKey} />;
+    case 'blog':
+      return <BlogPage />;
+    case 'post':
+      return <PostPage key={match.param} slug={match.param!} />;
     case 'case':
       return <CasePage key={match.param} slug={match.param!} />;
     default:

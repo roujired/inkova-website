@@ -1,5 +1,6 @@
 import type { Lang } from './i18n';
-import { LANG_ORDER, NICHE_KEYS, pathFor, type PageKey } from './routes';
+import { NICHE_KEYS, langsFor, pathFor, type PageKey } from './routes';
+import { postBySlug } from '../data/blog';
 import { NICHE_DATA } from '../data/niches';
 import { SERVICES, serviceByKey } from '../data/services';
 import { PUBLIC_WORK, workBySlug, mediaUrl } from '../data/work';
@@ -75,6 +76,12 @@ const META: Partial<Record<PageKey, L<Meta>>> = {
     ar: { title: 'الإشعار القانوني — INKOVA Communication', description: 'الإشعار القانوني لموقع INKOVA Communication.' },
     de: { title: 'Impressum — INKOVA Communication', description: 'Impressum der Website von INKOVA Communication.' },
   },
+  blog: {
+    fr: { title: 'Blog — Conseils impression, stands et communication | INKOVA', description: 'Guides pratiques sur l’impression grand format, le marquage textile, les stands de salon, la PLV et la préparation des fichiers, par INKOVA Communication.' },
+    en: { title: 'Blog — INKOVA Communication', description: 'Practical guides on printing, stands and communication.' },
+    ar: { title: 'المدونة — INKOVA Communication', description: 'أدلة عملية حول الطباعة والأجنحة والاتصال.' },
+    de: { title: 'Blog — INKOVA Communication', description: 'Praktische Ratgeber zu Druck, Messeständen und Kommunikation.' },
+  },
   privacy: {
     fr: { title: 'Politique de confidentialité — INKOVA Communication', description: 'Comment INKOVA Communication traite les données transmises via ce site.' },
     en: { title: 'Privacy policy — INKOVA Communication', description: 'How INKOVA Communication handles the data sent through this website.' },
@@ -95,6 +102,10 @@ export function metaFor(key: PageKey, lang: Lang, param?: string): Meta {
   if (key === 'case' && param) {
     const w = workBySlug(param)!;
     return { title: `${w.title[lang]} | INKOVA`, description: short(w.scope[lang]) };
+  }
+  if (key === 'post' && param) {
+    const p = postBySlug(param)!;
+    return { title: `${p.title} | INKOVA`, description: p.description };
   }
   const direct = META[key]?.[lang];
   if (direct) return direct;
@@ -180,7 +191,7 @@ export function buildHead(key: PageKey, lang: Lang, param?: string): HeadData {
   const meta = metaFor(key, lang, param);
   const canonical = `${SITE_URL}${pathFor(key, lang, param)}`;
   const alternates = [
-    ...LANG_ORDER.map((l) => ({ hreflang: l, href: `${SITE_URL}${pathFor(key, l, param)}` })),
+    ...langsFor(key).map((l) => ({ hreflang: l, href: `${SITE_URL}${pathFor(key, l, param)}` })),
     { hreflang: 'x-default', href: `${SITE_URL}${pathFor(key, 'fr', param)}` },
   ];
   const jsonLd: object[] = [organization(lang)];
@@ -252,6 +263,32 @@ export function buildHead(key: PageKey, lang: Lang, param?: string): HeadData {
       ],
     });
     if (w.cover && w.coverKind !== 'video') og = `${SITE_URL}${mediaUrl(w.slug, w.cover)}`;
+  } else if (key === 'post' && param) {
+    const p = postBySlug(param)!;
+    const img = `${SITE_URL}${mediaUrl(p.cover.slug, p.cover.src)}`;
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: p.title,
+      description: p.description,
+      datePublished: p.date,
+      dateModified: p.date,
+      inLanguage: lang,
+      image: img,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      mainEntityOfPage: canonical,
+    });
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'INKOVA', item: `${SITE_URL}${pathFor('home', lang)}` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}${pathFor('blog', lang)}` },
+        { '@type': 'ListItem', position: 3, name: p.title, item: canonical },
+      ],
+    });
+    og = img;
   } else if (key !== 'home') {
     jsonLd.push(breadcrumb(key, lang, meta.title.split(' — ')[0].split(' | ')[0]));
   }
@@ -278,7 +315,7 @@ export function headToHtml(h: HeadData): string {
     `<meta property="og:image" content="${og}" />`,
     ...(h.og ? [] : [`<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`]),
     `<meta property="og:locale" content="${OG_LOCALE[h.lang]}" />`,
-    ...LANG_ORDER.filter((l) => l !== h.lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`),
+    ...h.alternates.filter((a) => a.hreflang !== 'x-default' && a.hreflang !== h.lang).map((a) => `<meta property="og:locale:alternate" content="${OG_LOCALE[a.hreflang as Lang]}" />`),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(h.title)}" />`,
     `<meta name="twitter:description" content="${esc(h.description)}" />`,

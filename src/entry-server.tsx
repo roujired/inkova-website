@@ -18,3 +18,5 @@ export { buildHead, headToHtml, metaFor, SITE_URL } from './lib/seo';
 export { NICHE_DATA } from './data/niches';
 export { PUBLIC_WORK } from './data/work';
 export { SERVICES } from './data/services';
+export { POSTS } from './data/blog';
+export { langsFor } from './lib/routes';
