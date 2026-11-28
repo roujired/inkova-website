@@ -15,6 +15,7 @@ const RATIO: Record<string, number> = {"a-asma-resp": 4.8, "all-plast": 1.621, "
 
 const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'YUPA', logo: 'yupa' },
+  { name: 'CRDS' },
   { name: 'Astoria', logo: 'astoria' },
   { name: 'A.ASMA.RESP', logo: 'a-asma-resp' },
   { name: 'Campus Diabète', logo: 'campus-diabete' },
@@ -23,26 +24,25 @@ const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'All Plast', logo: 'all-plast' },
   { name: 'Undeniable', logo: 'undeniable' },
   { name: 'DHL', logo: 'dhl' },
+  { name: 'LOGE' },
   { name: 'Elysium', logo: 'elysium' },
   { name: 'SAONORL', logo: 'saonorl' },
   { name: 'Career Pro Kit', logo: 'career-pro-kit' },
   { name: 'SPARTA', logo: 'sparta' },
   { name: 'Winnpro', logo: 'winnpro' },
   { name: 'Bosco', logo: 'bosco' },
+  { name: 'DAGUIANI' },
   { name: 'Salvino Beauty', logo: 'salvino-beauty' },
   { name: 'J.S.B', logo: 'jsb' },
   { name: 'Woodhaus', logo: 'woodhaus' },
   { name: 'SARL Saturne Export', logo: 'saturne-export' },
   { name: 'Le Audin', logo: 'le-audin' },
   { name: 'Golden Tulip', logo: 'golden-tulip' },
+  { name: 'ULTRA PACK' },
   { name: 'GooBiro', logo: 'goobiro' },
   { name: 'Le Simou Crêpe', logo: 'le-simou-crepe' },
   { name: 'SheOut', logo: 'sheout' },
   { name: 'MSL Designs', logo: 'msl-designs' },
-  { name: 'CRDS' },
-  { name: 'LOGE' },
-  { name: 'DAGUIANI' },
-  { name: 'ULTRA PACK' },
 ];
 
 const TRUST: Record<Lang, string> = {
@@ -72,7 +72,6 @@ function LogoRow({ items, reverse, seconds }: { items: typeof CLIENTS; reverse?:
               <img
                 src={`/clients/${c.logo}.png`}
                 alt={i < items.length ? c.name : ''}
-                loading="lazy"
                 decoding="async"
                 style={{ height: `calc(${logoHeight(c.logo)}px * var(--logo-scale, 1))` }}
                 className="w-auto object-contain transition-transform duration-300 hover:scale-110"
