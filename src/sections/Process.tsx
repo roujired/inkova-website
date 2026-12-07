@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { PROCESS_STEPS } from '../data/content';
 import { useLang } from '../lib/i18n';
 
-const COLORS = ['#0391D1', '#FAE926', '#CB056C', '#0391D1'];
+const COLORS = ['#009FE3', '#FFED00', '#E5007D', '#009FE3'];
 
 export default function Process() {
   const { lang: __lang } = useLang();
@@ -51,7 +51,7 @@ export default function Process() {
               >
                 <div
                   className="relative z-10 mb-6 grid h-14 w-14 place-items-center rounded-full font-display text-sm text-white"
-                  style={{ background: COLORS[i], color: i === 1 ? '#000' : '#fff' }}
+                  style={{ background: COLORS[i], color: i === 1 ? '#1D1D1B' : '#fff' }}
                 >
                   {s.n}
                 </div>

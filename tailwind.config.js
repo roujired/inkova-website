@@ -9,12 +9,14 @@ module.exports = {
         sans: ['Poppins', 'sans-serif'],
       },
       colors: {
+        black: '#1D1D1B',
+        paper: '#F2F0EB',
         ink: {
-          black: '#000000',
-          blue: '#0391D1',
+          black: '#1D1D1B',
+          blue: '#009FE3',
           white: '#FFFFFF',
-          yellow: '#FAE926',
-          magenta: '#CB056C',
+          yellow: '#FFED00',
+          magenta: '#E5007D',
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

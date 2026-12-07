@@ -13,10 +13,10 @@ import { ClientStrip } from '../sections/HomeExtras';
 /* ───────────────────────── About ───────────────────────── */
 
 const ABOUT_X: Record<Lang, { areas: string; cta: string; captions: string[] }> = {
-  fr: { areas: 'Nos 7 pôles', cta: 'Parlons de votre projet', captions: ['YUPA — Schwyz, Suisse', 'Astoria — ECSEL EXPO', 'AMK Onglerie — identité et print'] },
-  en: { areas: 'Our 7 fields', cta: 'Let’s talk about your project', captions: ['YUPA — Schwyz, Switzerland', 'Astoria — ECSEL EXPO', 'AMK Onglerie — identity and print'] },
-  ar: { areas: 'أقطابنا السبعة', cta: 'لنتحدث عن مشروعك', captions: ['YUPA — شفيتس، سويسرا', 'Astoria — ECSEL EXPO', 'AMK Onglerie — الهوية والطباعة'] },
-  de: { areas: 'Unsere 7 Bereiche', cta: 'Sprechen wir über Ihr Projekt', captions: ['YUPA — Schwyz, Schweiz', 'Astoria — ECSEL EXPO', 'AMK Onglerie — Identität und Druck'] },
+  fr: { areas: 'Nos 9 pôles', cta: 'Parlons de votre projet', captions: ['YUPA — Schwyz, Suisse', 'Astoria — ECSEL EXPO', 'AMK Onglerie — identité et print'] },
+  en: { areas: 'Our 9 fields', cta: 'Let’s talk about your project', captions: ['YUPA — Schwyz, Switzerland', 'Astoria — ECSEL EXPO', 'AMK Onglerie — identity and print'] },
+  ar: { areas: 'أقطابنا التسعة', cta: 'لنتحدث عن مشروعك', captions: ['YUPA — شفيتس، سويسرا', 'Astoria — ECSEL EXPO', 'AMK Onglerie — الهوية والطباعة'] },
+  de: { areas: 'Unsere 9 Bereiche', cta: 'Sprechen wir über Ihr Projekt', captions: ['YUPA — Schwyz, Schweiz', 'Astoria — ECSEL EXPO', 'AMK Onglerie — Identität und Druck'] },
 };
 
 const ABOUT_PHOTOS = [
@@ -75,7 +75,7 @@ export function AboutPage() {
   const niches = useNiches();
   return (
     <PageShell>
-      <PageHero kicker={c.kicker} title={c.title} intro={MANIFESTO[lang]} accent="#FAE926" />
+      <PageHero kicker={c.kicker} title={c.title} intro={MANIFESTO[lang]} accent="#FFED00" />
       <section className="bg-ink-black pb-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 sm:grid-cols-3">
           {ABOUT_PHOTOS.map((p, i) => (
@@ -146,14 +146,14 @@ export function ContactPage() {
   const c = CONTACT[lang];
   const q = QUICK[lang];
   const cards = [
-    { label: q.call, value: CONTACT_PHONE, href: `tel:${CONTACT_PHONE_TEL}`, color: '#0391D1', ext: false },
+    { label: q.call, value: CONTACT_PHONE, href: `tel:${CONTACT_PHONE_TEL}`, color: '#009FE3', ext: false },
     { label: q.wa, value: '+213 667 96 97 58', href: 'https://wa.me/213667969758', color: '#25D366', ext: true },
-    { label: q.mail, value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, color: '#CB056C', ext: false },
-    { label: q.ig, value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL, color: '#FAE926', ext: true },
+    { label: q.mail, value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, color: '#E5007D', ext: false },
+    { label: q.ig, value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL, color: '#FFED00', ext: true },
   ];
   return (
     <PageShell>
-      <PageHero kicker={c.kicker} title={c.title} intro={c.intro} accent="#0391D1" />
+      <PageHero kicker={c.kicker} title={c.title} intro={c.intro} accent="#009FE3" />
       <section className="bg-ink-black pb-20 text-white">
         <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((k) => (
@@ -301,7 +301,7 @@ export function NotFoundPage() {
   const { t, href } = useLang();
   return (
     <PageShell>
-      <PageHero kicker="404" title={t.nf_title} intro={t.nf_sub} accent="#CB056C">
+      <PageHero kicker="404" title={t.nf_title} intro={t.nf_sub} accent="#E5007D">
         <Link
           to={href('home')}
           className="mt-10 inline-block rounded-full bg-ink-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] text-white hover:bg-ink-magenta"
@@ -327,7 +327,7 @@ export function FaqPage() {
   const c = FAQ_COPY[lang];
   return (
     <PageShell>
-      <PageHero kicker="FAQ" title={c.title} intro={c.intro} accent="#0391D1" />
+      <PageHero kicker="FAQ" title={c.title} intro={c.intro} accent="#009FE3" />
       <section className="bg-ink-white text-ink-black">
         <div className="mx-auto max-w-4xl px-6 py-20 md:py-28">
           <Faq items={FAQ} />

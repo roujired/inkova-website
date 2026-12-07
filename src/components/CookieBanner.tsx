@@ -81,7 +81,7 @@ export default function CookieBanner() {
     >
       <div className="mb-3 flex items-center gap-2">
         <span className="flex gap-1" aria-hidden>
-          {['#0391D1', '#FAE926', '#CB056C'].map((c) => (
+          {['#009FE3', '#FFED00', '#E5007D'].map((c) => (
             <span key={c} className="h-1.5 w-5 rounded-full" style={{ background: c }} />
           ))}
         </span>

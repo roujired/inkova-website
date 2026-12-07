@@ -2,14 +2,14 @@ import type { Lang } from '../lib/i18n';
 import type { NicheKey } from '../lib/routes';
 
 /**
- * The 7 niches, in the validated order (decisions doc §5):
+ * The 9 areas (7 original + Aménagement and Sécurité added with Brand Kit v3, Dec 2026), in order (decisions doc §5):
  * 01 Print → 02 Events → 03 Strategy → 04 Design → 05 Digital → 06 Web → 07 Content.
  * Copy = Inkova's real copy (master doc) where it exists, translated into EN/AR/DE.
  * The service lists are the ones confirmed so far; the full 49-service catalog
  * replaces them when Khaled supplies it (layout is count-agnostic).
  */
 
-export type Accent = 'blue' | 'yellow' | 'magenta';
+export type Accent = 'blue' | 'yellow' | 'magenta' | 'ink';
 type L = Record<Lang, string>;
 
 export interface NicheService {
@@ -23,7 +23,7 @@ export interface NicheData {
   index: string;
   accent: Accent;
   dark: boolean;
-  art: 'strategy' | 'design' | 'content' | 'digital' | 'web' | 'print' | 'events';
+  art: 'strategy' | 'design' | 'content' | 'digital' | 'web' | 'print' | 'events' | 'fitout' | 'security';
   name: L;
   short: L;
   tagline: L;
@@ -142,7 +142,7 @@ export const NICHE_DATA: NicheData[] = [
     key: 'events',
     anchor: 'events',
     index: '02',
-    accent: 'blue',
+    accent: 'yellow',
     dark: true,
     art: 'events',
     name: {
@@ -576,13 +576,176 @@ export const NICHE_DATA: NicheData[] = [
       },
     ],
   },
+  {
+    key: 'fitout',
+    anchor: 'fitout',
+    index: '08',
+    accent: 'blue',
+    dark: false,
+    art: 'fitout',
+    name: {
+      fr: 'Aménagement Intérieur & Extérieur',
+      en: 'Interior & Exterior Fit-out',
+      ar: 'التهيئة الداخلية والخارجية',
+      de: 'Innen- & Außenausbau',
+    },
+    short: {
+      fr: 'Bureaux, accueils, showrooms, façades, agencement sur mesure',
+      en: 'Offices, receptions, showrooms, façades, custom joinery',
+      ar: 'مكاتب، استقبال، صالات عرض، واجهات، تجهيز حسب الطلب',
+      de: 'Büros, Empfang, Showrooms, Fassaden, Einbauten nach Maß',
+    },
+    tagline: {
+      fr: 'Des espaces à l’image de votre marque.',
+      en: 'Spaces that look like your brand.',
+      ar: 'فضاءات على صورة علامتك.',
+      de: 'Räume, die Ihre Marke zeigen.',
+    },
+    intro: {
+      fr: 'Accueil, bureaux, showroom, boutique ou façade : nous concevons et coordonnons l’aménagement de vos espaces pour qu’ils portent votre identité, du plan à la pose, avec un seul interlocuteur.',
+      en: 'Reception, offices, showroom, shop or façade: we design and coordinate the fit-out of your spaces so they carry your identity, from plan to installation, with a single point of contact.',
+      ar: 'استقبال، مكاتب، صالة عرض، محل أو واجهة: نصمّم وننسّق تهيئة فضاءاتكم لتحمل هويتكم، من المخطط إلى التركيب، مع محاور واحد.',
+      de: 'Empfang, Büros, Showroom, Geschäft oder Fassade: Wir planen und koordinieren den Ausbau Ihrer Räume, damit sie Ihre Identität tragen, vom Plan bis zur Montage, mit einem einzigen Ansprechpartner.',
+    },
+    services: [
+      {
+        title: { fr: 'Aménagement intérieur', en: 'Interior fit-out', ar: 'التهيئة الداخلية', de: 'Innenausbau' },
+        desc: {
+          fr: 'Bureaux, accueils, showrooms et boutiques pensés autour de votre marque.',
+          en: 'Offices, receptions, showrooms and shops designed around your brand.',
+          ar: 'مكاتب، فضاءات استقبال، صالات عرض ومحلات مصمّمة حول علامتك.',
+          de: 'Büros, Empfangsbereiche, Showrooms und Geschäfte rund um Ihre Marke gestaltet.',
+        },
+      },
+      {
+        title: { fr: 'Aménagement extérieur & façades', en: 'Exterior & façade fit-out', ar: 'التهيئة الخارجية والواجهات', de: 'Außenbereich & Fassaden' },
+        desc: {
+          fr: 'Façades, entrées et abords qui annoncent votre marque dès la rue.',
+          en: 'Façades, entrances and surroundings that announce your brand from the street.',
+          ar: 'واجهات ومداخل ومحيط يعلن عن علامتك من الشارع.',
+          de: 'Fassaden, Eingänge und Außenbereiche, die Ihre Marke schon von der Straße zeigen.',
+        },
+      },
+      {
+        title: { fr: 'Agencement & mobilier sur mesure', en: 'Custom joinery & furniture', ar: 'تجهيز وأثاث حسب الطلب', de: 'Einbauten & Möbel nach Maß' },
+        desc: {
+          fr: 'Comptoirs, présentoirs, cloisons et rangements aux couleurs de votre identité.',
+          en: 'Counters, displays, partitions and storage in your brand colours.',
+          ar: 'كاونترات، وسائل عرض، فواصل وخزائن بألوان هويتك.',
+          de: 'Theken, Displays, Trennwände und Stauraum in Ihren Markenfarben.',
+        },
+      },
+      {
+        title: { fr: 'Branding d’espace', en: 'Space branding', ar: 'تخصيص الفضاءات بالهوية', de: 'Raumbranding' },
+        desc: {
+          fr: 'Murs, vitrages et parcours habillés pour raconter votre marque sur place.',
+          en: 'Walls, glazing and routes dressed to tell your brand story on site.',
+          ar: 'جدران وزجاج ومسارات مكسوّة لتروي قصة علامتك في المكان.',
+          de: 'Wände, Verglasungen und Wege, die Ihre Marke vor Ort erzählen.',
+        },
+      },
+      {
+        title: { fr: 'Coordination & pose', en: 'Coordination & installation', ar: 'التنسيق والتركيب', de: 'Koordination & Montage' },
+        desc: {
+          fr: 'Planning, suivi des corps de métier et installation, avec un seul interlocuteur.',
+          en: 'Scheduling, trade coordination and installation, with one point of contact.',
+          ar: 'التخطيط، متابعة الحِرف المختلفة والتركيب، مع محاور واحد.',
+          de: 'Planung, Koordination der Gewerke und Montage, mit einem Ansprechpartner.',
+        },
+      },
+    ],
+  },
+  {
+    key: 'security',
+    anchor: 'security',
+    index: '09',
+    accent: 'ink',
+    dark: true,
+    art: 'security',
+    name: {
+      fr: 'Sécurité & Vidéosurveillance',
+      en: 'Security & CCTV',
+      ar: 'الأمن والمراقبة بالفيديو',
+      de: 'Sicherheit & Videoüberwachung',
+    },
+    short: {
+      fr: 'Installation de caméras, étude, signalétique, suivi',
+      en: 'Camera installation, site survey, signage, follow-up',
+      ar: 'تركيب الكاميرات، الدراسة، اللافتات، المتابعة',
+      de: 'Kamerainstallation, Begehung, Beschilderung, Betreuung',
+    },
+    tagline: {
+      fr: 'Voir, protéger, rassurer.',
+      en: 'See, protect, reassure.',
+      ar: 'رؤية، حماية، طمأنينة.',
+      de: 'Sehen, schützen, beruhigen.',
+    },
+    intro: {
+      fr: 'Bureaux, commerces, entrepôts, chantiers : nous installons des systèmes de vidéosurveillance adaptés à vos lieux, de l’étude au réglage, avec la signalétique qui va avec.',
+      en: 'Offices, shops, warehouses, building sites: we install CCTV systems suited to your premises, from the site survey to final set-up, together with the matching signage.',
+      ar: 'مكاتب، محلات، مستودعات، ورشات: نركّب أنظمة مراقبة بالفيديو تناسب أماكنكم، من الدراسة إلى الضبط النهائي، مع اللافتات المرافقة.',
+      de: 'Büros, Geschäfte, Lager, Baustellen: Wir installieren Videoüberwachung passend zu Ihren Räumen, von der Begehung bis zur Einrichtung, samt passender Beschilderung.',
+    },
+    services: [
+      {
+        title: { fr: 'Étude & conseil', en: 'Site survey & advice', ar: 'الدراسة والاستشارة', de: 'Begehung & Beratung' },
+        desc: {
+          fr: 'Visite des lieux et choix des emplacements et du matériel adaptés.',
+          en: 'A visit of the premises to choose the right camera positions and equipment.',
+          ar: 'زيارة المكان واختيار مواقع الكاميرات والعتاد المناسب.',
+          de: 'Besichtigung vor Ort und Wahl der passenden Kamerapositionen und Geräte.',
+        },
+      },
+      {
+        title: { fr: 'Installation de caméras', en: 'Camera installation', ar: 'تركيب الكاميرات', de: 'Kamerainstallation' },
+        desc: {
+          fr: 'Pose des caméras, câblage, enregistreur et réglage des angles.',
+          en: 'Camera mounting, cabling, recorder set-up and angle adjustment.',
+          ar: 'تثبيت الكاميرات، التوصيل، جهاز التسجيل وضبط الزوايا.',
+          de: 'Montage der Kameras, Verkabelung, Rekorder und Ausrichtung.',
+        },
+      },
+      {
+        title: { fr: 'Accès à distance', en: 'Remote viewing', ar: 'المشاهدة عن بُعد', de: 'Fernzugriff' },
+        desc: {
+          fr: 'Consultation des images sur smartphone, configurée avec vous.',
+          en: 'Viewing on your smartphone, set up together with you.',
+          ar: 'مشاهدة الصور على الهاتف، نضبطها معكم.',
+          de: 'Ansicht auf dem Smartphone, gemeinsam mit Ihnen eingerichtet.',
+        },
+      },
+      {
+        title: { fr: 'Signalétique de vidéosurveillance', en: 'CCTV signage', ar: 'لافتات المراقبة بالفيديو', de: 'Hinweisschilder Videoüberwachung' },
+        desc: {
+          fr: 'Panneaux d’information et pastilles caméra, conçus et imprimés par nos soins.',
+          en: 'Information signs and camera stickers, designed and printed by us.',
+          ar: 'لوحات إعلامية وملصقات كاميرا، نصمّمها ونطبعها بأنفسنا.',
+          de: 'Hinweistafeln und Kamera-Aufkleber, von uns gestaltet und gedruckt.',
+        },
+      },
+      {
+        title: { fr: 'Maintenance & suivi', en: 'Maintenance & follow-up', ar: 'الصيانة والمتابعة', de: 'Wartung & Betreuung' },
+        desc: {
+          fr: 'Vérifications, ajustements et extensions quand vos besoins évoluent.',
+          en: 'Checks, adjustments and extensions as your needs change.',
+          ar: 'فحوصات، تعديلات وتوسعات كلما تطورت احتياجاتكم.',
+          de: 'Prüfungen, Anpassungen und Erweiterungen, wenn sich Ihr Bedarf ändert.',
+        },
+      },
+    ],
+  },
 ];
 
 export const ACCENT_HEX: Record<Accent, string> = {
-  blue: '#0391D1',
-  yellow: '#FAE926',
-  magenta: '#CB056C',
+  blue: '#009FE3',
+  yellow: '#FFED00',
+  magenta: '#E5007D',
+  // The charter's black service line; shown as paper white on the site's dark pages.
+  ink: '#F2F0EB',
 };
+
+/** Text colour that reads on each accent (charter: never white on yellow). */
+export const ACCENT_ON: Record<Accent, string> = { blue: '#FFFFFF', yellow: '#1D1D1B', magenta: '#FFFFFF', ink: '#1D1D1B' };
 
 export function nicheByKey(key: string): NicheData | undefined {
   return NICHE_DATA.find((n) => n.key === key);

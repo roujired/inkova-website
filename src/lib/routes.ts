@@ -13,6 +13,8 @@ export type PageKey =
   | 'print'
   | 'events'
   | 'strategy'
+  | 'fitout'
+  | 'security'
   | 'design'
   | 'digital'
   | 'web'
@@ -29,7 +31,7 @@ export type PageKey =
   | 'case'
   | 'post';
 
-export const NICHE_KEYS = ['print', 'events', 'strategy', 'design', 'digital', 'web', 'content'] as const;
+export const NICHE_KEYS = ['print', 'events', 'strategy', 'design', 'digital', 'web', 'content', 'fitout', 'security'] as const;
 export type NicheKey = (typeof NICHE_KEYS)[number];
 
 const SLUGS: Record<PageKey, Record<Lang, string>> = {
@@ -37,6 +39,8 @@ const SLUGS: Record<PageKey, Record<Lang, string>> = {
   print: { fr: 'impression-personnalisation', en: 'printing-personalization', ar: 'printing', de: 'druck-personalisierung' },
   events: { fr: 'evenementiel-branding', en: 'events-experiential-branding', ar: 'events', de: 'events-erlebnismarketing' },
   strategy: { fr: 'strategie-de-marque', en: 'brand-strategy', ar: 'brand-strategy', de: 'markenstrategie' },
+  fitout: { fr: 'amenagement-interieur-exterieur', en: 'interior-exterior-fit-out', ar: 'fit-out', de: 'innen-aussenausbau' },
+  security: { fr: 'videosurveillance-securite', en: 'cctv-security', ar: 'cctv', de: 'videoueberwachung' },
   design: { fr: 'design-identite-visuelle', en: 'design-visual-identity', ar: 'design', de: 'design-visuelle-identitaet' },
   digital: { fr: 'marketing-digital', en: 'digital-marketing', ar: 'digital-marketing', de: 'digital-marketing' },
   web: { fr: 'sites-web', en: 'web-design', ar: 'web', de: 'webdesign' },

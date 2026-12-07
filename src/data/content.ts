@@ -9,7 +9,8 @@ import type { NicheKey } from '../lib/routes';
  * il suffit d'ajouter des entrées dans les tableaux `services`.
  */
 
-export type Accent = 'blue' | 'yellow' | 'magenta';
+export type { Accent } from './niches';
+import type { Accent } from './niches';
 
 export interface Service {
   title: string;
@@ -24,13 +25,13 @@ export interface Niche {
   intro?: string;        // real Inkova copy
   accent: Accent;
   dark: boolean;         // black or white chapter
-  art: 'strategy' | 'design' | 'content' | 'digital' | 'web' | 'print' | 'events';
+  art: 'strategy' | 'design' | 'content' | 'digital' | 'web' | 'print' | 'events' | 'fitout' | 'security';
   services: Service[];
   techniques?: Service[]; // niche 6 — horizontal-scroll technique sub-cards
   expectedTotal?: number; // catalog target (layout stays flexible)
 }
 
-/** Localised view of the 7 niches, in the validated order (print first). */
+/** Localised view of the 9 areas, in the validated order (print first). */
 export function getNiches(lang: Lang): (Niche & { key: NicheKey; short: string })[] {
   return NICHE_DATA.map((n) => ({
     key: n.key,
@@ -97,8 +98,12 @@ export const INSTAGRAM_HANDLE = '@inkovacommunication';
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/inkovacommunication';
 export const LINKEDIN_HANDLE = 'inkovacommunication';
 
-export const ACCENT_HEX: Record<Accent, string> = {
-  blue: '#0391D1',
-  yellow: '#FAE926',
-  magenta: '#CB056C',
+export { ACCENT_HEX, ACCENT_ON } from './niches';
+
+/** Brand tagline (Brand Kit v3): English everywhere except Arabic. */
+export const TAGLINE: Record<'fr' | 'en' | 'ar' | 'de', [string, string]> = {
+  fr: ['LIVE YOUR', 'VISION.'],
+  en: ['LIVE YOUR', 'VISION.'],
+  de: ['LIVE YOUR', 'VISION.'],
+  ar: ['عِش', 'رؤيتك'],
 };

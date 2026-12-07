@@ -7,7 +7,7 @@ import { useLang } from '../lib/i18n';
  * title fades in, then both panels sweep off revealing the new page.
  */
 export default function PageWipe({
-  color = '#0391D1',
+  color = '#009FE3',
   label,
   onDone,
 }: {

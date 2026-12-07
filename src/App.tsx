@@ -22,11 +22,11 @@ import { nicheByKey, ACCENT_HEX } from './data/niches';
 import { serviceByKey } from './data/services';
 
 function Preloader() {
-  const bars = ['#0391D1', '#FAE926', '#CB056C', '#FFFFFF'];
+  const bars = ['#009FE3', '#FFED00', '#E5007D', '#FFFFFF'];
   return (
     <div aria-hidden className="ink-preloader fixed inset-0 z-[100] flex items-center justify-center bg-black">
       <div className="flex flex-col items-center gap-8">
-        <Logo variant="primary-white" height={120} />
+        <Logo kind="stacked" height={170} />
         <div className="flex gap-2">
           {bars.map((c, i) => (
             <span key={c} className="bar h-1.5 w-10 rounded-full" style={{ background: c, animationDelay: `${0.3 + i * 0.14}s` }} />
@@ -50,7 +50,7 @@ function RouteTransition({ match }: { match: Match | null }) {
     scrollTop();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const niche = match ? nicheByKey(match.key === 'service' ? serviceByKey(match.param!)!.niche : match.key) : undefined;
-    const color = niche ? ACCENT_HEX[niche.accent] : match?.key === 'quote' ? '#0391D1' : '#CB056C';
+    const color = niche ? ACCENT_HEX[niche.accent] : match?.key === 'quote' ? '#009FE3' : '#E5007D';
     const svc = match?.key === 'service' ? serviceByKey(match.param!) : undefined;
     const label = svc ? svc.title[match!.lang] : niche ? niche.name[match!.lang] : match?.key === 'quote' ? t.devis_title2 : 'INKOVA';
     keyRef.current += 1;

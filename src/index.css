@@ -77,11 +77,11 @@
 @layer base {
   :root {
     /* Brand palette — single source of truth (charte graphique) */
-    --ink-black: #000000;
-    --ink-blue: #0391D1;
+    --ink-black: #1D1D1B;
+    --ink-blue: #009FE3;
     --ink-white: #FFFFFF;
-    --ink-yellow: #FAE926;
-    --ink-magenta: #CB056C;
+    --ink-yellow: #FFED00;
+    --ink-magenta: #E5007D;
   }
 
   html {

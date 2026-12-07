@@ -65,7 +65,7 @@ export default function Header() {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link to={href('home')} aria-label="INKOVA Communication" data-cursor>
-            <Logo height={46} />
+            <Logo kind={lang === 'ar' ? 'arabic' : 'horizontal'} height={58} className="h-[50px] w-auto md:h-[58px]" />
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label={{ fr: 'Navigation principale', en: 'Main navigation', ar: 'التنقل الرئيسي', de: 'Hauptnavigation' }[lang]}>

@@ -6,7 +6,7 @@ import { MediaItem } from '../components/Media';
 import { WorkCard } from '../components/WorkCards';
 import { serviceByKey, servicesOf } from '../data/services';
 import { PUBLIC_WORK } from '../data/work';
-import { nicheByKey, ACCENT_HEX } from '../data/niches';
+import { nicheByKey, ACCENT_HEX, ACCENT_ON } from '../data/niches';
 import { useLang } from '../lib/i18n';
 import type { ServiceKey } from '../data/services';
 
@@ -50,7 +50,7 @@ export default function ServicePage({ serviceKey }: { serviceKey: ServiceKey }) 
   const s = serviceByKey(serviceKey)!;
   const niche = nicheByKey(s.niche)!;
   const accent = ACCENT_HEX[niche.accent];
-  const accentText = niche.accent === 'yellow' ? '#FAE926' : accent;
+  const accentText = niche.accent === 'yellow' ? '#FFED00' : accent;
   const proof = PUBLIC_WORK.filter((w) => w.services.includes(serviceKey));
   const siblings = servicesOf(s.niche).filter((x) => x.key !== serviceKey);
 
@@ -77,7 +77,7 @@ export default function ServicePage({ serviceKey }: { serviceKey: ServiceKey }) 
                 to={`${href('quote')}?service=${s.key}`}
                 data-cursor
                 className="rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-[0.18em] transition-transform hover:scale-[1.03]"
-                style={{ background: accent, color: niche.accent === 'yellow' ? '#000' : '#fff' }}
+                style={{ background: accent, color: ACCENT_ON[niche.accent] }}
               >
                 {t.cta_quote_for}
               </Link>
@@ -118,7 +118,7 @@ export default function ServicePage({ serviceKey }: { serviceKey: ServiceKey }) 
                 transition={{ duration: 0.5, delay: i * 0.06, ease }}
                 className="flex items-start gap-5 bg-ink-white p-7 md:p-9"
               >
-                <span className="font-display text-sm" style={{ color: niche.accent === 'yellow' ? '#000' : accent }}>
+                <span className="font-display text-sm" style={{ color: niche.accent === 'yellow' ? '#1D1D1B' : accent }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="text-lg font-semibold leading-snug">{o[lang]}</span>
@@ -228,9 +228,9 @@ function ServiceArt({ accent, index }: { accent: string; index: string }) {
       <rect width="800" height="600" fill="#0b0b0b" />
       <rect width="800" height="600" fill={`url(#dots-${index})`} mask={`url(#m-${index})`} />
       <g opacity="0.9">
-        <circle cx="300" cy="320" r="150" fill="#0391D1" style={{ mixBlendMode: 'screen' }} />
-        <circle cx="400" cy="250" r="150" fill="#CB056C" style={{ mixBlendMode: 'screen' }} />
-        <circle cx="490" cy="340" r="150" fill="#FAE926" style={{ mixBlendMode: 'screen' }} opacity="0.85" />
+        <circle cx="300" cy="320" r="150" fill="#009FE3" style={{ mixBlendMode: 'screen' }} />
+        <circle cx="400" cy="250" r="150" fill="#E5007D" style={{ mixBlendMode: 'screen' }} />
+        <circle cx="490" cy="340" r="150" fill="#FFED00" style={{ mixBlendMode: 'screen' }} opacity="0.85" />
       </g>
       {[
         [60, 60],

@@ -1,6 +1,7 @@
+import { NICHE_DATA } from '../data/niches';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ACCENT_HEX, type Niche } from '../data/content';
+import { ACCENT_HEX, ACCENT_ON, type Niche } from '../data/content';
 import NicheArt from '../components/NicheArt';
 import TechniquesRail from './TechniquesRail';
 import { MediaItem } from '../components/Media';
@@ -24,7 +25,7 @@ export default function NicheChapter({ niche, asPage = false }: { niche: Niche &
   const accent = ACCENT_HEX[niche.accent];
   const dark = niche.dark;
   // Yellow on white is unreadable: on light chapters yellow stays a fill colour, text uses black.
-  const accentText = !dark && niche.accent === 'yellow' ? '#000000' : accent;
+  const accentText = !dark && niche.accent === 'yellow' ? '#1D1D1B' : accent;
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const numY = useTransform(scrollYProgress, [0, 1], ['12%', '-18%']);
@@ -70,7 +71,7 @@ export default function NicheChapter({ niche, asPage = false }: { niche: Niche &
                 <div className="mb-5 flex items-center gap-4">
                   <span className="font-display text-lg" style={{ color: accentText }}>{niche.index}</span>
                   <span className="h-[2px] w-14" style={{ background: accent }} />
-                  <span className={`text-[11px] font-bold uppercase tracking-[0.32em] ${sub}`}>{t.chapter} {niche.index} / 07</span>
+                  <span className={`text-[11px] font-bold uppercase tracking-[0.32em] ${sub}`}>{t.chapter} {niche.index} / {String(NICHE_DATA.length).padStart(2, "0")}</span>
                 </div>
                 {asPage ? (
                   <h1 className="font-display leading-[0.98]" style={{ fontSize: 'clamp(2.2rem, 5vw, 4rem)' }}>
@@ -119,7 +120,7 @@ export default function NicheChapter({ niche, asPage = false }: { niche: Niche &
                 )}
                 <span
                   className="absolute bottom-3 left-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em]"
-                  style={{ background: accent, color: niche.accent === 'yellow' ? '#000' : '#fff' }}
+                  style={{ background: accent, color: ACCENT_ON[niche.accent] }}
                 >
                   {niche.index} — {niche.services.length} {t.services_word}
                 </span>

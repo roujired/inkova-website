@@ -91,7 +91,7 @@ export default function CasePage({ slug }: { slug: string }) {
             <ul className="mt-4 divide-y divide-black/10 border-y border-black/10">
               {w.deliverables.map((d, i) => (
                 <li key={i} className="flex items-baseline gap-4 py-3.5">
-                  <span className="font-display text-xs" style={{ color: mainNiche.accent === 'yellow' ? '#000' : accent }}>
+                  <span className="font-display text-xs" style={{ color: mainNiche.accent === 'yellow' ? '#1D1D1B' : accent }}>
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span className="font-semibold">{d[lang]}</span>

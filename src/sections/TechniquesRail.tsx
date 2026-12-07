@@ -27,7 +27,7 @@ export default function TechniquesRail({
   const reduce = useReducedMotion();
   const { lang } = useLang();
   const tr = TR[lang];
-  const accentText = !dark && accent.toUpperCase() === '#FAE926' ? '#000000' : accent;
+  const accentText = !dark && accent.toUpperCase() === '#FFED00' ? '#1D1D1B' : accent;
   const [isDesktop, setIsDesktop] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

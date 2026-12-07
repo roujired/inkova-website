@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { PageShell } from '../components/PageShell';
 import NicheChapter from '../sections/NicheChapter';
-import { useNiches, ACCENT_HEX } from '../data/content';
+import { useNiches, ACCENT_HEX, ACCENT_ON } from '../data/content';
 import { PUBLIC_WORK } from '../data/work';
 import { servicesOf } from '../data/services';
 import { MediaItem } from '../components/Media';
@@ -85,7 +85,7 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
             to={`${href('quote')}?pole=${niche.key}`}
             data-cursor
             className="rounded-full px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] transition-transform hover:scale-[1.03]"
-            style={{ background: accent, color: niche.accent === 'yellow' ? '#000' : '#fff' }}
+            style={{ background: accent, color: ACCENT_ON[niche.accent] }}
           >
             {t.cta_quote_for}
           </Link>

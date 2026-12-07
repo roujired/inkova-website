@@ -16,21 +16,21 @@ export default function InkBackground() {
     >
       <defs>
         <radialGradient id="ink1" cx="30%" cy="30%" r="60%">
-          <stop offset="0%" stopColor="#0391D1" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#0391D1" stopOpacity="0" />
+          <stop offset="0%" stopColor="#009FE3" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#009FE3" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="ink2" cx="75%" cy="60%" r="55%">
-          <stop offset="0%" stopColor="#CB056C" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#CB056C" stopOpacity="0" />
+          <stop offset="0%" stopColor="#E5007D" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#E5007D" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="ink3" cx="55%" cy="85%" r="45%">
-          <stop offset="0%" stopColor="#FAE926" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#FAE926" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FFED00" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#FFED00" stopOpacity="0" />
         </radialGradient>
         <filter id="blurHeavy"><feGaussianBlur stdDeviation="60" /></filter>
       </defs>
 
-      <rect width="1600" height="1000" fill="#000000" />
+      <rect width="1600" height="1000" fill="#1D1D1B" />
 
       <motion.circle cx="480" cy="320" r="380" fill="url(#ink1)" filter="url(#blurHeavy)"
         animate={reduce ? {} : { cx: [480, 520, 480], cy: [320, 360, 320] }}

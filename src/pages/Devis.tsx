@@ -3,7 +3,7 @@ import { serviceByKey, type ServiceKey } from '../data/services';
 import { NICHE_DATA } from '../data/niches';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router';
-import { useNiches, ACCENT_HEX, CONTACT_EMAIL } from '../data/content';
+import { useNiches, ACCENT_HEX, ACCENT_ON, CONTACT_EMAIL } from '../data/content';
 import Logo from '../components/Logo';
 import Magnetic from '../components/Magnetic';
 import LangSwitcher from '../components/LangSwitcher';
@@ -14,7 +14,7 @@ import { sendForm } from '../lib/sendForm';
 import { track } from '../lib/analytics';
 
 const BUDGETS = ['< 100 000 DZD', '100 000 – 500 000 DZD', '500 000 – 2 000 000 DZD', '> 2 000 000 DZD'];
-const PILLAR_COLORS = ['#0391D1', '#FAE926', '#CB056C'];
+const PILLAR_COLORS = ['#009FE3', '#FFED00', '#E5007D'];
 
 function fmtSubmitTime() {
   return new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -88,7 +88,7 @@ export default function Devis() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <Link to={href('home')} aria-label={F.backHome} data-cursor>
-            <Logo height={42} />
+            <Logo kind={lang === 'ar' ? 'arabic' : 'horizontal'} height={56} />
           </Link>
           <div className="flex items-center gap-5">
             <Link
@@ -291,7 +291,7 @@ export default function Devis() {
                           }}
                         >
                           {isSel && (
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={n.accent === 'yellow' ? '#000' : '#fff'} strokeWidth="3">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={ACCENT_ON[n.accent]} strokeWidth="3">
                               <path d="M20 6 9 17l-5-5" />
                             </svg>
                           )}
@@ -316,8 +316,8 @@ export default function Devis() {
                         data-cursor
                         className="rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors"
                         style={{
-                          borderColor: budget === b ? '#0391D1' : 'rgba(0,0,0,.15)',
-                          background: budget === b ? '#0391D1' : 'transparent',
+                          borderColor: budget === b ? '#009FE3' : 'rgba(0,0,0,.15)',
+                          background: budget === b ? '#009FE3' : 'transparent',
                           color: budget === b ? '#fff' : 'rgba(0,0,0,.6)',
                         }}
                       >
@@ -337,8 +337,8 @@ export default function Devis() {
                         data-cursor
                         className="rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors"
                         style={{
-                          borderColor: timeline === t ? '#CB056C' : 'rgba(0,0,0,.15)',
-                          background: timeline === t ? '#CB056C' : 'transparent',
+                          borderColor: timeline === t ? '#E5007D' : 'rgba(0,0,0,.15)',
+                          background: timeline === t ? '#E5007D' : 'transparent',
                           color: timeline === t ? '#fff' : 'rgba(0,0,0,.6)',
                         }}
                       >
@@ -384,7 +384,7 @@ export default function Devis() {
       {/* Minimal footer */}
       <footer className="border-t border-white/10 bg-ink-black px-6 py-10">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-          <Logo height={38} />
+          <Logo kind="1208" height={34} />
           <div className="flex flex-col items-center gap-1 sm:items-end">
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-semibold text-ink-blue hover:underline" data-cursor>
               {CONTACT_EMAIL}

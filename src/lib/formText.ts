@@ -22,7 +22,7 @@ export const FORM: Record<
     thanks: 'Merci !', thanksText: 'Votre demande est bien arrivée. Nous revenons vers vous avec une proposition claire.',
     formKicker: 'Formulaire de devis',
     heroSub: 'Impression, événementiel, design, digital : décrivez votre besoin, nous revenons vers vous avec une proposition claire.',
-    trust: [['7', 'pôles d’expertise'], ['FR · AR · EN · DE', 'langues'], ['Alger', 'toute l’Algérie & international']],
+    trust: [['9', 'pôles d’expertise'], ['FR · AR · EN · DE', 'langues'], ['Alger', 'toute l’Algérie & international']],
     pillars: [
       { title: 'Un seul interlocuteur', desc: 'Création, fichiers, production avec nos partenaires et pose : nous suivons chaque étape pour vous.' },
       { title: 'Le bon support', desc: 'Bâche, autocollant, PVC, textile, objets : nous vous orientons vers le matériau et la technique adaptés.' },
@@ -41,7 +41,7 @@ export const FORM: Record<
     thanks: 'Thank you!', thanksText: 'Your request has arrived. We will come back to you with a clear proposal.',
     formKicker: 'Quote form',
     heroSub: 'Print, events, design, digital: describe what you need and we will come back with a clear proposal.',
-    trust: [['7', 'fields of expertise'], ['FR · AR · EN · DE', 'languages'], ['Algiers', 'all of Algeria & abroad']],
+    trust: [['9', 'fields of expertise'], ['FR · AR · EN · DE', 'languages'], ['Algiers', 'all of Algeria & abroad']],
     pillars: [
       { title: 'One point of contact', desc: 'Design, files, production with our partners and installation: we follow every step for you.' },
       { title: 'The right medium', desc: 'Banner, vinyl, PVC, textile, objects: we guide you to the right material and technique.' },
@@ -60,7 +60,7 @@ export const FORM: Record<
     thanks: 'شكرًا!', thanksText: 'وصلنا طلبك. سنعود إليك بعرض واضح.',
     formKicker: 'استمارة عرض السعر',
     heroSub: 'طباعة، فعاليات، تصميم، رقمي: صف احتياجك وسنعود إليك بعرض واضح.',
-    trust: [['7', 'أقطاب خبرة'], ['FR · AR · EN · DE', 'لغات'], ['الجزائر', 'كل الوطن والخارج']],
+    trust: [['9', 'أقطاب خبرة'], ['FR · AR · EN · DE', 'لغات'], ['الجزائر', 'كل الوطن والخارج']],
     pillars: [
       { title: 'محاور واحد', desc: 'التصميم، الملفات، الإنتاج مع شركائنا والتركيب: نتابع كل مرحلة نيابةً عنك.' },
       { title: 'الوسيط المناسب', desc: 'لافتات، ملصقات، PVC، ملابس، هدايا: نرشدك إلى المادة والتقنية المناسبتين.' },
@@ -79,7 +79,7 @@ export const FORM: Record<
     thanks: 'Danke!', thanksText: 'Ihre Anfrage ist eingegangen. Wir melden uns mit einem klaren Vorschlag.',
     formKicker: 'Angebotsformular',
     heroSub: 'Druck, Events, Design, Digital: Beschreiben Sie Ihren Bedarf, wir melden uns mit einem klaren Vorschlag.',
-    trust: [['7', 'Kompetenzbereiche'], ['FR · AR · EN · DE', 'Sprachen'], ['Algier', 'ganz Algerien & international']],
+    trust: [['9', 'Kompetenzbereiche'], ['FR · AR · EN · DE', 'Sprachen'], ['Algier', 'ganz Algerien & international']],
     pillars: [
       { title: 'Ein Ansprechpartner', desc: 'Gestaltung, Dateien, Produktion mit unseren Partnern und Montage: Wir begleiten jeden Schritt.' },
       { title: 'Das richtige Medium', desc: 'Banner, Folie, PVC, Textil, Werbeartikel: Wir empfehlen das passende Material und die Technik.' },

@@ -12,6 +12,7 @@ import {
   INSTAGRAM_HANDLE,
   LINKEDIN_URL,
   LINKEDIN_HANDLE,
+  TAGLINE,
 } from '../data/content';
 import { Link } from 'react-router';
 import { useLang } from '../lib/i18n';
@@ -24,7 +25,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div>
-            <Logo height={84} />
+            <Logo kind={lang === 'ar' ? 'arabic' : 'stacked'} height={lang === 'ar' ? 64 : 130} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/50">
               {t.footer_tagline}
             </p>
@@ -91,7 +92,13 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 md:flex-row">
+        <div className="mt-14 flex flex-col gap-8 border-t border-white/10 pt-10 md:flex-row md:items-end md:justify-between">
+          <p className="font-display leading-[0.9] text-white" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.6rem)' }}>
+            {TAGLINE[lang][0]} <span className="text-ink-blue">{TAGLINE[lang][1]}</span>
+          </p>
+          <Logo kind="1208" height={60} className="h-[46px] w-auto md:h-[60px]" />
+        </div>
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 md:flex-row">
           <p>© {new Date().getFullYear()} INKOVA Communication. {t.footer_rights}</p>
           <p className="flex items-center gap-5">
             <Link to={href('legal')} className="hover:text-ink-yellow" data-cursor>{t.footer_legal}</Link>

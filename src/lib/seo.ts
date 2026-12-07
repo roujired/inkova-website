@@ -25,19 +25,19 @@ const META: Partial<Record<PageKey, L<Meta>>> = {
   home: {
     fr: {
       title: 'INKOVA Communication — Agence de communication & impression à Alger',
-      description: 'Agence de communication 360° à Alger : impression grand format, PLV, stands, événementiel, identité visuelle, digital et contenu. Algérie et international.',
+      description: 'Agence 360° à Alger : design, impression grand format, PLV, stands, événementiel, aménagement d’espaces et vidéosurveillance. Algérie et international.',
     },
     en: {
       title: 'INKOVA Communication — Advertising & printing agency, Algiers',
-      description: '360° communication agency in Algiers: large-format printing, POS displays, trade-show stands, events, branding, digital and content. Algeria and international.',
+      description: '360° agency in Algiers: design, large-format printing, POS displays, booths, events, interior fit-out and CCTV installation. Algeria and international.',
     },
     ar: {
       title: 'INKOVA Communication — وكالة اتصال وطباعة في الجزائر العاصمة',
-      description: 'وكالة اتصال متكاملة في الجزائر العاصمة: طباعة كبيرة الحجم، عروض نقاط البيع، أجنحة المعارض، الفعاليات، الهوية البصرية، الرقمي والمحتوى. في كل الجزائر وخارجها.',
+      description: 'وكالة متكاملة في الجزائر العاصمة: تصميم، طباعة كبيرة الحجم، وسائل العرض، أجنحة المعارض، الفعاليات، تهيئة الفضاءات والمراقبة بالفيديو. في كل الجزائر وخارجها.',
     },
     de: {
       title: 'INKOVA Communication — Werbe- & Druckagentur in Algier, Algerien',
-      description: '360°-Kommunikationsagentur in Algier: Großformatdruck, POS-Displays, Messestände, Events, Branding, Digital und Content. In ganz Algerien und international.',
+      description: '360°-Agentur in Algier: Design, Großformatdruck, POS-Displays, Messestände, Events, Innenausbau und Videoüberwachung. In ganz Algerien und international.',
     },
   },
   work: {

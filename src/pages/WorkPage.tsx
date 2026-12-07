@@ -45,7 +45,7 @@ export default function WorkPage() {
 
   return (
     <PageShell>
-      <PageHero kicker={c.kicker} title={c.title} intro={c.intro} accent="#CB056C">
+      <PageHero kicker={c.kicker} title={c.title} intro={c.intro} accent="#E5007D">
         <div className="mt-12 flex flex-wrap gap-2" role="tablist">
           {[{ key: 'all' as const, name: c.all, accent: 'blue' as const }, ...used].map((n) => (
             <button

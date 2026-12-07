@@ -7,7 +7,7 @@ import { serviceByKey } from '../data/services';
 import { useLang, type Lang } from '../lib/i18n';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const ACCENTS = ['#0391D1', '#CB056C', '#FAE926'];
+const ACCENTS = ['#009FE3', '#E5007D', '#FFED00'];
 
 
 const UI: Record<Lang, { kicker: string; title: string; intro: string; read: string; tip: string; ctaT: string; ctaP: string; quote: string; related: string; more: string; all: string; locale: string }> = {
@@ -57,7 +57,7 @@ export function BlogPage() {
         kicker={u.kicker}
         title={u.title}
         intro={u.intro}
-        accent="#CB056C"
+        accent="#E5007D"
       />
       <section className="bg-ink-white text-ink-black">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">

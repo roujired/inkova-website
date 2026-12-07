@@ -20,7 +20,7 @@ export function PageHero({
   kicker,
   title,
   intro,
-  accent = '#0391D1',
+  accent = '#009FE3',
   children,
 }: {
   kicker: string;

@@ -11,7 +11,7 @@ import {
   INSTAGRAM_HANDLE,
   LINKEDIN_URL,
   LINKEDIN_HANDLE,
-  ACCENT_HEX,
+  ACCENT_HEX, ACCENT_ON,
 } from '../data/content';
 import Magnetic from '../components/Magnetic';
 import { useLang } from '../lib/i18n';
@@ -167,7 +167,7 @@ export default function Contact() {
                       className="rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200"
                       style={
                         active
-                          ? { background: ACCENT_HEX[n.accent], borderColor: ACCENT_HEX[n.accent], color: n.accent === 'yellow' ? '#000' : '#fff' }
+                          ? { background: ACCENT_HEX[n.accent], borderColor: ACCENT_HEX[n.accent], color: ACCENT_ON[n.accent] }
                           : { borderColor: 'rgba(0,0,0,.18)', color: 'rgba(0,0,0,.6)' }
                       }
                     >

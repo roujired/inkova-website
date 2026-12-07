@@ -60,8 +60,8 @@ export default function ChapterNav() {
         data-cursor
         className="group relative grid h-7 w-7 place-items-center rounded-full border transition-colors"
         style={{
-          borderColor: active === 'contact' ? '#0391D1' : 'rgba(128,128,128,.55)',
-          background: active === 'contact' ? '#0391D1' : 'transparent',
+          borderColor: active === 'contact' ? '#009FE3' : 'rgba(128,128,128,.55)',
+          background: active === 'contact' ? '#009FE3' : 'transparent',
         }}
       >
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={active === 'contact' ? '#fff' : 'rgba(160,160,160,.9)'} strokeWidth="2.4">
