@@ -2,22 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true,
-  "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    }
-  ],
   "redirects": [
     {
-      "source": "/:path*",
-      "destination": "https://inkova-communication.netlify.app/:path*",
+      "source": "/(.*)",
+      "destination": "https://inkova-communication.netlify.app/$1",
       "permanent": true
     }
   ]
