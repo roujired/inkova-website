@@ -2,8 +2,8 @@ import type { Lang } from '../lib/i18n';
 
 /**
  * How people actually search for each service (Dec 2026), from the phrasing used
- * in Algerian listings and search results (Ouedkniss, directories) in French and
- * Arabic, plus the common English / German terms. Shown on each page as
+ * in Algerian listings and search results (Ouedkniss, directories) and Google
+ * autocomplete for Algeria (gl=dz, FR + AR, 8 Dec 2026) in French and Arabic, plus the common English / German terms. Shown on each page as
  * "Aussi appelé" and sent as `alternateName` in the Service schema and in llms-full.txt.
  * Only names of services Inkova offers: no locations, no prices.
  */
@@ -12,37 +12,37 @@ type T = Record<Lang, string[]>;
 export const SEARCH_TERMS: Record<string, T> = {
   // ── service pages ──
   'grand-format': {
-    fr: ['bâche publicitaire', 'banderole', 'impression bâche', 'photowall', 'habillage vitrine', 'autocollant grand format', 'one way vision'],
-    ar: ['لافتات إشهارية', 'طباعة رقمية كبيرة الحجم', 'طباعة لافتات', 'جدار صور', 'تكسية الواجهات', 'ملصقات وان واي'],
+    fr: ['bâche publicitaire', 'banderole', 'impression bâche', 'photowall', 'habillage vitrine', 'autocollant grand format', 'one way vision', 'bâche PVC', 'bâche avec œillets'],
+    ar: ['لافتات إشهارية', 'لافتات اشهارية', 'طباعة رقمية كبيرة الحجم', 'طباعة لافتات', 'جدار صور', 'تكسية الواجهات', 'ملصقات وان واي'],
     en: ['banner printing', 'vinyl banner', 'photo wall', 'window graphics', 'large-format stickers', 'one-way vision'],
     de: ['Bannerdruck', 'PVC-Banner', 'Fotowand', 'Schaufensterbeklebung', 'Großformat-Aufkleber', 'Lochfolie'],
   },
   'offset-numerique': {
-    fr: ['imprimerie', 'carte de visite', 'impression flyers', 'dépliant', 'brochure', 'catalogue', 'impression offset'],
+    fr: ['imprimerie', 'carte de visite', 'impression flyers', 'dépliant', 'brochure', 'catalogue', 'impression offset', 'carte de visite professionnelle', 'carte de visite PVC'],
     ar: ['مطبعة', 'طباعة بطاقات الزيارة', 'طباعة مطويات', 'طباعة كتيبات', 'طباعة أوفست'],
     en: ['printing company', 'business cards', 'flyer printing', 'leaflets', 'brochures', 'catalogues'],
     de: ['Druckerei', 'Visitenkarten', 'Flyerdruck', 'Faltblätter', 'Broschüren', 'Kataloge'],
   },
   serigraphie: {
     fr: ['sérigraphie textile', 'impression sur sac', 'tote bag personnalisé', 'sac publicitaire', 'impression t-shirt'],
-    ar: ['الطباعة الحريرية', 'طباعة على الأكياس', 'أكياس مطبوعة بالشعار', 'طباعة على القمصان'],
+    ar: ['الطباعة الحريرية', 'طباعة على الأكياس', 'أكياس مطبوعة بالشعار', 'طباعة على القمصان', 'طباعة على التيشرتات', 'طباعة على الاكياس البلاستيك'],
     en: ['screen printing', 'printed tote bags', 'promotional bags', 't-shirt printing'],
     de: ['Siebdruck', 'bedruckte Stofftaschen', 'Werbetaschen', 'T-Shirt-Druck'],
   },
   dtf: {
     fr: ['flocage', 'marquage textile', 'impression DTF', 'gilet personnalisé logo', 'tenue de travail personnalisée', 't-shirt personnalisé'],
-    ar: ['طباعة DTF', 'الطباعة على الملابس', 'سترات بالشعار', 'ملابس عمل مخصصة', 'قمصان مخصصة'],
+    ar: ['طباعة DTF', 'الطباعة على الملابس', 'سترات بالشعار', 'ملابس عمل مخصصة', 'قمصان مخصصة', 'طباعة على الملابس', 'طباعة على القماش'],
     en: ['DTF printing', 'textile transfers', 'custom workwear', 'logo hi-vis vests', 'custom t-shirts'],
     de: ['DTF-Druck', 'Textilveredelung', 'Arbeitskleidung mit Logo', 'Warnweste bedrucken', 'T-Shirts bedrucken'],
   },
   'dtf-uv': {
-    fr: ['impression UV', 'objets personnalisés', 'stylo personnalisé', 'clé USB logo', 'autocollant UV DTF', 'impression sur objet'],
+    fr: ['impression UV', 'impression DTF UV', 'objets personnalisés', 'stylo personnalisé', 'clé USB logo', 'autocollant UV DTF', 'impression sur objet'],
     ar: ['طباعة UV', 'أقلام بالشعار', 'هدايا مخصصة', 'مفاتيح USB بالشعار', 'الطباعة على الأغراض'],
     en: ['UV printing', 'branded pens', 'custom USB keys', 'UV DTF stickers', 'printing on objects'],
     de: ['UV-Druck', 'Kugelschreiber mit Logo', 'USB-Sticks mit Logo', 'UV-DTF-Aufkleber', 'Gegenstände bedrucken'],
   },
   'affichage-exterieur': {
-    fr: ['panneau publicitaire', 'affichage publicitaire', 'écran publicitaire', 'publicité extérieure', 'affichage autoroute'],
+    fr: ['panneau publicitaire', 'affichage publicitaire', 'écran publicitaire', 'publicité extérieure', 'affichage autoroute', 'plaque publicitaire', 'affiche publicitaire'],
     ar: ['لوحات إشهارية', 'شاشات إشهارية', 'الإشهار الخارجي', 'لوحات الطرق السريعة'],
     en: ['billboards', 'outdoor advertising', 'advertising screens', 'highway billboards'],
     de: ['Werbetafeln', 'Außenwerbung', 'Werbebildschirme', 'Plakatwerbung'],
@@ -54,7 +54,7 @@ export const SEARCH_TERMS: Record<string, T> = {
     de: ['Messestand', 'Messebau', 'Standgestaltung', 'Messegrafik'],
   },
   plv: {
-    fr: ['roll up', 'kakemono', 'X banner', 'présentoir', 'totem publicitaire', 'comptoir publicitaire', 'chevalet'],
+    fr: ['roll up', 'banner roll up', 'kakemono', 'kakemono publicitaire', 'X banner', 'présentoir', 'totem publicitaire', 'comptoir publicitaire', 'chevalet'],
     ar: ['رول أب', 'كاكيمونو', 'وسائل العرض', 'طاولة إشهارية', 'حامل إشهاري'],
     en: ['roll-up banner', 'pull-up banner', 'X-banner', 'display stand', 'promo counter', 'totem'],
     de: ['Roll-up', 'X-Banner', 'Werbeaufsteller', 'Promotiontheke', 'Kundenstopper'],
@@ -127,8 +127,8 @@ export const SEARCH_TERMS: Record<string, T> = {
     de: ['Büroausbau', 'Ladenbau', 'Showroomgestaltung', 'Gewerbeinnenausbau', 'Ladenfassaden'],
   },
   security: {
-    fr: ['installation caméra de surveillance', 'vidéosurveillance entreprise', 'caméra IP', 'CCTV', 'panneau vidéosurveillance'],
-    ar: ['تركيب كاميرات المراقبة', 'كاميرات المراقبة للشركات', 'كاميرات IP', 'لافتة المراقبة بالفيديو'],
+    fr: ['installation caméra de surveillance', 'vidéosurveillance entreprise', 'caméra IP', 'CCTV', 'panneau vidéosurveillance', 'pack caméra de surveillance', 'caméra de surveillance extérieure'],
+    ar: ['تركيب كاميرات المراقبة', 'كاميرات المراقبة للشركات', 'كاميرات IP', 'لافتة المراقبة بالفيديو', 'كاميرات المراقبة للمحلات التجارية'],
     en: ['CCTV installation', 'security cameras', 'business video surveillance', 'IP cameras', 'CCTV signs'],
     de: ['Videoüberwachung', 'Kamerainstallation', 'Überwachungskameras', 'IP-Kameras', 'Hinweisschild Videoüberwachung'],
   },
