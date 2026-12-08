@@ -706,12 +706,12 @@ export const NICHE_DATA: NicheData[] = [
         },
       },
       {
-        title: { fr: 'Accès à distance', en: 'Remote viewing', ar: 'المشاهدة عن بُعد', de: 'Fernzugriff' },
+        title: { fr: 'Accès aux images & cadre légal', en: 'Access to footage & legal framework', ar: 'الوصول إلى التسجيلات والإطار القانوني', de: 'Zugriff auf Aufnahmen & Rechtsrahmen' },
         desc: {
-          fr: 'Consultation des images sur smartphone, configurée avec vous.',
-          en: 'Viewing on your smartphone, set up together with you.',
-          ar: 'مشاهدة الصور على الهاتف، نضبطها معكم.',
-          de: 'Ansicht auf dem Smartphone, gemeinsam mit Ihnen eingerichtet.',
+          fr: 'Accès réservé à la personne désignée, et rappel des démarches : autorisation, information des salariés, lieux interdits.',
+          en: 'Access limited to the designated person, plus a reminder of the steps: authorisation, informing staff, prohibited areas.',
+          ar: 'وصول مقتصر على الشخص المعيَّن، مع التذكير بالإجراءات: الترخيص، إعلام العمال، الأماكن الممنوعة.',
+          de: 'Zugriff nur für die benannte Person, dazu ein Überblick über die Schritte: Genehmigung, Information der Mitarbeitenden, verbotene Bereiche.',
         },
       },
       {
