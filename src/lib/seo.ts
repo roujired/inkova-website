@@ -1,3 +1,4 @@
+import { termsFor } from '../data/searchTerms';
 import type { Lang } from './i18n';
 import { NICHE_KEYS, langsFor, pathFor, type PageKey } from './routes';
 import { postBySlug } from '../data/blog';
@@ -208,6 +209,7 @@ export function buildHead(key: PageKey, lang: Lang, param?: string): HeadData {
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: niche.name[lang],
+      ...(termsFor(niche.key, lang).length ? { alternateName: termsFor(niche.key, lang) } : {}),
       description: niche.intro[lang],
       provider: { '@id': ORG_ID },
       areaServed: [{ '@type': 'Country', name: 'Algeria' }, 'International'],
@@ -230,6 +232,7 @@ export function buildHead(key: PageKey, lang: Lang, param?: string): HeadData {
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: sv.title[lang],
+      alternateName: termsFor(sv.key, lang),
       description: sv.lead[lang],
       serviceType: sv.title[lang],
       provider: { '@id': ORG_ID },

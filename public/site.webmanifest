@@ -1,0 +1,14 @@
+{
+  "name": "INKOVA Communication",
+  "short_name": "INKOVA",
+  "description": "Agence 360° à Alger : design, impression, événementiel, aménagement et vidéosurveillance. Live your vision.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1D1D1B",
+  "theme_color": "#1D1D1B",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

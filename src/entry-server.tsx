@@ -20,3 +20,6 @@ export { PUBLIC_WORK } from './data/work';
 export { SERVICES } from './data/services';
 export { POSTS, postsFor } from './data/blog';
 export { langsFor } from './lib/routes';
+export { FAQ } from './data/faq';
+export { SEARCH_TERMS } from './data/searchTerms';
+export { mediaUrl } from './data/work';

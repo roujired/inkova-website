@@ -1,3 +1,4 @@
+import AkaLine from '../components/AkaLine';
 import { NICHE_DATA } from '../data/niches';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
@@ -88,6 +89,7 @@ export default function NicheChapter({ niche, asPage = false }: { niche: Niche &
                 {niche.intro && (
                   <p className={`mt-5 max-w-md text-sm md:text-base leading-relaxed ${sub}`}>{niche.intro}</p>
                 )}
+                {asPage && niche.key && <AkaLine termKey={niche.key} className={`mt-4 max-w-md ${sub}`} />}
                 {!asPage && niche.key && (
                   <Link
                     to={href(niche.key)}

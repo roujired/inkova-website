@@ -1,3 +1,4 @@
+import AkaLine from '../components/AkaLine';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -72,6 +73,7 @@ export default function ServicePage({ serviceKey }: { serviceKey: ServiceKey }) 
               {s.title[lang]}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">{s.lead[lang]}</p>
+            <AkaLine termKey={s.key} className="mt-4 max-w-xl text-white/60" />
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 to={`${href('quote')}?service=${s.key}`}
