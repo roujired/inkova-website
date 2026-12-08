@@ -15,7 +15,7 @@ import {
 } from '../data/content';
 
 /** Change this once the custom domain is bought (decisions doc §8.8). */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://inkova-website.vercel.app';
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://inkova-communication.netlify.app';
 
 const BRAND = 'INKOVA Communication';
 

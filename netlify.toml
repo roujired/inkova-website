@@ -1,0 +1,15 @@
+# Netlify build settings for the INKOVA site (static, pre-rendered pages in dist/)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Public IDs only (they end up in the page code anyway)
+  VITE_GA4_ID = "G-R1YTVPV2PT"
+  VITE_SITE_URL = "https://inkova-communication.netlify.app"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

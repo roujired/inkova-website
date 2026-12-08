@@ -228,7 +228,7 @@ export function LegalPage() {
           <a href={`tel:${CONTACT_PHONE_TEL}`} dir="ltr">{CONTACT_PHONE}</a>
         </p>
         <h2>{c.host}</h2>
-        <p dir="ltr">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — vercel.com</p>
+        <p dir="ltr">Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, USA — netlify.com</p>
         <h2>{c.ip}</h2>
         <p>{c.ipText}</p>
       </Prose>
