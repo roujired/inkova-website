@@ -212,7 +212,7 @@ export const DE: Record<string, PostText> = {
     title: 'Firmengeschenke: Werbeartikel wählen, die Ihre Kunden wirklich behalten',
     description: 'So wählen Sie nützliche Firmengeschenke und Werbeartikel, die zu Ihrer Marke passen und gut veredelt sind, damit sie auf dem Schreibtisch bleiben.',
     excerpt: 'Ein guter Werbeartikel ist ein Gegenstand, den man auch Monate später noch benutzt. So wählen Sie ihn aus.',
-    alt: 'Geschenkbox und Druckprodukte in den Farben von AMK Onglerie',
+    alt: 'Personalisierte Kugelschreiber und Notizblöcke für Ultra Pack',
     body: [
       { p: 'Jahresende, Messe, Seminar, Produktlaunch: Firmengeschenke sind überall. Trotzdem landen viele in der Schublade. Ein Werbeartikel, der funktioniert, ist nützlich, hochwertig und trägt Ihre Marke mit Stil.' },
       { h: '1. Von der Nutzung ausgehen, nicht vom Gegenstand' },
@@ -230,7 +230,7 @@ export const DE: Record<string, PostText> = {
         'Die passende Technik wählen: Siebdruck oder DTF für Textilien, UV-DTF oder Gravur für harte Gegenstände.',
         'Ihr Corporate Design einhalten: Farben, Typografie, Slogan.',
       ] },
-      { tip: 'Die Verpackung zählt genauso viel wie der Gegenstand: Eine Box oder Dankeskarte in den Markenfarben macht aus einem Werbeartikel ein echtes Geschenk. Genau das haben wir für das Kit von AMK Onglerie gemacht (Box, Karten, Aufkleber).' },
+      { tip: 'Die Verpackung zählt genauso viel wie der Gegenstand: Eine Box oder Dankeskarte in den Markenfarben macht aus einem Werbeartikel ein echtes Geschenk. Das ist die Aufgabe der Dankeskarten, die wir für SheOut gestaltet und gedruckt haben.' },
       { h: '4. An das Timing denken' },
       { p: 'Jahresende und Messesaison sind ausgelastet. Wer früh bestellt, hat Zeit, ein Muster oder einen Entwurf freizugeben, und vermeidet Kompromisse in letzter Minute.' },
       { h: '5. Einen Weg zu Ihnen einbauen' },

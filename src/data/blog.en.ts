@@ -212,7 +212,7 @@ export const EN: Record<string, PostText> = {
     title: 'Corporate gifts: choosing giveaways your clients actually keep',
     description: 'How to choose useful corporate gifts and giveaways that fit your brand and are well personalised, so they stay on people’s desks.',
     excerpt: 'A good giveaway is an item people still use months later. Here is how to choose it.',
-    alt: 'Gift box and printed items in AMK Onglerie’s brand colours',
+    alt: 'Personalised pens and notepads for Ultra Pack',
     body: [
       { p: 'Year-end, trade shows, seminars, product launches: corporate gifts are everywhere. Yet many end up in a drawer. A giveaway that works is useful, well made and carries your brand with style.' },
       { h: '1. Start from the use, not the item' },
@@ -230,7 +230,7 @@ export const EN: Record<string, PostText> = {
         'Pick the right technique: screen printing or DTF for textiles, UV DTF or engraving for hard items.',
         'Respect your brand guidelines: colours, typography, tagline.',
       ] },
-      { tip: 'Packaging matters as much as the item: a branded box or thank-you card turns a giveaway into a real gift. That is what we did for the AMK Onglerie kit (box, cards, stickers).' },
+      { tip: 'Packaging matters as much as the item: a branded box or thank-you card turns a giveaway into a real gift. That is the job of the thank-you cards we designed and printed for SheOut.' },
       { h: '4. Think about timing' },
       { p: 'Year-end and trade-show seasons are busy. Ordering early leaves time to approve a sample or a mock-up and to avoid last-minute compromises.' },
       { h: '5. Add a link back to you' },

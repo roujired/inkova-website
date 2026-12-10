@@ -13,3 +13,21 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Removed case study (AMK) → projects page
+[[redirects]]
+  from = "/realisations/amk-onglerie/*"
+  to = "/realisations/"
+  status = 301
+[[redirects]]
+  from = "/en/work/amk-onglerie/*"
+  to = "/en/work/"
+  status = 301
+[[redirects]]
+  from = "/ar/work/amk-onglerie/*"
+  to = "/ar/work/"
+  status = 301
+[[redirects]]
+  from = "/de/projekte/amk-onglerie/*"
+  to = "/de/projekte/"
+  status = 301

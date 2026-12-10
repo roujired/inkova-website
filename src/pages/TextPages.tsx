@@ -13,16 +13,16 @@ import { ClientStrip } from '../sections/HomeExtras';
 /* ───────────────────────── About ───────────────────────── */
 
 const ABOUT_X: Record<Lang, { areas: string; cta: string; captions: string[] }> = {
-  fr: { areas: 'Nos 9 pôles', cta: 'Parlons de votre projet', captions: ['YUPA — Schwyz, Suisse', 'Astoria — ECSEL EXPO', 'AMK Onglerie — identité et print'] },
-  en: { areas: 'Our 9 fields', cta: 'Let’s talk about your project', captions: ['YUPA — Schwyz, Switzerland', 'Astoria — ECSEL EXPO', 'AMK Onglerie — identity and print'] },
-  ar: { areas: 'أقطابنا التسعة', cta: 'لنتحدث عن مشروعك', captions: ['YUPA — شفيتس، سويسرا', 'Astoria — ECSEL EXPO', 'AMK Onglerie — الهوية والطباعة'] },
-  de: { areas: 'Unsere 9 Bereiche', cta: 'Sprechen wir über Ihr Projekt', captions: ['YUPA — Schwyz, Schweiz', 'Astoria — ECSEL EXPO', 'AMK Onglerie — Identität und Druck'] },
+  fr: { areas: 'Nos 9 pôles', cta: 'Parlons de votre projet', captions: ['YUPA — Schwyz, Suisse', 'Astoria — ECSEL EXPO', 'Les Cahiers du Praticien — mise en page'] },
+  en: { areas: 'Our 9 fields', cta: 'Let’s talk about your project', captions: ['YUPA — Schwyz, Switzerland', 'Astoria — ECSEL EXPO', 'Les Cahiers du Praticien — editorial layout'] },
+  ar: { areas: 'أقطابنا التسعة', cta: 'لنتحدث عن مشروعك', captions: ['YUPA — شفيتس، سويسرا', 'Astoria — ECSEL EXPO', 'Les Cahiers du Praticien — الإخراج الفني'] },
+  de: { areas: 'Unsere 9 Bereiche', cta: 'Sprechen wir über Ihr Projekt', captions: ['YUPA — Schwyz, Schweiz', 'Astoria — ECSEL EXPO', 'Les Cahiers du Praticien — Editorial-Layout'] },
 };
 
 const ABOUT_PHOTOS = [
   { slug: 'yupa-jugendsession-schwyz', src: 'backdrop-group' },
   { slug: 'astoria-ecsel-expo-2026', src: 'install-night' },
-  { slug: 'amk-onglerie', src: 'flatlay' },
+  { slug: 'les-cahiers-du-praticien-campus-diabete', src: 'magazine' },
 ];
 
 const ABOUT: Record<Lang, { kicker: string; title: string; blocks: { h: string; p: string }[] }> = {

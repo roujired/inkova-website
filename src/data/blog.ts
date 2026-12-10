@@ -261,7 +261,7 @@ export const POSTS: Post[] = [
     description: 'Comment choisir des cadeaux d’entreprise et goodies utiles, cohérents avec votre marque et bien personnalisés, pour qu’ils restent sur les bureaux.',
     excerpt: 'Un goodie réussi, c’est un objet qu’on utilise encore des mois plus tard. Voici comment le choisir.',
     readMin: 4,
-    cover: { slug: 'amk-onglerie', src: 'press-on-kit', alt: 'Coffret et supports imprimés aux couleurs d’AMK Onglerie' },
+    cover: { slug: 'field', src: 'ultrapack-goodies', alt: 'Stylos et blocs-notes personnalisés pour Ultra Pack' },
     services: ['goodies', 'dtf-uv', 'serigraphie'],
     body: [
       { p: 'Fin d’année, salon, séminaire, lancement de produit : les cadeaux d’entreprise sont partout. Pourtant, beaucoup finissent dans un tiroir. Un goodie qui fonctionne, c’est un objet utile, de bonne qualité, et qui porte votre marque avec élégance.' },
@@ -280,7 +280,7 @@ export const POSTS: Post[] = [
         'Choisir la technique adaptée : sérigraphie ou DTF pour le textile, DTF-UV ou gravure pour les objets rigides.',
         'Respecter votre charte : couleurs, typographie, tagline.',
       ] },
-      { tip: 'Le packaging compte autant que l’objet : un coffret ou une carte de remerciement aux couleurs de la marque transforme un goodie en vrai cadeau. C’est ce que nous avons fait pour le kit d’AMK Onglerie (coffret, cartes, stickers).' },
+      { tip: 'Le packaging compte autant que l’objet : un coffret ou une carte de remerciement aux couleurs de la marque transforme un goodie en vrai cadeau. C’est le rôle des cartes de remerciement que nous avons conçues et imprimées pour SheOut.' },
       { h: '4. Penser au timing' },
       { p: 'Les périodes de fin d’année et de salons sont chargées. Commander tôt laisse le temps de valider un échantillon ou une maquette et d’éviter les compromis de dernière minute.' },
       { h: '5. Ajouter un lien vers vous' },

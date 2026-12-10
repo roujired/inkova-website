@@ -93,9 +93,9 @@ export const SERVICES: ServiceData[] = [
     ],
     faq: [
       { q: l('Pouvez-vous imprimer à partir de mon fichier ?', 'Can you print from my own file?', 'هل يمكنكم الطباعة من ملفي؟', 'Können Sie meine Datei drucken?'), a: l('Oui. Nous vérifions et ajustons le fichier avant impression, comme pour les étuis « 365 » de Salvino Beauty.', 'Yes. We check and adjust the file before printing, as we did for Salvino Beauty’s “365” boxes.', 'نعم. نفحص الملف ونعدّله قبل الطباعة، كما فعلنا مع علب «365» لـ Salvino Beauty.', 'Ja. Wir prüfen und passen die Datei vor dem Druck an, wie bei den „365“-Schachteln von Salvino Beauty.') },
-      { q: l('Faites-vous aussi le design ?', 'Do you also do the design?', 'هل تقومون بالتصميم أيضًا؟', 'Gestalten Sie auch?'), a: l('Oui, si vous le souhaitez : nous concevons et imprimons, comme pour le kit complet d’AMK Onglerie.', 'Yes, if you wish: we design and print, as for AMK Onglerie’s complete kit.', 'نعم، إن رغبت: نصمّم ونطبع، كما في مجموعة AMK Onglerie الكاملة.', 'Ja, auf Wunsch gestalten und drucken wir, wie beim kompletten Kit von AMK Onglerie.') },
+      { q: l('Faites-vous aussi le design ?', 'Do you also do the design?', 'هل تقومون بالتصميم أيضًا؟', 'Gestalten Sie auch?'), a: l('Oui, si vous le souhaitez : nous concevons et imprimons, comme pour les cartes de SheOut.', 'Yes, if you wish: we design and print, as for SheOut’s cards.', 'نعم، إن رغبت: نصمّم ونطبع، كما في بطاقات SheOut.', 'Ja, auf Wunsch gestalten und drucken wir, wie bei den Karten von SheOut.') },
     ],
-    hero: { slug: 'amk-onglerie', src: 'flatlay', kind: 'img' },
+    hero: { slug: 'field', src: 'm-designs-business-card', kind: 'img' },
     gallery: [
       F('sheout-thank-you-cards', 'Cartes de remerciement SheOut (conception et impression)', 'SheOut thank-you cards (design and print)', 'بطاقات شكر SheOut (تصميم وطباعة)', 'SheOut-Dankeskarten (Gestaltung und Druck)'),
       F('sheout-friends-cards', 'Cartes de parrainage SheOut', 'SheOut refer-a-friend cards', 'بطاقات إحالة SheOut', 'SheOut-Empfehlungskarten'),
@@ -368,10 +368,10 @@ export const SERVICES: ServiceData[] = [
       l('Application sur tous les supports', 'Application to every medium', 'تطبيقها على كل الوسائط', 'Anwendung auf alle Medien'),
     ],
     faq: [
-      { q: l('Que contient la charte ?', 'What do the guidelines include?', 'ماذا يتضمن الدليل؟', 'Was enthält der Styleguide?'), a: l('Logo et variantes, couleurs, typographies, règles d’usage et exemples d’application. Celle d’AMK Onglerie fait 27 pages.', 'Logo and variants, colours, typefaces, usage rules and application examples. AMK Onglerie’s runs to 27 pages.', 'الشعار ومتغيراته، الألوان، الخطوط، قواعد الاستعمال وأمثلة التطبيق. دليل AMK Onglerie من 27 صفحة.', 'Logo und Varianten, Farben, Schriften, Regeln und Anwendungsbeispiele. Der von AMK Onglerie umfasst 27 Seiten.') },
+      { q: l('Que contient la charte ?', 'What do the guidelines include?', 'ماذا يتضمن الدليل؟', 'Was enthält der Styleguide?'), a: l('Logo et variantes, couleurs, typographies, règles d’usage et exemples d’application.', 'Logo and variants, colours, typefaces, usage rules and application examples.', 'الشعار ومتغيراته، الألوان، الخطوط، قواعد الاستعمال وأمثلة التطبيق.', 'Logo und Varianten, Farben, Schriften, Regeln und Anwendungsbeispiele.') },
       { q: l('Recevrai-je les fichiers sources ?', 'Will I get the source files?', 'هل سأحصل على الملفات المصدرية؟', 'Bekomme ich die Quelldateien?'), a: l('Oui : vectoriels (SVG, PDF) et formats web (PNG).', 'Yes: vector (SVG, PDF) and web formats (PNG).', 'نعم: ملفات متجهة (SVG، PDF) وصيغ الويب (PNG).', 'Ja: Vektor (SVG, PDF) und Webformate (PNG).') },
     ],
-    hero: { slug: 'amk-onglerie', src: 'guidelines', kind: 'img' },
+    hero: { slug: 'field', src: 'saturne-export-identity', kind: 'img' },
     gallery: [
       F('winnpro-logo', 'Logo et déclinaisons pour Winnpro', 'Logo and variations for Winnpro', 'شعار Winnpro وتنويعاته', 'Logo und Varianten für Winnpro'),
       F('jsb-logo', 'Écusson du club J.S.B', 'J.S.B club crest', 'شعار نادي J.S.B', 'Vereinswappen J.S.B'),
@@ -451,7 +451,7 @@ export const SERVICES: ServiceData[] = [
     ],
     faq: [
       { q: l('Mon site sera-t-il en arabe ?', 'Will my site be in Arabic?', 'هل سيكون موقعي بالعربية؟', 'Wird meine Website auf Arabisch sein?'), a: l('Oui si vous le souhaitez, avec une mise en page de droite à gauche.', 'Yes if you wish, with a right-to-left layout.', 'نعم إن رغبت، بتنسيق من اليمين إلى اليسار.', 'Ja, auf Wunsch mit Layout von rechts nach links.') },
-      { q: l('Avez-vous un exemple ?', 'Do you have an example?', 'هل لديكم مثال؟', 'Haben Sie ein Beispiel?'), a: l('Le site d’AMK Onglerie (FR/AR/EN) : amk-onglerie.netlify.app.', 'AMK Onglerie’s website (FR/AR/EN): amk-onglerie.netlify.app.', 'موقع AMK Onglerie (بالفرنسية والعربية والإنجليزية): amk-onglerie.netlify.app.', 'Die Website von AMK Onglerie (FR/AR/EN): amk-onglerie.netlify.app.') },
+      { q: l('Avez-vous un exemple ?', 'Do you have an example?', 'هل لديكم مثال؟', 'Haben Sie ein Beispiel?'), a: l('Le site que vous visitez : 4 langues (FR, AR, EN, DE), pages rapides et pensées pour Google.', 'The site you are on: 4 languages (FR, AR, EN, DE), fast pages built for Google.', 'الموقع الذي تتصفحه: 4 لغات (الفرنسية، العربية، الإنجليزية، الألمانية)، صفحات سريعة ومصممة لـ Google.', 'Die Website, auf der Sie gerade sind: 4 Sprachen (FR, AR, EN, DE), schnelle Seiten, gebaut für Google.') },
     ],
   },
   // ───────── 07 Content ─────────

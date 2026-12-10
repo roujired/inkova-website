@@ -11,7 +11,7 @@ import { MediaItem } from '../components/Media';
 const NICHE_PHOTO: Record<string, { slug: string; src: string; kind: 'img' | 'video' } | undefined> = {
   print: { slug: 'yupa-jugendsession-schwyz', src: 'backdrop-print', kind: 'img' },
   events: { slug: 'astoria-ecsel-expo-2026', src: 'after', kind: 'img' },
-  design: { slug: 'amk-onglerie', src: 'guidelines', kind: 'img' },
+  design: { slug: 'field', src: 'saturne-export-identity', kind: 'img' },
   digital: { slug: 'career-pro-kit', src: 'posts', kind: 'img' },
   content: { slug: 'bosco-led-wall', src: 'logo-reveal', kind: 'video' },
 };

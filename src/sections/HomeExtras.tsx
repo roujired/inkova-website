@@ -11,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Clients: two rows of real logos moving in opposite directions (decisions doc §11). */
 /** Logo aspect ratios (width / height), used to give every logo the same visual weight. */
-const RATIO: Record<string, number> = {"crds": 0.971, "daguiani": 1.479, "frater-razes": 2.967, "a-asma-resp": 4.8, "all-plast": 1.621, "amk-onglerie": 3.225, "astoria": 0.867, "bosco": 1.754, "campus-diabete": 2.279, "career-pro-kit": 1.004, "dhl": 7.058, "elysium": 1.029, "golden-tulip": 7.016, "goobiro": 1.617, "jsb": 0.954, "le-audin": 2.583, "le-simou-crepe": 0.933, "msl-designs": 5.696, "salvino-beauty": 1.454, "saonorl": 6.879, "saturne-export": 4.092, "sdb-communication": 5.839, "sheout": 7.389, "sparta": 2.025, "undeniable": 11.863, "winnpro": 4.608, "woodhaus": 1.012, "yupa": 0.887};
+const RATIO: Record<string, number> = {"crds": 0.971, "daguiani": 1.479, "frater-razes": 2.967, "a-asma-resp": 4.8, "all-plast": 1.621, "astoria": 0.867, "bosco": 1.754, "campus-diabete": 2.279, "career-pro-kit": 1.004, "dhl": 7.058, "elysium": 1.029, "golden-tulip": 7.016, "goobiro": 1.617, "jsb": 0.954, "le-audin": 2.583, "le-simou-crepe": 0.933, "msl-designs": 5.696, "salvino-beauty": 1.454, "saonorl": 6.879, "saturne-export": 4.092, "sdb-communication": 5.839, "sheout": 7.389, "sparta": 2.025, "undeniable": 11.863, "winnpro": 4.608, "woodhaus": 1.012, "yupa": 0.887};
 
 const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'YUPA', logo: 'yupa' },
@@ -20,7 +20,6 @@ const CLIENTS: { name: string; logo?: string }[] = [
   { name: 'A.ASMA.RESP', logo: 'a-asma-resp' },
   { name: 'Campus Diabète', logo: 'campus-diabete' },
   { name: 'SARL SDB Communication', logo: 'sdb-communication' },
-  { name: 'AMK Onglerie', logo: 'amk-onglerie' },
   { name: 'All Plast', logo: 'all-plast' },
   { name: 'Undeniable', logo: 'undeniable' },
   { name: 'DHL', logo: 'dhl' },
@@ -139,23 +138,23 @@ export function FeaturedWork() {
 const SR: Record<Lang, { title: string; text: string; items: string[] }> = {
   fr: {
     title: '17 SECONDES DE TERRAIN.',
-    text: 'Pas de banque d’images : uniquement nos chantiers. Presse DTF, massicot, coffrets imprimés, mur LED animé.',
-    items: ['Marquage DTF', 'Supports Astoria', 'Kit AMK', 'Mur LED Bosco'],
+    text: 'Pas de banque d’images : uniquement nos chantiers. Presse DTF, massicot, backdrop imprimé, mur LED animé.',
+    items: ['Marquage DTF', 'Supports Astoria', 'Backdrop YUPA', 'Mur LED Bosco'],
   },
   en: {
     title: '17 SECONDS ON THE GROUND.',
-    text: 'No stock footage: only our own jobs. DTF press, guillotine, printed boxes, animated LED wall.',
-    items: ['DTF marking', 'Astoria materials', 'AMK kit', 'Bosco LED wall'],
+    text: 'No stock footage: only our own jobs. DTF press, guillotine, printed backdrop, animated LED wall.',
+    items: ['DTF marking', 'Astoria materials', 'YUPA backdrop', 'Bosco LED wall'],
   },
   ar: {
     title: '17 ثانية من الميدان.',
-    text: 'لا صور جاهزة: فقط أعمالنا. مكبس DTF، القص، العلب المطبوعة، شاشة LED متحركة.',
-    items: ['طباعة DTF', 'مطبوعات Astoria', 'مجموعة AMK', 'شاشة Bosco'],
+    text: 'لا صور جاهزة: فقط أعمالنا. مكبس DTF، القص، خلفية مطبوعة، شاشة LED متحركة.',
+    items: ['طباعة DTF', 'مطبوعات Astoria', 'خلفية YUPA', 'شاشة Bosco'],
   },
   de: {
     title: '17 SEKUNDEN PRAXIS.',
-    text: 'Keine Stockbilder: nur unsere eigenen Jobs. DTF-Presse, Schneidemaschine, gedruckte Boxen, animierte LED-Wand.',
-    items: ['DTF-Veredelung', 'Astoria-Drucksachen', 'AMK-Kit', 'Bosco-LED-Wand'],
+    text: 'Keine Stockbilder: nur unsere eigenen Jobs. DTF-Presse, Schneidemaschine, gedrucktes Backdrop, animierte LED-Wand.',
+    items: ['DTF-Veredelung', 'Astoria-Drucksachen', 'YUPA-Backdrop', 'Bosco-LED-Wand'],
   },
 };
 

@@ -18,16 +18,16 @@ const TILES: { slug: string; src: string; kind: 'img' | 'video'; h: string }[][]
   ],
   [
     { slug: 'astoria-ecsel-expo-2026', src: 'after', kind: 'img', h: 'aspect-[4/5]' },
-    { slug: 'amk-onglerie', src: 'flatlay', kind: 'img', h: 'aspect-[4/3]' },
+    { slug: 'field', src: 'sheout-thank-you-cards', kind: 'img', h: 'aspect-[4/3]' },
     { slug: 'bosco-led-wall', src: 'logo-reveal', kind: 'video', h: 'aspect-[16/10]' },
     { slug: 'yupa-jugendsession-schwyz', src: 'reserved', kind: 'img', h: 'aspect-[3/4]' },
     { slug: 'career-pro-kit', src: 'posts', kind: 'img', h: 'aspect-[16/10]' },
   ],
   [
-    { slug: 'amk-onglerie', src: 'box', kind: 'video', h: 'aspect-[9/14]' },
+    { slug: 'dtf-gilets-crds-daguiani', src: 'vest', kind: 'video', h: 'aspect-[9/14]' },
     { slug: 'salvino-beauty-365', src: 'boxes', kind: 'img', h: 'aspect-[4/5]' },
     { slug: 'dtf-gilets-crds-daguiani', src: 'vest-back', kind: 'img', h: 'aspect-[3/4]' },
-    { slug: 'amk-onglerie', src: 'guidelines', kind: 'img', h: 'aspect-[16/10]' },
+    { slug: 'career-pro-kit', src: 'brand-board', kind: 'img', h: 'aspect-[16/10]' },
     { slug: 'field', src: 'ultrapack-goodies', kind: 'img', h: 'aspect-[3/4]' },
   ],
 ];
