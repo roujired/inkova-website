@@ -31,3 +31,9 @@
   from = "/de/projekte/amk-onglerie/*"
   to = "/de/projekte/"
   status = 301
+
+# JPG copies used for the Google Business Profile
+[[headers]]
+  for = "/gbp/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
